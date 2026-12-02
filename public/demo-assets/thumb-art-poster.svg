@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="postBg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#27272a"/>
+    </linearGradient>
+    <linearGradient id="posterOrb" x1="150" y1="200" x2="650" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#postBg)"/>
+  <circle cx="400" cy="460" r="240" fill="url(#posterOrb)"/>
+  <circle cx="400" cy="460" r="185" fill="#09090b" fill-opacity="0.38"/>
+  <rect x="64" y="64" width="672" height="872" stroke="#f4f4f5" stroke-opacity="0.2" stroke-width="2"/>
+  <text x="96" y="135" fill="#fbbf24" font-family="monospace" font-size="22" letter-spacing="6">ALBUM COVER &amp; POSTER</text>
+  <text x="96" y="750" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="88">SOLSTICE</text>
+  <text x="96" y="820" fill="#e4e4e7" font-family="system-ui, sans-serif" font-weight="500" font-size="34">INDIE MUSIC FESTIVAL 2026</text>
+  <text x="96" y="885" fill="#a1a1aa" font-family="monospace" font-size="18">TYPOGRAPHY • KEY VISUAL • MERCH</text>
+</svg>

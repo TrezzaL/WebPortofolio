@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Update Konten Website Portofolio</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      background: #e2e8f0;
+      line-height: 1.5;
+      font-size: 13px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 12px auto;
+      background: #ffffff;
+      padding: 16mm 16mm 14mm 16mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    /* Header Banner (Page 1) */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .hero p {
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    /* Info Grid */
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0284c7;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 16px;
+      font-size: 12px;
+    }
+
+    .info-item strong {
+      color: #0f172a;
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #64748b;
+    }
+
+    .info-item span {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    /* Section Titles */
+    .section {
+      margin-bottom: 14px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    p {
+      margin-bottom: 6px;
+    }
+
+    ul, ol {
+      margin-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Mini Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px 0;
+      font-size: 11.8px;
+    }
+
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      text-align: left;
+      padding: 6px 9px;
+      font-weight: 600;
+    }
+
+    td {
+      border: 1px solid #cbd5e1;
+      padding: 5.5px 9px;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Screenshot Placeholder Container */
+    /* Cara isi gambar nanti: hapus isi dalam div ini lalu ganti dengan <img src="nama-file.png" alt="deskripsi" /> */
+    .screenshot-box {
+      width: 100%;
+      height: 130px;
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      margin: 8px 0 4px 0;
+      color: #64748b;
+      overflow: hidden;
+    }
+
+    .screenshot-box.tall {
+      height: 155px;
+    }
+
+    .screenshot-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .screenshot-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .screenshot-hint {
+      font-size: 11.5px;
+      color: #64748b;
+      max-width: 85%;
+    }
+
+    /* Cards & Callouts */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+    }
+
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge-rec {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .badge-alt {
+      background: #e0f2fe;
+      color: #075985;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .callout-warning {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 8px 0 12px 0;
+    }
+
+    .callout-warning h3 {
+      font-size: 13px;
+      color: #92400e;
+      margin-bottom: 5px;
+    }
+
+    .callout-warning ul {
+      margin-bottom: 0;
+      color: #78350f;
+    }
+
+    .contact-card {
+      margin-top: auto;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .contact-card h3 {
+      font-size: 13.5px;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .contact-card p {
+      font-size: 11.8px;
+      color: #475569;
+      margin: 0;
+    }
+
+    .contact-right {
+      text-align: right;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0284c7;
+    }
+
+    /* Page Footer */
+    .page-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: #94a3b8;
+    }
+
+    .page-footer.with-contact {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================== HALAMAN 1 ======================== -->
+  <div class="page">
+    <div class="hero">
+      <div class="hero-badge">Panduan Klien • Update Mandiri</div>
+      <h1>Panduan Update Konten Website Portofolio</h1>
+      <p>Cara menambah video, mengganti profil, &amp; mengubah status Open/Close Commission lewat Google Sheets.</p>
+    </div>
+
+    <div class="info-box">
+      <div class="info-item">
+        <strong>Link Website</strong>
+        <span>https://[nama-website-klien].vercel.app</span>
+      </div>
+      <div class="info-item">
+        <strong>Link Google Sheets (Panel Edit)</strong>
+        <span>[Tempel Link Google Sheets di Sini]</span>
+      </div>
+      <div class="info-item">
+        <strong>Cara Akses</strong>
+        <span>Bisa diedit lewat Browser PC maupun aplikasi Google Sheets di HP</span>
+      </div>
+      <div class="info-item">
+        <strong>Waktu Sinkronisasi</strong>
+        <span>Otomatis tampil dalam 1–2 menit (cukup refresh halaman web)</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="step-num">1</span>
+        <h2>Mengenal Bagian (Tab) di Google Sheets</h2>
+      </div>
+      <p>Saat membuka link Google Sheets, perhatikan bagian bawah layar. Terdapat beberapa tab utama dengan fungsi masing-masing:</p>
+      <ul>
+        <li><strong>Tab <code>Pengaturan</code>:</strong> Untuk mengubah profil singkat, foto avatar, status <code>OPEN</code>/<code>CLOSE</code>, dan link sosmed/kontak.</li>
+        <li><strong>Tab <code>Portofolio</code>:</strong> Untuk menambah, mengedit, menyembunyikan, atau menghapus daftar video hasil editing.</li>
+        <li><strong>Tab <code>Testimoni</code> <em>(Opsional)</em>:</strong> Khusus jika mengambil fitur tambahan ulasan klien.</li>
+      </ul>
+
+      <!-- GANTI ISI KOTAK DI BAWAH DENGAN <img src="screenshot-1.png" alt="Tab Google Sheets"> -->
+      <div class="screenshot-box">
+        <div class="screenshot-label">[ Tempat Screenshot 1 ]</div>
+        <div class="screenshot-hint">Tampilkan bagian bawah Google Sheets yang memperlihatkan tab <strong>Pengaturan</strong> dan <strong>Portofolio</strong>.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="step-num">2</span>
+        <h2>Mengubah Profil &amp; Status (Open / Close Commission)</h2>
+      </div>
+      <ol>
+        <li>Buka tab <strong><code>Pengaturan</code></strong> di bagian bawah Google Sheets.</li>
+        <li>Lihat kolom <strong><code>Isi / Value</code></strong> (kolom B), lalu edit sesuai kebutuhan.</li>
+        <li>Khusus untuk mengubah status order, ubah isi baris <strong><code>status</code></strong> menjadi <code>OPEN</code> atau <code>CLOSE</code>.</li>
+      </ol>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%;">Kolom A (Kunci — Jangan Ubah)</th>
+            <th>Kolom B (Isi / Value — Bebas Diedit)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>status</code></td>
+            <td><code>OPEN</code> <em>(atau ganti menjadi <code>CLOSE</code> jika sedang penuh)</em></td>
+          </tr>
+          <tr>
+            <td><code>nama</code></td>
+            <td>Nama / Brand Editor Anda</td>
+          </tr>
+          <tr>
+            <td><code>bio</code></td>
+            <td>Video Editor spesialis Reels, TikTok, &amp; YouTube.</td>
+          </tr>
+          <tr>
+            <td><code>whatsapp</code></td>
+            <td><code>6281234567890</code> <em>(awali dengan 62, tanpa tanda + atau spasi)</em></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- GANTI ISI KOTAK DI BAWAH DENGAN <img src="screenshot-2.png" alt="Tab Pengaturan"> -->
+      <div class="screenshot-box">
+        <div class="screenshot-label">[ Tempat Screenshot 2 ]</div>
+        <div class="screenshot-hint">Tampilkan contoh tab <strong>Pengaturan</strong> dan sorot bagian kolom <strong>Isi / Value</strong> yang boleh diubah.</div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Panduan Update Konten Website Portofolio</span>
+      <span>Halaman 1 dari 3</span>
+    </div>
+  </div>
+
+  <!-- ======================== HALAMAN 2 ======================== -->
+  <div class="page">
+    <div class="section">
+      <div class="section-header">
+        <span class="step-num">3</span>
+        <h2>Menambah Video Portofolio Baru</h2>
+      </div>
+      <ol>
+        <li>Buka tab <strong><code>Portofolio</code></strong>, lalu arahkan ke baris kosong paling bawah.</li>
+        <li>Isi setiap kolom sesuai keterangan di bawah ini (tidak ada batas jumlah video).</li>
+        <li>Google Sheets otomatis menyimpan setiap perubahan — cukup tutup atau refresh website untuk mengecek hasilnya.</li>
+      </ol>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">Judul</th>
+            <th style="width: 17%;">Kategori</th>
+            <th style="width: 44%;">Link Video</th>
+            <th style="width: 15%;">Tampilkan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Reels Skincare Brand X</td>
+            <td><code>Reels</code></td>
+            <td><code>https://youtu.be/contoh123</code></td>
+            <td><code>YA</code></td>
+          </tr>
+          <tr>
+            <td>YouTube Gaming Highlight</td>
+            <td><code>YouTube</code></td>
+            <td><code>https://drive.google.com/file/d/.../view</code></td>
+            <td><code>YA</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul>
+        <li><strong><code>Judul</code>:</strong> Nama proyek atau judul video yang akan tampil di bawah thumbnail.</li>
+        <li><strong><code>Kategori</code>:</strong> Menentukan tombol filter di website (contoh: <code>Reels</code>, <code>YouTube</code>, <code>AMV</code>). Gunakan ejaan &amp; huruf besar/kecil yang sama agar tombol filter tidak dobel.</li>
+        <li><strong><code>Link Video</code>:</strong> Tempel link video dari YouTube atau Google Drive (ikuti panduan format link di bawah).</li>
+        <li><strong><code>Tampilkan</code>:</strong> Isi <code>YA</code> untuk tampil di web, atau <code>TIDAK</code> untuk menyembunyikan sementara tanpa menghapus.</li>
+      </ul>
+
+      <!-- GANTI ISI KOTAK DI BAWAH DENGAN <img src="screenshot-3.png" alt="Tab Portofolio"> -->
+      <div class="screenshot-box tall">
+        <div class="screenshot-label">[ Tempat Screenshot 3 ]</div>
+        <div class="screenshot-hint">Tampilkan contoh tabel tab <strong>Portofolio</strong> yang sudah terisi beberapa baris video + kategori.</div>
+      </div>
+    </div>
+
+    <div class="section" style="margin-top: 6px;">
+      <div class="section-header">
+        <span class="step-num">4</span>
+        <h2>Cara Mengambil Link Video yang Benar</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">
+            <span>YouTube / Shorts</span>
+            <span class="badge-rec">Disarankan</span>
+          </div>
+          <ol style="margin-bottom: 0; font-size: 11.8px;">
+            <li>Upload video ke YouTube (pilih visibilitas <strong>Public</strong> atau <strong>Unlisted / Tidak Publik</strong>).</li>
+            <li>Jangan pilih <em>Private</em> karena video tidak akan muncul di web.</li>
+            <li>Salin link video seperti biasa lalu tempel di kolom <code>Link Video</code>.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Google Drive</span>
+            <span class="badge-alt">Alternatif</span>
+          </div>
+          <ol style="margin-bottom: 0; font-size: 11.8px;">
+            <li>Klik kanan video di Google Drive → pilih <strong>Bagikan (Share)</strong>.</li>
+            <li>Ubah Akses Umum menjadi <strong>Siapa saja yang memiliki link</strong> (peran: <strong>Pelihat / Viewer</strong>).</li>
+            <li>Klik <strong>Salin link</strong> lalu tempel di kolom <code>Link Video</code>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- GANTI ISI KOTAK DI BAWAH DENGAN <img src="screenshot-4.png" alt="Setting Share YouTube atau Google Drive"> -->
+      <div class="screenshot-box tall">
+        <div class="screenshot-label">[ Tempat Screenshot 4 ]</div>
+        <div class="screenshot-hint">Tampilkan contoh pengaturan <strong>Unlisted</strong> di YouTube atau setting <strong>Anyone with the link (Viewer)</strong> di Google Drive.</div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Panduan Update Konten Website Portofolio</span>
+      <span>Halaman 2 dari 3</span>
+    </div>
+  </div>
+
+  <!-- ======================== HALAMAN 3 ======================== -->
+  <div class="page">
+    <div class="section">
+      <div class="section-header">
+        <span class="step-num">5</span>
+        <h2>Mengedit, Mengurutkan, &amp; Menghapus Video</h2>
+      </div>
+      <ul>
+        <li><strong>Mengedit data:</strong> Klik dua kali pada kotak (sel) yang ingin diperbaiki, ketik teks baru, lalu tekan <code>Enter</code>.</li>
+        <li><strong>Menyembunyikan sementara:</strong> Cukup ubah kolom <code>Tampilkan</code> dari <code>YA</code> menjadi <code>TIDAK</code>.</li>
+        <li><strong>Menghapus permanen:</strong> Klik kanan pada <strong>nomor baris</strong> di sisi paling kiri tabel → pilih <strong>Hapus baris (Delete row)</strong>.</li>
+        <li><strong>Mengubah urutan tampil:</strong> Klik nomor baris di sisi kiri, lalu tahan &amp; geser (drag) ke atas atau ke bawah sesuai urutan yang diinginkan.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="step-num">6</span>
+        <h2>Aturan Penting Agar Website Tidak Error</h2>
+      </div>
+      <div class="callout-warning">
+        <h3>Mohon Perhatikan Hal Berikut Saat Mengedit Google Sheets:</h3>
+        <ul>
+          <li><strong>JANGAN ubah atau hapus Baris 1 (Judul Kolom)</strong> serta jangan ganti nama Tab di bagian bawah.</li>
+          <li><strong>JANGAN menyisakan baris kosong</strong> di tengah-tengah daftar video.</li>
+          <li><strong>Jaga konsistensi nama Kategori</strong> (contoh: selalu tulis <code>Reels</code>, hindari spasi ekstra atau beda huruf besar/kecil seperti <code>reels</code>) agar tombol filter tetap rapi.</li>
+          <li><strong>JANGAN ubah pengaturan akses (Share)</strong> pada file Google Sheets ini agar website tetap bisa membaca datanya.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="step-num">7</span>
+        <h2>Kendala Umum &amp; Solusi Cepat</h2>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 42%;">Masalah yang Muncul</th>
+            <th>Solusi Cepat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sudah edit di Google Sheets, tapi di website belum berubah</td>
+            <td>Tunggu 1–2 menit lalu refresh halaman web (<code>Ctrl + R</code> di PC atau tarik layar ke bawah di HP).</td>
+          </tr>
+          <tr>
+            <td>Video Google Drive tidak bisa diputar / minta izin akses</td>
+            <td>Buka file video di Drive → ubah pengaturan Share menjadi <strong>Siapa saja yang memiliki link (Viewer)</strong>.</td>
+          </tr>
+          <tr>
+            <td>Video YouTube muncul pesan error / tidak tersedia</td>
+            <td>Pastikan visibilitas video bukan <strong>Private</strong> dan opsi <em>Izinkan penyematan (Allow embedding)</em> aktif di YouTube Studio.</td>
+          </tr>
+          <tr>
+            <td>Tombol filter kategori muncul dua kali dengan nama mirip</td>
+            <td>Cek kolom <code>Kategori</code>, pastikan tidak ada perbedaan huruf besar/kecil atau spasi di akhir kata.</td>
+          </tr>
+          <tr>
+            <td>Daftar video tiba-tiba kosong semua di website</td>
+            <td>Cek apakah Baris 1 (header) atau nama Tab tidak sengaja terubah. Tekan <code>Ctrl + Z</code> di Google Sheets untuk mengembalikan.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- GANTI ISI KOTAK DI BAWAH DENGAN <img src="screenshot-5.png" alt="Hasil Tampilan Web"> -->
+      <div class="screenshot-box">
+        <div class="screenshot-label">[ Tempat Screenshot 5 — Opsional ]</div>
+        <div class="screenshot-hint">Tampilkan contoh hasil akhir tampilan website setelah berhasil diupdate dari Google Sheets.</div>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <div>
+        <h3>Butuh Bantuan atau Tambah Fitur Baru?</h3>
+        <p>Jika ada kendala teknis atau ingin upgrade fitur (Rate Card, Domain, dll.), silakan hubungi saya kapan saja.</p>
+      </div>
+      <div class="contact-right">
+        <div>WA: [08xx-xxxx-xxxx]</div>
+        <div>Discord / IG: [@usernamekamu]</div>
+      </div>
+    </div>
+
+    <div class="page-footer with-contact">
+      <span>Panduan Update Konten Website Portofolio</span>
+      <span>Halaman 3 dari 3</span>
+    </div>
+  </div>
+
+</body>
+</html>

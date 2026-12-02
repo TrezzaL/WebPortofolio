@@ -1,0 +1,108 @@
+---
+import '../styles/template.css';
+import type { NicheKey } from '../types';
+
+interface Props {
+  title: string;
+  description: string;
+  defaultNiche: NicheKey;
+  defaultTheme: 'dark' | 'light';
+  isDemoMode: boolean;
+}
+
+const {
+  title,
+  description,
+  defaultNiche,
+  defaultTheme,
+  isDemoMode,
+} = Astro.props;
+---
+
+<!doctype html>
+<html
+  lang="id"
+  data-niche={defaultNiche}
+  data-template-theme={defaultTheme}
+  class="scroll-smooth"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Pre-paint Niche & Theme Hydration (Prevent Flash of Wrong Preset) -->
+    <script
+      is:inline
+      define:vars={{ defaultNiche, defaultTheme, isDemoMode }}
+    >
+      (function () {
+        var root = document.documentElement;
+        try {
+          var savedTheme = localStorage.getItem('ut-theme');
+          var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : defaultTheme;
+          root.setAttribute('data-template-theme', theme);
+
+          if (isDemoMode) {
+            var params = new URLSearchParams(window.location.search);
+            var rawNiche = (params.get('niche') || '').toLowerCase().replace(/[^a-z]/g, '');
+            var map = {
+              editor: 'editor',
+              video: 'editor',
+              videoeditor: 'editor',
+              illustrator: 'illustrator',
+              designer: 'illustrator',
+              artist: 'illustrator',
+              desainer: 'illustrator',
+              vtuber: 'vtuber',
+              streamer: 'vtuber',
+              creator: 'vtuber',
+              photographer: 'photographer',
+              fotografer: 'photographer',
+              photo: 'photographer',
+            };
+            var niche = map[rawNiche] || defaultNiche;
+            root.setAttribute('data-niche', niche);
+
+            var rawPkg = (params.get('pkg') || '').toLowerCase();
+            if (niche !== defaultNiche || (rawPkg && rawPkg !== 'pro') || params.get('sheet')) {
+              root.classList.add('demo-hydrating');
+              setTimeout(function () {
+                root.classList.remove('demo-hydrating');
+              }, 220);
+            }
+          }
+        } catch (e) {
+          root.classList.remove('demo-hydrating');
+        }
+      })();
+    </script>
+  </head>
+  <body class="ut-body min-h-screen antialiased selection:bg-cyan-500/30 selection:text-white overflow-x-hidden">
+    <!-- Background Grid & Ambient Glows -->
+    <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+      <div class="ut-bg-grid absolute inset-0"></div>
+      <div
+        class="absolute -top-32 left-1/2 -translate-x-1/2 w-[540px] h-[360px] rounded-full blur-[130px] opacity-30"
+        style="background: radial-gradient(circle, var(--ut-accent), transparent 70%);"
+      ></div>
+      <div
+        class="absolute bottom-0 right-0 w-[420px] h-[320px] rounded-full blur-[130px] opacity-20"
+        style="background: radial-gradient(circle, var(--ut-accent-2), transparent 70%);"
+      ></div>
+    </div>
+
+    <div id="ut-app-root">
+      <slot />
+    </div>
+  </body>
+</html>

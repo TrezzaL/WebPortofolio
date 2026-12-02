@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="bgV" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#831843"/>
+    </linearGradient>
+    <linearGradient id="halo" x1="30" y1="30" x2="210" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="48" fill="url(#bgV)"/>
+  <!-- Starlight Halo -->
+  <ellipse cx="120" cy="52" rx="44" ry="11" stroke="url(#halo)" stroke-width="3"/>
+  <!-- Stylized VTuber Hair & Face Silhouette -->
+  <path d="M68 112c0-34 24-56 52-56s52 22 52 56v36c0 10-8 18-18 18H86c-10 0-18-8-18-18v-36z" fill="#0f172a" stroke="#f472b6" stroke-width="2.5"/>
+  <circle cx="120" cy="116" r="32" fill="#fce7f3" fill-opacity="0.14"/>
+  <!-- Expressive Anime Eyes -->
+  <ellipse cx="106" cy="116" rx="6" ry="8" fill="#38bdf8"/>
+  <ellipse cx="134" cy="116" rx="6" ry="8" fill="#f472b6"/>
+  <circle cx="104" cy="113" r="2.2" fill="#ffffff"/>
+  <circle cx="132" cy="113" r="2.2" fill="#ffffff"/>
+  <!-- Headset Mic -->
+  <path d="M72 188c10-24 28-34 48-34s38 10 48 34" stroke="url(#halo)" stroke-width="3" stroke-linecap="round"/>
+  <!-- Stars -->
+  <path d="M188 76l3.5 8.5 8.5 3.5-8.5 3.5-3.5 8.5-3.5-8.5-8.5-3.5 8.5-3.5 3.5-8.5z" fill="#f472b6"/>
+  <circle cx="52" cy="84" r="3" fill="#38bdf8"/>
+</svg>

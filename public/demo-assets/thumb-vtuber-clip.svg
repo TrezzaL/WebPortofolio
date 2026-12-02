@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" fill="none">
+  <defs>
+    <linearGradient id="vt2" x1="0" y1="0" x2="720" y2="1280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b0764"/>
+      <stop offset="60%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="1280" fill="url(#vt2)"/>
+  <circle cx="360" cy="480" r="240" fill="#ec4899" fill-opacity="0.22"/>
+  <rect x="64" y="76" width="180" height="38" rx="19" fill="#f43f5e" fill-opacity="0.24" stroke="#fda4af" stroke-opacity="0.6"/>
+  <text x="154" y="101" text-anchor="middle" fill="#fecdd3" font-family="monospace" font-weight="700" font-size="18">STREAM CLIP</text>
+  <text x="360" y="460" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-weight="700" font-size="24" letter-spacing="4">FUNNY MOMENT #12</text>
+  <text x="360" y="555" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="68">HORROR</text>
+  <text x="360" y="635" text-anchor="middle" fill="#f9a8d4" font-family="system-ui, sans-serif" font-weight="900" font-size="64">SCREAM CLIP</text>
+  <rect x="130" y="730" width="460" height="72" rx="20" fill="#09090b" fill-opacity="0.7" stroke="#f472b6" stroke-opacity="0.5"/>
+  <text x="360" y="775" text-anchor="middle" fill="#fbcfe8" font-family="system-ui" font-weight="800" font-size="26">120K VIEWS ON SHORTS</text>
+</svg>

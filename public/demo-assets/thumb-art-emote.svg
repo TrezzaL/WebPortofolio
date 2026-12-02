@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="chibiBg" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#311042"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#chibiBg)"/>
+  <!-- 4 Chibi Emote Sticker Circles -->
+  <g transform="translate(80, 110)">
+    <rect width="300" height="270" rx="36" fill="#ffffff" fill-opacity="0.06" stroke="#f472b6" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="150" cy="130" r="68" fill="#fdf2f8" fill-opacity="0.16" stroke="#f472b6" stroke-width="3"/>
+    <text x="150" y="148" text-anchor="middle" font-size="68">✨</text>
+    <text x="150" y="236" text-anchor="middle" fill="#fbcfe8" font-family="system-ui" font-weight="800" font-size="22">SPARKLE HYPE</text>
+  </g>
+  <g transform="translate(420, 110)">
+    <rect width="300" height="270" rx="36" fill="#ffffff" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="150" cy="130" r="68" fill="#f0f9ff" fill-opacity="0.16" stroke="#38bdf8" stroke-width="3"/>
+    <text x="150" y="148" text-anchor="middle" font-size="68">☕</text>
+    <text x="150" y="236" text-anchor="middle" fill="#bae6fd" font-family="system-ui" font-weight="800" font-size="22">COZY SIP</text>
+  </g>
+  <g transform="translate(80, 420)">
+    <rect width="300" height="270" rx="36" fill="#ffffff" fill-opacity="0.06" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="150" cy="130" r="68" fill="#fffbeb" fill-opacity="0.16" stroke="#fbbf24" stroke-width="3"/>
+    <text x="150" y="148" text-anchor="middle" font-size="68">👑</text>
+    <text x="150" y="236" text-anchor="middle" fill="#fde68a" font-family="system-ui" font-weight="800" font-size="22">VIP CROWN</text>
+  </g>
+  <g transform="translate(420, 420)">
+    <rect width="300" height="270" rx="36" fill="#ffffff" fill-opacity="0.06" stroke="#a855f7" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="150" cy="130" r="68" fill="#faf5ff" fill-opacity="0.16" stroke="#a855f7" stroke-width="3"/>
+    <text x="150" y="148" text-anchor="middle" font-size="68">🔥</text>
+    <text x="150" y="236" text-anchor="middle" fill="#e9d5ff" font-family="system-ui" font-weight="800" font-size="22">GG CLUTCH</text>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="55%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#083344"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="40" y1="40" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="48" fill="url(#bg)"/>
+  <circle cx="120" cy="120" r="88" stroke="url(#accent)" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>
+  <!-- Stylized Studio Headphones & Silhouette -->
+  <circle cx="120" cy="96" r="34" fill="#18181b" stroke="url(#accent)" stroke-width="3"/>
+  <path d="M72 198c4-32 24-50 48-50s44 18 48 50" fill="#18181b" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+  <!-- Timeline Audio Wave -->
+  <g stroke="#22d3ee" stroke-width="3" stroke-linecap="round" opacity="0.85">
+    <line x1="60" y1="205" x2="60" y2="195"/>
+    <line x1="72" y1="208" x2="72" y2="188"/>
+    <line x1="84" y1="205" x2="84" y2="193"/>
+    <line x1="156" y1="205" x2="156" y2="193"/>
+    <line x1="168" y1="208" x2="168" y2="188"/>
+    <line x1="180" y1="205" x2="180" y2="195"/>
+  </g>
+  <!-- Rec Dot + Badge -->
+  <circle cx="188" cy="52" r="8" fill="#ef4444"/>
+  <circle cx="188" cy="52" r="14" stroke="#ef4444" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="120" y="104" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-weight="800" font-size="24" letter-spacing="1">RC</text>
+</svg>

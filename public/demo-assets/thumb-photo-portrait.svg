@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="ph1" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="50%" stop-color="#451a03"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#ph1)"/>
+  <circle cx="480" cy="360" r="240" fill="#f59e0b" fill-opacity="0.28"/>
+  <rect x="52" y="52" width="696" height="896" stroke="#eab308" stroke-opacity="0.28" stroke-width="1.5"/>
+  <!-- Camera Viewfinder Corners -->
+  <path d="M120 180v-40h40M640 140h40v40M120 820v40h40M640 860h40v-40" stroke="#facc15" stroke-width="3"/>
+  <circle cx="400" cy="430" r="110" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <line x1="380" y1="430" x2="420" y2="430" stroke="#facc15" stroke-width="2"/>
+  <line x1="400" y1="410" x2="400" y2="450" stroke="#facc15" stroke-width="2"/>
+  <text x="120" y="730" fill="#facc15" font-family="monospace" font-size="20" letter-spacing="4">EDITORIAL PORTRAIT</text>
+  <text x="120" y="790" fill="#ffffff" font-family="Georgia, serif" font-weight="700" font-size="56">Golden Hour</text>
+  <text x="120" y="835" fill="#d4d4d8" font-family="monospace" font-size="18">85MM • F/1.4 • ISO 100</text>
+</svg>

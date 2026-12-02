@@ -1,0 +1,76 @@
+---
+import type { ModuleToggles, NicheProfileData } from '../types';
+
+interface Props {
+  profile: NicheProfileData;
+  modules: ModuleToggles;
+}
+
+const { profile, modules } = Astro.props;
+---
+
+<section
+  id="ut-faq-section"
+  data-ut-module="tosFaq"
+  class={`max-w-6xl mx-auto px-4 sm:px-6 pb-14 ${modules.tosFaq ? '' : 'hidden'}`}
+>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <!-- Left: Terms of Service -->
+    <div class="lg:col-span-5 ut-surface rounded-3xl p-6 space-y-4">
+      <div>
+        <span class="inline-flex px-3 py-1 rounded-full text-[11px] font-bold ut-accent-badge mb-2" data-ut-i18n-id="Ketentuan Order" data-ut-i18n-en="Terms of Service">
+          Ketentuan Order
+        </span>
+        <h2 class="text-xl font-black" data-ut-i18n-id="Alur Kerja & Aturan Singkat" data-ut-i18n-en="Workflow & Terms">
+          Alur Kerja &amp; Aturan Singkat
+        </h2>
+      </div>
+
+      <ul id="ut-tos-list" class="space-y-3 text-xs sm:text-sm ut-text-soft">
+        {profile.tosPoints.map((pt, idx) => (
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full ut-accent-badge text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+              {idx + 1}
+            </span>
+            <span class="leading-relaxed">{pt.id}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Right: Interactive FAQ Accordion -->
+    <div class="lg:col-span-7 ut-surface rounded-3xl p-6 space-y-4">
+      <div>
+        <span class="inline-flex px-3 py-1 rounded-full text-[11px] font-bold ut-accent-badge mb-2">
+          FAQ
+        </span>
+        <h2 class="text-xl font-black" data-ut-i18n-id="Pertanyaan yang Sering Diajukan" data-ut-i18n-en="Frequently Asked Questions">
+          Pertanyaan yang Sering Diajukan
+        </h2>
+      </div>
+
+      <div id="ut-faq-list" class="space-y-2.5">
+        {profile.faqs.map((faq, idx) => (
+          <div
+            class="ut-faq-item rounded-2xl border overflow-hidden"
+            style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
+          >
+            <button
+              type="button"
+              class="ut-faq-trigger w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-xs sm:text-sm font-bold cursor-pointer"
+              aria-expanded={idx === 0 ? 'true' : 'false'}
+            >
+              <span>{faq.question.id}</span>
+              <span class="ut-faq-icon ut-accent-text text-base font-bold shrink-0">
+                {idx === 0 ? '−' : '+'}
+              </span>
+            </button>
+            <div class={`ut-faq-body px-4 pb-3.5 text-xs ut-text-muted leading-relaxed ${idx === 0 ? '' : 'hidden'}`}>
+              {faq.answer.id}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

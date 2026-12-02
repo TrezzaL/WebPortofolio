@@ -1,0 +1,86 @@
+---
+import TemplateLayout from '../layouts/TemplateLayout.astro';
+import DemoSwitcherBar from './DemoSwitcherBar.astro';
+import HeaderNav from './HeaderNav.astro';
+import HeroProfile from './HeroProfile.astro';
+import VtuberLoreBar from './VtuberLoreBar.astro';
+import WorkGallery from './WorkGallery.astro';
+import RateCardCalc from './RateCardCalc.astro';
+import Testimonials from './Testimonials.astro';
+import TosFaq from './TosFaq.astro';
+import ContactFooter from './ContactFooter.astro';
+import MediaModal from './MediaModal.astro';
+
+import { PACKAGE_TIER_PRESETS, siteConfig } from '../config/site.config';
+import { DEMO_PRESETS } from '../data/demoPresets';
+
+const initialNiche = siteConfig.defaultNiche;
+const initialTier = siteConfig.defaultPackageTier;
+
+const initialModules = siteConfig.isDemoMode
+  ? PACKAGE_TIER_PRESETS[initialTier].modules
+  : siteConfig.modules;
+
+const basePreset = DEMO_PRESETS[initialNiche] || DEMO_PRESETS.editor;
+const initialProfile =
+  !siteConfig.isDemoMode && siteConfig.clientOverride
+    ? { ...basePreset, ...siteConfig.clientOverride }
+    : basePreset;
+
+const pageTitle = siteConfig.isDemoMode
+  ? `Demo Template Portofolio Kreatif — ${siteConfig.sellerInfo.brandName}`
+  : `${initialProfile.brandName} — ${initialProfile.roleTitle.id}`;
+
+const pageDesc = siteConfig.isDemoMode
+  ? 'Demo interaktif template portofolio universal untuk Video Editor, Ilustrator, Desainer, VTuber, dan Fotografer.'
+  : initialProfile.tagline.id;
+---
+
+<TemplateLayout
+  title={pageTitle}
+  description={pageDesc}
+  defaultNiche={initialNiche}
+  defaultTheme={siteConfig.defaultTheme}
+  isDemoMode={siteConfig.isDemoMode}
+>
+  {siteConfig.isDemoMode && (
+    <DemoSwitcherBar
+      activeNiche={initialNiche}
+      activeTier={initialTier}
+      sellerWhatsapp={siteConfig.sellerInfo.whatsappNumber}
+    />
+  )}
+
+  <HeaderNav
+    profile={initialProfile}
+    modules={initialModules}
+    isDemoMode={siteConfig.isDemoMode}
+  />
+
+  <main>
+    <HeroProfile profile={initialProfile} modules={initialModules} />
+    <VtuberLoreBar profile={initialProfile} modules={initialModules} />
+    <WorkGallery profile={initialProfile} modules={initialModules} />
+    <RateCardCalc profile={initialProfile} modules={initialModules} />
+    <Testimonials profile={initialProfile} modules={initialModules} />
+    <TosFaq profile={initialProfile} modules={initialModules} />
+  </main>
+
+  <ContactFooter
+    profile={initialProfile}
+    isDemoMode={siteConfig.isDemoMode}
+    sellerBrand={siteConfig.sellerInfo.brandName}
+  />
+
+  <MediaModal />
+</TemplateLayout>
+
+<script>
+  import { initUniversalPortfolio } from '../scripts/templateController';
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => initUniversalPortfolio());
+  } else {
+    initUniversalPortfolio();
+  }
+</script>

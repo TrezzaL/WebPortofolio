@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="bgP" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#27272a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="40" y1="40" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="48" fill="url(#bgP)"/>
+  <circle cx="120" cy="120" r="70" stroke="url(#gold)" stroke-width="2.5"/>
+  <circle cx="120" cy="120" r="46" stroke="#a1a1aa" stroke-opacity="0.4" stroke-width="1.5"/>
+  <!-- Aperture Blades -->
+  <path d="M120 74l18 32h-36l18-32z" fill="#facc15" fill-opacity="0.18" stroke="#facc15" stroke-width="1.5"/>
+  <path d="M160 97l-18 32-18-32h36z" fill="#facc15" fill-opacity="0.12" stroke="#facc15" stroke-width="1.5"/>
+  <path d="M160 143h-36l18-32 18 32z" fill="#facc15" fill-opacity="0.18" stroke="#facc15" stroke-width="1.5"/>
+  <path d="M120 166l-18-32h36l-18 32z" fill="#facc15" fill-opacity="0.12" stroke="#facc15" stroke-width="1.5"/>
+  <path d="M80 143l18-32 18 32H80z" fill="#facc15" fill-opacity="0.18" stroke="#facc15" stroke-width="1.5"/>
+  <path d="M80 97h36l-18 32-18-32z" fill="#facc15" fill-opacity="0.12" stroke="#facc15" stroke-width="1.5"/>
+  <circle cx="120" cy="120" r="14" fill="#09090b" stroke="#facc15" stroke-width="2"/>
+  <text x="120" y="214" text-anchor="middle" fill="#d4d4d8" font-family="monospace" font-size="11" letter-spacing="3">35MM F/1.4</text>
+</svg>

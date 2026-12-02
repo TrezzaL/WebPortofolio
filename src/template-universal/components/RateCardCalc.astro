@@ -1,0 +1,194 @@
+---
+import type { ModuleToggles, NicheProfileData } from '../types';
+
+interface Props {
+  profile: NicheProfileData;
+  modules: ModuleToggles;
+}
+
+const { profile, modules } = Astro.props;
+const isVisible = modules.rateCardStatic || modules.rateCardInteractive;
+
+function formatRupiah(amount: number): string {
+  return 'Rp' + amount.toLocaleString('id-ID');
+}
+---
+
+<section
+  id="ut-ratecard-section"
+  data-ut-module="rateCardStatic"
+  class={`max-w-6xl mx-auto px-4 sm:px-6 pb-14 ${isVisible ? '' : 'hidden'}`}
+>
+  <div class="space-y-2 mb-6">
+    <span class="inline-flex px-3 py-1 rounded-full text-[11px] font-bold ut-accent-badge" data-ut-i18n-id="Rate Card & Estimasi Order" data-ut-i18n-en="Rate Card & Estimator">
+      Rate Card &amp; Estimasi Order
+    </span>
+    <h2 class="text-2xl sm:text-3xl font-black tracking-tight" data-ut-i18n-id="Daftar Layanan & Kalkulator Harga" data-ut-i18n-en="Service Pricelist & Estimator">
+      Daftar Layanan &amp; Kalkulator Harga
+    </h2>
+    <p class="text-xs sm:text-sm ut-text-muted max-w-2xl" data-ut-i18n-id="Pilih paket layanan di bawah untuk melihat estimasi biaya dan langsung kirim detail pesanan lewat WhatsApp." data-ut-i18n-en="Select a service tier below to calculate your estimate and send a pre-filled WhatsApp order.">
+      Pilih paket layanan di bawah untuk melihat estimasi biaya dan langsung kirim detail pesanan lewat WhatsApp.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Left: Service Tier Cards -->
+    <div id="ut-rate-cards-list" class="lg:col-span-7 grid grid-cols-1 gap-3.5">
+      {profile.rateServices.map((srv, idx) => (
+        <div
+          class={`ut-rate-service-card p-5 rounded-3xl ut-surface cursor-pointer transition-all relative ${
+            idx === 0 ? 'ring-2 ring-cyan-400/60' : 'hover:opacity-95'
+          }`}
+          data-rate-index={idx}
+          style={idx === 0 ? 'border-color: var(--ut-accent);' : ''}
+        >
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-base sm:text-lg font-extrabold">{srv.name.id}</h3>
+                {srv.popular && (
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ut-accent-badge">
+                    Populer
+                  </span>
+                )}
+              </div>
+              <p class="text-xs ut-text-muted mt-0.5">{srv.category.id} • ⏱ {srv.eta.id}</p>
+            </div>
+            <div class="text-right">
+              <div class="text-lg sm:text-xl font-black ut-accent-text">
+                {formatRupiah(srv.basePrice)}
+              </div>
+              <div class="text-[11px] ut-text-muted">{srv.unit.id}</div>
+            </div>
+          </div>
+
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs ut-text-soft">
+            {srv.features.id.map((feat) => (
+              <li class="flex items-center gap-1.5">
+                <span class="ut-accent-text font-bold">✓</span>
+                <span>{feat}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <!-- Right: Interactive Calculator Panel (Pro Module) -->
+    <div
+      id="ut-rate-calc-panel"
+      data-ut-module="rateCardInteractive"
+      class={`lg:col-span-5 ut-surface rounded-3xl p-6 space-y-5 sticky top-24 ${
+        modules.rateCardInteractive ? '' : 'hidden'
+      }`}
+    >
+      <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--ut-border);">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider ut-accent-text" data-ut-i18n-id="Kalkulator Order" data-ut-i18n-en="Order Estimator">
+            Kalkulator Order
+          </span>
+          <h3 id="ut-calc-selected-name" class="text-base font-extrabold mt-0.5">
+            {profile.rateServices[0]?.name.id || 'Paket Utama'}
+          </h3>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-[10px] font-mono border ut-text-muted" style="border-color: var(--ut-border);">
+          Auto-WA
+        </span>
+      </div>
+
+      <!-- Quantity Stepper -->
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <span class="block text-xs font-bold" data-ut-i18n-id="Jumlah Pesanan" data-ut-i18n-en="Quantity">Jumlah Pesanan</span>
+          <span class="text-[11px] ut-text-muted" data-ut-i18n-id="Order 4+ otomatis hemat 10%" data-ut-i18n-en="Order 4+ for 10% bundle discount">
+            Order 4+ otomatis hemat 10%
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="ut-calc-qty-minus"
+            type="button"
+            class="w-8 h-8 rounded-xl border font-bold text-sm cursor-pointer"
+            style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
+          >
+            -
+          </button>
+          <span id="ut-calc-qty-val" class="w-8 text-center text-sm font-extrabold">1</span>
+          <button
+            id="ut-calc-qty-plus"
+            type="button"
+            class="w-8 h-8 rounded-xl border font-bold text-sm cursor-pointer"
+            style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
+          >
+            +
+          </button>
+        </div>
+      </div>
+
+      <!-- Add-on Checkboxes -->
+      <div class="space-y-2">
+        <span class="block text-xs font-bold" data-ut-i18n-id="Tambahan Opsional (Add-On)" data-ut-i18n-en="Optional Add-ons">
+          Tambahan Opsional (Add-On)
+        </span>
+        <div id="ut-calc-addons" class="space-y-2">
+          {profile.rateAddons.map((addon, idx) => (
+            <label
+              class="flex items-center justify-between gap-2 p-2.5 rounded-xl border text-xs cursor-pointer"
+              style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
+            >
+              <span class="flex items-center gap-2">
+                <input type="checkbox" class="ut-addon-checkbox accent-cyan-400" data-addon-index={idx} />
+                <span class="font-medium">{addon.name.id}</span>
+              </span>
+              <span class="font-bold ut-accent-text shrink-0">
+                {addon.isMultiplier ? `+${addon.price}%` : `+${formatRupiah(addon.price)}`}
+              </span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <!-- Brief Notes -->
+      <div class="space-y-1.5">
+        <label for="ut-calc-note" class="block text-xs font-bold" data-ut-i18n-id="Catatan Singkat / Referensi (Opsional)" data-ut-i18n-en="Short Note / Reference (Optional)">
+          Catatan Singkat / Referensi (Opsional)
+        </label>
+        <input
+          id="ut-calc-note"
+          type="text"
+          placeholder="Contoh: butuh gaya pacing cepat untuk Reels..."
+          class="w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none focus:ring-2 focus:ring-cyan-400/50"
+          style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated); color: var(--ut-text);"
+        />
+      </div>
+
+      <!-- Total Price & Auto-WA CTA -->
+      <div class="p-4 rounded-2xl border space-y-3" style="border-color: var(--ut-accent-border); background-color: var(--ut-accent-soft);">
+        <div class="flex items-baseline justify-between">
+          <span class="text-xs font-bold" data-ut-i18n-id="Estimasi Total" data-ut-i18n-en="Estimated Total">Estimasi Total</span>
+          <div class="text-right">
+            <span id="ut-calc-total" class="text-2xl font-black ut-accent-text">
+              {formatRupiah(profile.rateServices[0]?.basePrice || 0)}
+            </span>
+            <span id="ut-calc-discount-badge" class="hidden block text-[10px] font-bold text-emerald-400">
+              Termasuk Diskon Bundling 10%
+            </span>
+          </div>
+        </div>
+
+        <a
+          id="ut-calc-wa-btn"
+          href={`https://wa.me/${profile.whatsappNumber}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ut-btn-primary w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2"
+        >
+          <span data-ut-i18n-id="Order Sekarang via WhatsApp" data-ut-i18n-en="Order Now via WhatsApp">
+            Order Sekarang via WhatsApp
+          </span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

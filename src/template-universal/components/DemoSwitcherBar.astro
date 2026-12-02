@@ -1,0 +1,209 @@
+---
+import { PACKAGE_TIER_PRESETS } from '../config/site.config';
+import type { NicheKey, PackageTierKey } from '../types';
+
+interface Props {
+  activeNiche: NicheKey;
+  activeTier: PackageTierKey;
+  sellerWhatsapp: string;
+}
+
+const { activeNiche, activeTier, sellerWhatsapp } = Astro.props;
+
+const niches: { key: NicheKey; icon: string; label: string }[] = [
+  { key: 'editor', icon: '🎬', label: 'Video Editor' },
+  { key: 'illustrator', icon: '🎨', label: 'Ilustrator / Desainer' },
+  { key: 'vtuber', icon: '🎙️', label: 'VTuber Lite' },
+  { key: 'photographer', icon: '📸', label: 'Fotografer' },
+];
+
+const tiers: PackageTierKey[] = ['mini', 'basic', 'vtuber', 'pro'];
+---
+
+<div
+  id="ut-demo-bar"
+  class="sticky top-0 z-50 border-b backdrop-blur-xl transition-colors"
+  style="background-color: var(--ut-bg-elevated); border-color: var(--ut-border);"
+>
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+    <!-- Niche Switcher Pills (Full width on mobile/tablet, compact row on desktop) -->
+    <div class="flex items-center gap-1.5 flex-wrap lg:flex-nowrap min-w-0">
+      <span class="hidden xl:inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider ut-text-muted pr-1.5 shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        Contoh:
+      </span>
+
+      {niches.map((item) => {
+        const isActive = item.key === activeNiche;
+        return (
+          <button
+            type="button"
+            data-demo-niche={item.key}
+            aria-pressed={isActive ? 'true' : 'false'}
+            class={`demo-niche-btn shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition-all cursor-pointer ${
+              isActive ? 'ut-accent-badge shadow-sm' : 'ut-text-muted hover:opacity-90'
+            }`}
+            style={
+              isActive
+                ? ''
+                : 'border-color: var(--ut-border); background-color: transparent;'
+            }
+          >
+            <span>{item.icon}</span>
+            <span>{item.label}</span>
+          </button>
+        );
+      })}
+    </div>
+
+    <!-- Right: Tier Preview Dropdown + Order CTA -->
+    <div class="flex items-center justify-between lg:justify-end gap-2 shrink-0">
+      <span class="lg:hidden whitespace-nowrap inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider ut-text-muted">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        Demo
+      </span>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="relative">
+          <button
+            id="ut-tier-toggle-btn"
+            type="button"
+            class="whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border ut-text-soft transition-colors cursor-pointer"
+            style="border-color: var(--ut-border); background-color: var(--ut-card);"
+            title="Simulasi fitur berdasarkan paket harga"
+          >
+            <span>⚙️</span>
+            <span class="hidden sm:inline">Paket:</span>
+            <span id="ut-tier-current-label" class="font-bold ut-accent-text">
+              {PACKAGE_TIER_PRESETS[activeTier].priceLabel}
+            </span>
+          </button>
+
+          <!-- Compact Tier Popover -->
+          <div
+            id="ut-tier-popover"
+            class="hidden absolute right-0 mt-2 w-72 rounded-2xl p-3 shadow-2xl border z-50 ut-surface-solid"
+          >
+            <div class="flex items-center justify-between px-1 pb-2 mb-2 border-b" style="border-color: var(--ut-border);">
+              <span class="text-xs font-bold">Simulasi Tampilan Paket</span>
+              <span class="text-[10px] font-mono ut-text-muted">1 Template Modular</span>
+            </div>
+            <div class="space-y-1.5">
+              {tiers.map((tierKey) => {
+                const info = PACKAGE_TIER_PRESETS[tierKey];
+                const isSelected = tierKey === activeTier;
+                return (
+                  <button
+                    type="button"
+                    data-demo-tier={tierKey}
+                    class={`demo-tier-btn w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer ${
+                      isSelected ? 'ut-accent-badge' : 'hover:opacity-90'
+                    }`}
+                    style={isSelected ? '' : 'border-color: var(--ut-border);'}
+                  >
+                    <div class="flex items-center justify-between text-xs font-bold mb-0.5">
+                      <span>{info.label}</span>
+                      <span class="ut-accent-text">{info.priceLabel}</span>
+                    </div>
+                    <p class="text-[11px] leading-snug ut-text-muted">{info.summaryId}</p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="ut-open-order-sheet"
+          type="button"
+          class="ut-btn-primary whitespace-nowrap px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+        >
+          <span>Pesan Web Ini</span>
+          <span class="hidden sm:inline">&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal / Sheet Info Paket Jasa Choirul Rizal (Hanya aktif di Mode Demo) -->
+<div
+  id="ut-seller-modal"
+  class="fixed inset-0 z-[90] hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+>
+  <div class="w-full max-w-lg rounded-3xl p-6 ut-surface-solid shadow-2xl space-y-4 relative">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ut-accent-badge mb-2">
+          Web Portofolio Custom • Low-Risk
+        </span>
+        <h3 class="text-lg font-extrabold leading-tight">
+          Mau Punya Website Seperti Demo Ini?
+        </h3>
+        <p class="text-xs ut-text-muted mt-1">
+          Warna, foto, profil, dan fitur tinggal disesuaikan dengan branding kamu. Terima beres online &amp; gratis hosting!
+        </p>
+      </div>
+      <button
+        id="ut-close-seller-modal"
+        type="button"
+        class="w-8 h-8 rounded-full border flex items-center justify-center text-sm font-bold ut-text-muted hover:opacity-80 cursor-pointer shrink-0"
+        style="border-color: var(--ut-border);"
+        aria-label="Tutup"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+      <div class="p-3 rounded-2xl border" style="border-color: var(--ut-border);">
+        <div class="flex justify-between font-bold mb-1">
+          <span>Mini (Link-in-Bio)</span>
+          <span class="ut-accent-text">Rp75rb</span>
+        </div>
+        <p class="text-[11px] ut-text-muted">Avatar, bio, status Open/Close, tombol sosmed &amp; donasi.</p>
+      </div>
+      <div class="p-3 rounded-2xl border" style="border-color: var(--ut-border);">
+        <div class="flex justify-between font-bold mb-1">
+          <span>Dasar (Portofolio)</span>
+          <span class="ut-accent-text">Rp100rb</span>
+        </div>
+        <p class="text-[11px] ut-text-muted">Galeri karya + filter kategori + update sendiri via Google Sheets.</p>
+      </div>
+      <div class="p-3 rounded-2xl border" style="border-color: var(--ut-border);">
+        <div class="flex justify-between font-bold mb-1">
+          <span>VTuber Lite</span>
+          <span class="ut-accent-text">Rp150rb</span>
+        </div>
+        <p class="text-[11px] ut-text-muted">Tema karakter/lore + jadwal live + klip &amp; link Saweria/Trakteer.</p>
+      </div>
+      <div class="p-3 rounded-2xl border ut-accent-badge">
+        <div class="flex justify-between font-bold mb-1">
+          <span>Pro (Siap Jualan)</span>
+          <span>Rp225–300rb</span>
+        </div>
+        <p class="text-[11px] opacity-85">Rate Card Interaktif WA + Testimoni + ToS/FAQ + 2 Bahasa.</p>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+      <a
+        id="ut-seller-wa-link"
+        href={`https://wa.me/${sellerWhatsapp}?text=${encodeURIComponent('Halo Choirul, aku tertarik pesan website portofolio seperti demo! Niche saya: ' + activeNiche)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ut-btn-primary flex-1 py-3 px-4 rounded-2xl text-xs font-bold flex items-center justify-center gap-2"
+      >
+        <span>Chat &amp; Konsultasi via WhatsApp</span>
+        <span>&rarr;</span>
+      </a>
+      <a
+        href="/"
+        class="py-3 px-4 rounded-2xl text-xs font-semibold border flex items-center justify-center ut-text-soft hover:opacity-80"
+        style="border-color: var(--ut-border);"
+      >
+        Portofolio Developer
+      </a>
+    </div>
+  </div>
+</div>

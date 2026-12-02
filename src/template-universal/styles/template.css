@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+/* =========================================================
+   UNIVERSAL CREATIVE PORTFOLIO TEMPLATE — ISOLATED STYLES
+   Tanpa konflik dengan global.css portofolio pribadi
+   ========================================================= */
+
+:root {
+  --ut-bg: #09090b;
+  --ut-bg-elevated: #111115;
+  --ut-card: rgba(24, 24, 27, 0.72);
+  --ut-card-solid: #18181b;
+  --ut-border: rgba(63, 63, 70, 0.55);
+  --ut-text: #f4f4f5;
+  --ut-text-muted: #a1a1aa;
+  --ut-text-soft: #d4d4d8;
+  --ut-accent: #22d3ee;
+  --ut-accent-2: #6366f1;
+  --ut-accent-contrast: #042f2e;
+  --ut-accent-soft: rgba(34, 211, 238, 0.14);
+  --ut-accent-border: rgba(34, 211, 238, 0.38);
+  --ut-glow: rgba(34, 211, 238, 0.22);
+  --ut-grid-line: rgba(255, 255, 255, 0.035);
+}
+
+/* Light Theme Override */
+html[data-template-theme="light"] {
+  --ut-bg: #f8fafc;
+  --ut-bg-elevated: #ffffff;
+  --ut-card: rgba(255, 255, 255, 0.88);
+  --ut-card-solid: #ffffff;
+  --ut-border: rgba(203, 213, 225, 0.85);
+  --ut-text: #0f172a;
+  --ut-text-muted: #475569;
+  --ut-text-soft: #334155;
+  --ut-grid-line: rgba(15, 23, 42, 0.045);
+}
+
+/* Niche Accent Palettes */
+html[data-niche="editor"] {
+  --ut-accent: #06b6d4;
+  --ut-accent-2: #6366f1;
+  --ut-accent-soft: rgba(6, 182, 212, 0.14);
+  --ut-accent-border: rgba(6, 182, 212, 0.4);
+  --ut-glow: rgba(6, 182, 212, 0.24);
+}
+
+html[data-niche="illustrator"] {
+  --ut-accent: #f43f5e;
+  --ut-accent-2: #f59e0b;
+  --ut-accent-soft: rgba(244, 63, 94, 0.14);
+  --ut-accent-border: rgba(244, 63, 94, 0.4);
+  --ut-glow: rgba(244, 63, 94, 0.22);
+}
+
+html[data-niche="vtuber"] {
+  --ut-accent: #ec4899;
+  --ut-accent-2: #8b5cf6;
+  --ut-accent-soft: rgba(236, 72, 153, 0.14);
+  --ut-accent-border: rgba(236, 72, 153, 0.42);
+  --ut-glow: rgba(236, 72, 153, 0.24);
+}
+
+html[data-niche="photographer"] {
+  --ut-accent: #eab308;
+  --ut-accent-2: #f97316;
+  --ut-accent-soft: rgba(234, 179, 8, 0.14);
+  --ut-accent-border: rgba(234, 179, 8, 0.42);
+  --ut-glow: rgba(234, 179, 8, 0.2);
+}
+
+html[data-template-theme="light"][data-niche="photographer"] {
+  --ut-accent: #b45309;
+  --ut-accent-2: #d97706;
+  --ut-accent-soft: rgba(180, 83, 9, 0.12);
+  --ut-accent-border: rgba(180, 83, 9, 0.35);
+}
+
+body.ut-body {
+  background-color: var(--ut-bg);
+  color: var(--ut-text);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Prevent brief flash when hydrating non-default ?niche= on static build */
+html.demo-hydrating #ut-app-root {
+  opacity: 0;
+}
+
+#ut-app-root {
+  transition: opacity 0.18s ease-out;
+}
+
+/* Subtle Architectural Grid Background */
+.ut-bg-grid {
+  background-size: 42px 42px;
+  background-image:
+    linear-gradient(to right, var(--ut-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ut-grid-line) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, #000 50%, transparent 100%);
+}
+
+/* Surface Tokens */
+.ut-surface {
+  background-color: var(--ut-card);
+  border: 1px solid var(--ut-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ut-surface-solid {
+  background-color: var(--ut-bg-elevated);
+  border: 1px solid var(--ut-border);
+}
+
+.ut-text-muted {
+  color: var(--ut-text-muted);
+}
+
+.ut-text-soft {
+  color: var(--ut-text-soft);
+}
+
+.ut-text-main {
+  color: var(--ut-text);
+}
+
+.ut-accent-text {
+  color: var(--ut-accent);
+}
+
+.ut-accent-badge {
+  background-color: var(--ut-accent-soft);
+  border: 1px solid var(--ut-accent-border);
+  color: var(--ut-accent);
+}
+
+.ut-gradient-text {
+  background-image: linear-gradient(120deg, var(--ut-accent), var(--ut-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ut-btn-primary {
+  background-image: linear-gradient(135deg, var(--ut-accent), var(--ut-accent-2));
+  color: #ffffff;
+  box-shadow: 0 10px 28px -8px var(--ut-glow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.ut-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px -6px var(--ut-glow);
+}
+
+.ut-btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* Hide scrollbars on horizontal pill bars (mobile friendly) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Aspect ratios for universal portfolio cards */
+.ut-ratio-16-9 {
+  aspect-ratio: 16 / 9;
+}
+.ut-ratio-9-16 {
+  aspect-ratio: 9 / 16;
+}
+.ut-ratio-1-1 {
+  aspect-ratio: 1 / 1;
+}
+.ut-ratio-4-5 {
+  aspect-ratio: 4 / 5;
+}
+
+/* Animated waveform bar for interactive demo-reel player */
+@keyframes utWave {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.ut-wave-bar {
+  transform-origin: bottom;
+  animation: utWave 1.1s ease-in-out infinite;
+}

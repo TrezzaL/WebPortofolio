@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="brandBg" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#brandBg)"/>
+  <!-- Minimalist Grid -->
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1.5">
+    <line x1="200" y1="0" x2="200" y2="800"/>
+    <line x1="400" y1="0" x2="400" y2="800"/>
+    <line x1="600" y1="0" x2="600" y2="800"/>
+    <line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="0" y1="600" x2="800" y2="600"/>
+  </g>
+  <!-- Geometric Brand Mark -->
+  <rect x="240" y="190" width="320" height="320" rx="72" fill="#f43f5e" fill-opacity="0.14" stroke="#fb7185" stroke-width="4"/>
+  <path d="M320 430L400 260L480 430H432L400 356L368 430H320Z" fill="#fbbf24"/>
+  <circle cx="400" cy="408" r="18" fill="#fb7185"/>
+  <text x="400" y="595" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="42" letter-spacing="8">KOMA ROAST</text>
+  <text x="400" y="640" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="20">LOGO IDENTITY &amp; PACKAGING</text>
+</svg>

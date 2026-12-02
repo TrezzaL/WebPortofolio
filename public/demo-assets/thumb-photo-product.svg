@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="ph2" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#27272a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#ph2)"/>
+  <circle cx="880" cy="340" r="240" fill="#facc15" fill-opacity="0.16"/>
+  <rect x="48" y="48" width="1184" height="624" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
+  <text x="90" y="250" fill="#facc15" font-family="monospace" font-size="22" letter-spacing="5">COMMERCIAL PRODUCT</text>
+  <text x="90" y="340" fill="#ffffff" font-family="Georgia, serif" font-weight="700" font-size="70">Artisan Coffee</text>
+  <text x="90" y="405" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="34">Studio Lighting &amp; Lookbook</text>
+  <!-- Stylized Cup Silhouette -->
+  <g transform="translate(820, 170)">
+    <rect width="340" height="360" rx="28" fill="#18181b" stroke="#facc15" stroke-opacity="0.4" stroke-width="2"/>
+    <rect x="115" y="130" width="110" height="145" rx="18" fill="#f59e0b" fill-opacity="0.22" stroke="#facc15" stroke-width="2.5"/>
+    <path d="M225 160h24c14 0 24 10 24 24v20c0 14-10 24-24 24h-24" stroke="#facc15" stroke-width="2.5"/>
+    <text x="170" y="320" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="15">50MM MACRO • STROBE</text>
+  </g>
+</svg>

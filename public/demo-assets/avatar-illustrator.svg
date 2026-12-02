@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="bgI" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1c1917"/>
+      <stop offset="60%" stop-color="#2e1065"/>
+      <stop offset="100%" stop-color="#4c0519"/>
+    </linearGradient>
+    <linearGradient id="pen" x1="50" y1="40" x2="190" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="48" fill="url(#bgI)"/>
+  <circle cx="120" cy="120" r="82" fill="#ffffff" fill-opacity="0.04" stroke="url(#pen)" stroke-width="2.5"/>
+  <!-- Stylized Portrait & Pen Nib -->
+  <circle cx="120" cy="96" r="32" fill="#27272a" stroke="#fb7185" stroke-width="2.5"/>
+  <path d="M74 196c6-30 25-46 46-46s40 16 46 46" fill="#27272a" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Sparkles -->
+  <path d="M180 54l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10z" fill="#fbbf24"/>
+  <path d="M58 66l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5 2.5-6z" fill="#fb7185"/>
+  <text x="120" y="105" text-anchor="middle" fill="#fff1f2" font-family="Georgia, serif" font-weight="700" font-size="26">NK</text>
+</svg>

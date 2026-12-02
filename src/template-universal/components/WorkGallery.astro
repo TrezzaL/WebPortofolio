@@ -1,0 +1,145 @@
+---
+import { resolveMedia } from '../utils/media';
+import type { ModuleToggles, NicheProfileData } from '../types';
+
+interface Props {
+  profile: NicheProfileData;
+  modules: ModuleToggles;
+}
+
+const { profile, modules } = Astro.props;
+
+const categories = ['Semua', ...Array.from(new Set(profile.works.map((w) => w.category)))];
+
+function ratioClass(ratio: string): string {
+  if (ratio === '9:16') return 'ut-ratio-9-16';
+  if (ratio === '1:1') return 'ut-ratio-1-1';
+  if (ratio === '4:5') return 'ut-ratio-4-5';
+  return 'ut-ratio-16-9';
+}
+---
+
+<section
+  id="ut-works-section"
+  data-ut-module="showcase"
+  class={`max-w-6xl mx-auto px-4 sm:px-6 pb-14 ${modules.showcase ? '' : 'hidden'}`}
+>
+  <!-- Header & Filter Bar -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <div class="space-y-1.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-3 py-1 rounded-full text-[11px] font-bold ut-accent-badge" data-ut-i18n-id="Galeri Portofolio" data-ut-i18n-en="Portfolio Gallery">
+          Galeri Portofolio
+        </span>
+        <span
+          id="ut-sheets-badge"
+          data-ut-module="sheetsSync"
+          class={`px-2.5 py-1 rounded-full text-[10px] font-mono border ut-text-muted ${modules.sheetsSync ? '' : 'hidden'}`}
+          style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
+        >
+          ⚡ Google Sheets Ready
+        </span>
+      </div>
+      <h2 id="ut-works-title" class="text-2xl sm:text-3xl font-black tracking-tight">
+        {profile.worksTitle.id}
+      </h2>
+      <p id="ut-works-subtitle" class="text-xs sm:text-sm ut-text-muted max-w-2xl">
+        {profile.worksSubtitle.id}
+      </p>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div id="ut-work-filters" class="flex flex-wrap items-center gap-1.5 pb-1">
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          data-work-filter={cat}
+          class={`work-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+            idx === 0 ? 'ut-accent-badge' : 'ut-text-muted hover:opacity-90'
+          }`}
+          style={idx === 0 ? '' : 'border-color: var(--ut-border); background-color: var(--ut-bg-elevated);'}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Universal Aspect-Aware Masonry Gallery (Packs 16:9, 9:16, 4:5, 1:1 with zero awkward voids) -->
+  <div id="ut-works-grid" class="columns-1 sm:columns-2 lg:columns-3 gap-5">
+    {profile.works.map((work, index) => {
+      const resolved = resolveMedia(work.mediaUrl, work.mediaType, work.thumbnailUrl);
+      const isVideo = resolved.renderKind === 'iframe' || resolved.renderKind === 'demo-reel';
+      return (
+        <article
+          class="ut-work-card break-inside-avoid mb-5 ut-surface rounded-3xl overflow-hidden group cursor-pointer transition-transform duration-300 hover:-translate-y-1 shadow-lg"
+          data-work-index={index}
+          data-work-category={work.category}
+        >
+          <div class={`relative w-full overflow-hidden bg-zinc-900 ${ratioClass(work.ratio)}`}>
+            <img
+              src={resolved.thumbnailUrl}
+              alt={work.title}
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+
+            <!-- Top Pills -->
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-black/65 text-white backdrop-blur-md border border-white/15">
+                {work.category}
+              </span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-black/65 text-zinc-200 border border-white/10">
+                {work.ratio}
+              </span>
+            </div>
+
+            <!-- Center Action Icon (Play for Video / Zoom for Image) -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div
+                class="w-12 h-12 rounded-full flex items-center justify-center text-white shadow-xl transition-transform duration-300 group-hover:scale-110"
+                style="background: linear-gradient(135deg, var(--ut-accent), var(--ut-accent-2));"
+              >
+                {isVideo ? (
+                  <svg class="w-5 h-5 fill-current translate-x-0.5" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                ) : (
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm-3-7h6m-3-3v6" />
+                  </svg>
+                )}
+              </div>
+            </div>
+
+            <!-- Bottom Title Overlay -->
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <h3 class="text-sm sm:text-base font-extrabold leading-snug line-clamp-2">
+                {work.title}
+              </h3>
+            </div>
+          </div>
+
+          <div class="p-4 space-y-2.5">
+            <p class="text-xs ut-text-muted leading-relaxed line-clamp-2">
+              {work.description}
+            </p>
+            {work.tools && work.tools.length > 0 && (
+              <div class="flex flex-wrap gap-1.5">
+                {work.tools.map((tool) => (
+                  <span
+                    class="px-2 py-0.5 rounded-md text-[10px] font-mono border ut-text-soft"
+                    style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
+                  >
+                    {tool}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
