@@ -1,76 +1,115 @@
 ---
+import { ICONS } from '../utils/icons';
 import type { ModuleToggles, NicheProfileData } from '../types';
 
 interface Props {
   profile: NicheProfileData;
   modules: ModuleToggles;
+  isDemoMode: boolean;
 }
 
-const { profile, modules } = Astro.props;
+const { profile, modules, isDemoMode } = Astro.props;
+const isCreator = profile.archetype === 'creator_hub';
 ---
 
+<!-- BAGIAN 1: FAQ INTERAKTIF (Termasuk Paket Menengah & Lengkap) -->
 <section
   id="ut-faq-section"
-  data-ut-module="tosFaq"
-  class={`max-w-6xl mx-auto px-4 sm:px-6 pb-14 ${modules.tosFaq ? '' : 'hidden'}`}
+  data-ut-module="faq"
+  class={`scroll-mt-24 py-12 max-w-4xl mx-auto px-4 sm:px-6 ${modules.faq ? '' : 'hidden'}`}
 >
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-    <!-- Left: Terms of Service -->
-    <div class="lg:col-span-5 ut-surface rounded-3xl p-6 space-y-4">
-      <div>
-        <span class="inline-flex px-3 py-1 rounded-full text-[11px] font-bold ut-accent-badge mb-2" data-ut-i18n-id="Ketentuan Order" data-ut-i18n-en="Terms of Service">
-          Ketentuan Order
+  <div class="text-center space-y-2.5 mb-8">
+    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ut-accent-badge">
+      <span class="w-3.5 h-3.5" set:html={ICONS.helpCircle} />
+      <span>FAQ</span>
+    </span>
+    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight ut-text-main" data-ut-i18n-id="Pertanyaan yang Sering Diajukan" data-ut-i18n-en="Frequently Asked Questions">
+      Pertanyaan yang Sering Diajukan
+    </h2>
+  </div>
+
+  <div id="ut-faq-list" class="space-y-3">
+    {profile.faqs.map((faq, idx) => (
+      <div
+        class="ut-faq-item ut-surface rounded-2xl overflow-hidden transition-colors"
+      >
+        <button
+          type="button"
+          class="ut-faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-xs sm:text-sm font-bold ut-text-main"
+          aria-expanded={idx === 0 ? 'true' : 'false'}
+        >
+          <span>{faq.question.id}</span>
+          <span
+            class={`ut-faq-icon w-5 h-5 ut-accent-text shrink-0 transition-transform duration-200 ${
+              idx === 0 ? 'rotate-180' : ''
+            }`}
+            set:html={ICONS.chevronDown}
+          />
+        </button>
+        <div class={`ut-faq-body px-5 pb-4 text-xs sm:text-sm ut-text-muted leading-relaxed ${idx === 0 ? '' : 'hidden'}`}>
+          {faq.answer.id}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- BAGIAN 2: FITUR KHUSUS PAKET LENGKAP / PRO (ToS Kerja Sama atau Statistik Media Kit) -->
+<section
+  id="ut-pro-section"
+  data-ut-module="proExtras"
+  class={`py-12 max-w-6xl mx-auto px-4 sm:px-6 ${modules.proExtras ? '' : 'hidden'}`}
+>
+  {isDemoMode && (
+    <div class="flex items-center gap-3 mb-8">
+      <div class="h-[1px] flex-1" style="background-color: var(--ut-border);"></div>
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ut-accent-badge">
+        <span class="w-3.5 h-3.5" set:html={ICONS.crownPro} />
+        <span>Fitur Tambahan Paket Lengkap • Rp250.000 (+ Mode ID/EN &amp; Dual Theme di Atas)</span>
+      </span>
+      <div class="h-[1px] flex-1" style="background-color: var(--ut-border);"></div>
+    </div>
+  )}
+
+  <div class="ut-surface rounded-3xl p-6 sm:p-8 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="space-y-1.5">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ut-accent-badge">
+          <span class="w-3.5 h-3.5" set:html={isCreator ? ICONS.chartBar : ICONS.shieldCheck} />
+          <span id="ut-pro-badge">
+            {isCreator ? 'Media Kit & Statistik Kanal' : 'Ketentuan Layanan'}
+          </span>
         </span>
-        <h2 class="text-xl font-black" data-ut-i18n-id="Alur Kerja & Aturan Singkat" data-ut-i18n-en="Workflow & Terms">
-          Alur Kerja &amp; Aturan Singkat
+        <h2 id="ut-pro-title" class="text-xl sm:text-2xl font-extrabold ut-text-main">
+          {profile.tosTitle.id}
         </h2>
       </div>
-
-      <ul id="ut-tos-list" class="space-y-3 text-xs sm:text-sm ut-text-soft">
-        {profile.tosPoints.map((pt, idx) => (
-          <li class="flex items-start gap-2.5">
-            <span class="w-5 h-5 rounded-full ut-accent-badge text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-              {idx + 1}
-            </span>
-            <span class="leading-relaxed">{pt.id}</span>
-          </li>
-        ))}
-      </ul>
     </div>
 
-    <!-- Right: Interactive FAQ Accordion -->
-    <div class="lg:col-span-7 ut-surface rounded-3xl p-6 space-y-4">
-      <div>
-        <span class="inline-flex px-3 py-1 rounded-full text-[11px] font-bold ut-accent-badge mb-2">
-          FAQ
-        </span>
-        <h2 class="text-xl font-black" data-ut-i18n-id="Pertanyaan yang Sering Diajukan" data-ut-i18n-en="Frequently Asked Questions">
-          Pertanyaan yang Sering Diajukan
-        </h2>
-      </div>
-
-      <div id="ut-faq-list" class="space-y-2.5">
-        {profile.faqs.map((faq, idx) => (
-          <div
-            class="ut-faq-item rounded-2xl border overflow-hidden"
-            style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
-          >
-            <button
-              type="button"
-              class="ut-faq-trigger w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-xs sm:text-sm font-bold cursor-pointer"
-              aria-expanded={idx === 0 ? 'true' : 'false'}
-            >
-              <span>{faq.question.id}</span>
-              <span class="ut-faq-icon ut-accent-text text-base font-bold shrink-0">
-                {idx === 0 ? '−' : '+'}
-              </span>
-            </button>
-            <div class={`ut-faq-body px-4 pb-3.5 text-xs ut-text-muted leading-relaxed ${idx === 0 ? '' : 'hidden'}`}>
-              {faq.answer.id}
+    <!-- Container dinamis: Statistik Media Kit (Kreator) ATAU Poin ToS (Jasa) -->
+    <div id="ut-pro-content">
+      {isCreator && profile.creatorHub ? (
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {profile.creatorHub.mediaKitStats.map((st) => (
+            <div class="p-5 rounded-2xl border space-y-1.5" style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);">
+              <div class="text-2xl font-black ut-accent-text">{st.metric}</div>
+              <div class="text-sm font-bold ut-text-main">{st.label.id}</div>
+              <p class="text-xs ut-text-muted leading-relaxed">{st.detail.id}</p>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <ul class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {profile.tosPoints.map((pt, idx) => (
+            <li class="p-5 rounded-2xl border space-y-2" style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);">
+              <span class="w-7 h-7 rounded-xl ut-accent-badge text-xs font-extrabold flex items-center justify-center">
+                0{idx + 1}
+              </span>
+              <p class="text-xs sm:text-sm ut-text-soft leading-relaxed">{pt.id}</p>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   </div>
 </section>

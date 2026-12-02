@@ -1,203 +1,145 @@
 ---
-import type { ModuleToggles, NicheProfileData } from '../types';
+import { ICONS } from '../utils/icons';
+import type { NicheProfileData } from '../types';
 
 interface Props {
   profile: NicheProfileData;
-  modules: ModuleToggles;
+  isDemoMode: boolean;
 }
 
-const { profile, modules } = Astro.props;
+const { profile, isDemoMode } = Astro.props;
 ---
 
-<section id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-10">
-  <div class="ut-surface rounded-3xl p-6 sm:p-9 lg:p-11 relative overflow-hidden shadow-xl">
-    <!-- Subtle Top Accent Line -->
+<section
+  id="top"
+  class={`relative overflow-hidden flex flex-col items-center justify-center ${
+    isDemoMode ? 'pt-10 pb-20 md:pt-14 md:pb-24' : 'pt-32 pb-20 md:pt-40 md:pb-28 min-h-[85vh]'
+  }`}
+>
+  <!-- Ambient Mouse-Parallax Aura (Matched to Main Portfolio Hero) -->
+  <div
+    id="ut-hero-aura-1"
+    class="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[560px] h-[320px] sm:h-[560px] rounded-full blur-[125px] transition-transform duration-300 ease-out -z-10 opacity-45"
+    style="background: radial-gradient(circle, var(--ut-glow), transparent 70%);"
+  ></div>
+  <div
+    id="ut-hero-aura-2"
+    class="pointer-events-none absolute top-1/2 right-1/4 w-[240px] sm:w-[400px] h-[240px] sm:h-[400px] rounded-full blur-[110px] transition-transform duration-500 ease-out -z-10 opacity-30"
+    style="background: radial-gradient(circle, var(--ut-accent-2), transparent 70%);"
+  ></div>
+
+  <div class="max-w-4xl mx-auto px-6 text-center relative z-10 flex flex-col items-center">
+    <!-- 1. Pulsing Availability / Live Status Pill -->
     <div
-      class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-[2px] opacity-80"
-      style="background: linear-gradient(90deg, transparent, var(--ut-accent), var(--ut-accent-2), transparent);"
-    ></div>
+      id="ut-hero-status-pill"
+      class={`inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border backdrop-blur-xl text-xs font-semibold mb-7 shadow-lg ${
+        profile.status === 'OPEN'
+          ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-400'
+          : 'bg-rose-500/10 border-rose-500/35 text-rose-400'
+      }`}
+    >
+      <span class="relative flex h-2 w-2">
+        <span
+          class={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+            profile.status === 'OPEN' ? 'bg-emerald-400' : 'bg-rose-400'
+          }`}
+        ></span>
+        <span
+          class={`relative inline-flex rounded-full h-2 w-2 ${
+            profile.status === 'OPEN' ? 'bg-emerald-400' : 'bg-rose-400'
+          }`}
+        ></span>
+      </span>
+      <span id="ut-hero-status-text">{profile.statusNote.id}</span>
+    </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <!-- Left: Identity, Status & Bio -->
-      <div class="lg:col-span-8 space-y-5">
-        <!-- Top Badges Row -->
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span
-            id="ut-hero-status-pill"
-            class={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold border ${
-              profile.status === 'OPEN'
-                ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-400'
-                : 'bg-rose-500/10 border-rose-500/35 text-rose-400'
-            }`}
-          >
-            <span class="relative flex h-2 w-2">
-              <span
-                class={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                  profile.status === 'OPEN' ? 'bg-emerald-400' : 'bg-rose-400'
-                }`}
-              ></span>
-              <span
-                class={`relative inline-flex rounded-full h-2 w-2 ${
-                  profile.status === 'OPEN' ? 'bg-emerald-400' : 'bg-rose-400'
-                }`}
-              ></span>
-            </span>
-            <span id="ut-hero-status-text">{profile.statusNote.id}</span>
-          </span>
-
-          <span id="ut-hero-niche-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ut-accent-badge">
-            <span id="ut-hero-niche-emoji">{profile.badgeEmoji}</span>
-            <span id="ut-hero-niche-label">{profile.nicheLabel.id}</span>
-          </span>
-        </div>
-
-        <!-- Avatar + Name Block (Mobile Friendly) -->
-        <div class="flex items-center gap-4 sm:gap-5">
-          <img
-            id="ut-hero-avatar"
-            src={profile.avatarUrl}
-            alt={profile.brandName}
-            class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-cover border-2 shrink-0 shadow-lg"
-            style="border-color: var(--ut-accent-border);"
-          />
-          <div>
-            <h1 id="ut-hero-name" class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-              {profile.brandName}
-            </h1>
-            <p id="ut-hero-role" class="text-sm sm:text-base font-bold ut-gradient-text mt-0.5">
-              {profile.roleTitle.id}
-            </p>
-            <p id="ut-hero-location" class="text-xs ut-text-muted mt-1 flex items-center gap-1.5">
-              <span>📍</span>
-              <span>{profile.location}</span>
-            </p>
-          </div>
-        </div>
-
-        <!-- Tagline & Bio -->
-        <div class="space-y-2.5 max-w-2xl">
-          <p id="ut-hero-tagline" class="text-base sm:text-xl font-bold leading-snug">
-            {profile.tagline.id}
-          </p>
-          <p id="ut-hero-bio" class="text-sm sm:text-[15px] ut-text-muted leading-relaxed">
-            {profile.bio.id}
-          </p>
-        </div>
-
-        <!-- Tools Pills -->
-        <div id="ut-hero-tools" class="flex flex-wrap items-center gap-2">
-          {profile.tools.map((tool) => (
-            <span
-              class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium border ut-text-soft"
-              style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
-            >
-              {tool}
-            </span>
-          ))}
-        </div>
-
-        <!-- Primary Action Buttons -->
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a
-            id="ut-hero-primary-cta"
-            href={modules.showcase ? '#ut-works-section' : '#ut-contact-section'}
-            class="ut-btn-primary px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center gap-2"
-          >
-            <span data-ut-i18n-id={modules.showcase ? 'Lihat Galeri Karya' : 'Hubungi Sekarang'} data-ut-i18n-en={modules.showcase ? 'Explore Works' : 'Contact Now'}>
-              {modules.showcase ? 'Lihat Galeri Karya' : 'Hubungi Sekarang'}
-            </span>
-            <span>&rarr;</span>
-          </a>
-
-          <a
-            id="ut-hero-rate-cta"
-            href="#ut-ratecard-section"
-            data-ut-module="rateCardStatic"
-            class={`px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold border ut-text-soft hover:opacity-90 transition-all inline-flex items-center gap-2 ${
-              modules.rateCardStatic || modules.rateCardInteractive ? '' : 'hidden'
-            }`}
-            style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
-          >
-            <span data-ut-i18n-id="Cek Estimasi Harga" data-ut-i18n-en="Price Estimator">Cek Estimasi Harga</span>
-          </a>
-
-          <a
-            id="ut-hero-wa-cta"
-            href={`https://wa.me/${profile.whatsappNumber}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold border border-emerald-500/35 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 transition-all inline-flex items-center gap-1.5"
-          >
-            <span>💬</span>
-            <span>WhatsApp</span>
-          </a>
-        </div>
+    <!-- 2. Identity Crest (Avatar + Name + Role) -->
+    <div class="flex flex-col items-center gap-3.5 mb-6">
+      <div class="relative">
+        <img
+          id="ut-hero-avatar"
+          src={profile.avatarUrl}
+          alt={profile.brandName}
+          class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-cover border-2 shadow-2xl"
+          style="border-color: var(--ut-accent-border);"
+        />
+        <span
+          id="ut-hero-niche-icon"
+          class="absolute -bottom-2 -right-2 w-8 h-8 rounded-xl ut-surface-solid flex items-center justify-center ut-accent-text shadow-lg"
+          style="border-color: var(--ut-accent-border);"
+          set:html={ICONS[profile.iconName]}
+        />
       </div>
 
-      <!-- Right: Quick Stats & Link-in-Bio Social Cards -->
-      <div class="lg:col-span-4 space-y-4">
-        <!-- 3 Compact Stats -->
-        <div id="ut-hero-stats" class="grid grid-cols-3 gap-2.5">
-          {profile.stats.map((st) => (
-            <div
-              class="p-3 rounded-2xl border text-center"
-              style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
-            >
-              <div class="text-base sm:text-lg font-black ut-accent-text">{st.value}</div>
-              <div class="text-[10px] sm:text-[11px] ut-text-muted leading-tight mt-0.5">{st.label.id}</div>
-            </div>
-          ))}
+      <div>
+        <div id="ut-hero-name" class="text-xl sm:text-2xl font-extrabold ut-text-main tracking-tight">
+          {profile.brandName}
         </div>
+        <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 mt-1 text-xs font-mono ut-text-muted">
+          <span id="ut-hero-role" class="ut-accent-text font-semibold">{profile.roleTitle.id}</span>
+          <span class="hidden sm:inline">•</span>
+          <span class="inline-flex items-center gap-1">
+            <span class="w-3.5 h-3.5 ut-accent-text" set:html={ICONS.mapPin} />
+            <span id="ut-hero-location">{profile.location}</span>
+          </span>
+        </div>
+      </div>
+    </div>
 
-        <!-- Direct Social Links (Also powers Paket Mini Link-in-Bio!) -->
-        <div
-          class="p-4 rounded-2xl border space-y-2.5"
-          style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
-        >
-          <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider ut-text-muted">
-            <span data-ut-i18n-id="Tautan & Sosial Media" data-ut-i18n-en="Socials & Links">Tautan &amp; Sosial Media</span>
-            <span class="ut-accent-text font-mono">Direct</span>
+    <!-- 3. Display Headline (Matched to Main Portfolio Scale & Rhythm) -->
+    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight ut-text-main mb-5 leading-[1.14]">
+      <span id="ut-hero-headline-top" class="block">{profile.headlineTop.id}</span>
+      <span id="ut-hero-headline-highlight" class="block ut-gradient-text mt-1">
+        {profile.headlineHighlight.id}
+      </span>
+    </h1>
+
+    <!-- 4. Bio Paragraph -->
+    <p id="ut-hero-bio" class="text-sm sm:text-base lg:text-lg ut-text-muted leading-relaxed max-w-2xl mx-auto mb-8">
+      {profile.bio.id}
+    </p>
+
+    <!-- 5. Clean Dual CTA Row -->
+    <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12">
+      <a
+        id="ut-hero-primary-cta"
+        href="#ut-works-section"
+        class="ut-btn-primary px-7 py-3.5 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center gap-2.5"
+      >
+        <span id="ut-hero-primary-label">{profile.primaryCtaLabel.id}</span>
+        <span class="w-4 h-4" set:html={ICONS.arrowRight} />
+      </a>
+
+      <a
+        id="ut-hero-secondary-cta"
+        href="#ut-contact-section"
+        class="px-7 py-3.5 rounded-2xl text-xs sm:text-sm font-bold ut-surface ut-card-hover ut-text-main inline-flex items-center gap-2"
+      >
+        <span id="ut-hero-secondary-label">{profile.secondaryCtaLabel.id}</span>
+        <span class="w-4 h-4 ut-accent-text" set:html={ICONS.arrowUpRight} />
+      </a>
+    </div>
+
+    <!-- 6. Clean Balanced Metrics + Focus/Tools Strip -->
+    <div class="w-full max-w-3xl pt-8 border-t space-y-5" style="border-color: var(--ut-border);">
+      <div id="ut-hero-stats" class="grid grid-cols-3 gap-3 sm:gap-4">
+        {profile.stats.map((st) => (
+          <div class="ut-surface rounded-2xl p-3.5 sm:p-4 text-center">
+            <div class="text-lg sm:text-2xl font-black ut-accent-text">{st.value}</div>
+            <div class="text-[11px] sm:text-xs ut-text-muted mt-0.5">{st.label.id}</div>
           </div>
+        ))}
+      </div>
 
-          <div id="ut-hero-socials" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
-            {profile.socials.map((soc) => (
-              <a
-                href={soc.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center justify-between px-3 py-2 rounded-xl border text-xs ut-text-main transition-transform hover:translate-x-0.5"
-                style="border-color: var(--ut-border); background-color: var(--ut-card);"
-              >
-                <span class="font-bold ut-text-main">{soc.label}</span>
-                <span class="ut-text-muted font-mono text-[11px] truncate ml-2">{soc.handle}</span>
-              </a>
-            ))}
-          </div>
-
-          <!-- Donation Buttons (Saweria / Trakteer / Sociabuzz) -->
-          <div
-            id="ut-hero-donations-wrap"
-            data-ut-module="donationLinks"
-            class={modules.donationLinks && profile.donations.length > 0 ? 'pt-2 border-t space-y-2' : 'hidden pt-2 border-t space-y-2'}
-            style="border-color: var(--ut-border);"
+      <div id="ut-hero-tools" class="flex flex-wrap items-center justify-center gap-2">
+        {profile.tools.map((tool) => (
+          <span
+            class="px-3 py-1 rounded-lg text-[11px] font-mono ut-text-soft border"
+            style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
           >
-            <span class="block text-[10px] font-bold uppercase tracking-wider ut-text-muted" data-ut-i18n-id="Dukungan & Tip" data-ut-i18n-en="Support & Donations">
-              Dukungan &amp; Tip
-            </span>
-            <div id="ut-hero-donations" class="flex flex-wrap gap-2">
-              {profile.donations.map((don) => (
-                <a
-                  href={don.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="flex-1 min-w-[110px] px-3 py-2 rounded-xl text-xs font-bold text-center ut-accent-badge hover:opacity-90 transition-opacity"
-                >
-                  ☕ {don.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
+            {tool}
+          </span>
+        ))}
       </div>
     </div>
   </div>

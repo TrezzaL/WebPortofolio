@@ -1,0 +1,232 @@
+---
+// Signature Visual Effects matching Choirul Rizal's Main Portfolio:
+// 1. Top Scroll Progress Bar
+// 2. Custom Cursor Dot + Ring + Ambient Spotlight
+// 3. Interactive Connected Particle Network Canvas + Cyber Grid
+// 4. Delegated 3D Card Tilt & Radial Spotlight + Scroll Reveal
+---
+
+<!-- 1. TOP SCROLL PROGRESS BAR -->
+<div
+  id="ut-scroll-progress"
+  class="fixed top-0 left-0 h-[3px] z-[9998] w-0 transition-all duration-75 pointer-events-none"
+  style="background: linear-gradient(90deg, var(--ut-accent), var(--ut-accent-2)); box-shadow: 0 0 12px var(--ut-accent);"
+></div>
+
+<!-- 2. CUSTOM CURSOR & MOUSE SPOTLIGHT (Desktop Fine Pointer) -->
+<div
+  id="ut-cursor-dot"
+  class="fixed top-0 left-0 w-2.5 h-2.5 rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 hidden md:block"
+  style="background-color: var(--ut-accent); box-shadow: 0 0 10px var(--ut-accent);"
+></div>
+<div
+  id="ut-cursor-ring"
+  class="fixed top-0 left-0 w-9 h-9 rounded-full border pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 transition-transform duration-150 ease-out hidden md:block"
+  style="border-color: var(--ut-accent-border);"
+></div>
+<div
+  id="ut-cursor-spotlight"
+  class="fixed top-0 left-0 w-[440px] h-[440px] rounded-full blur-[105px] pointer-events-none -z-10 -translate-x-1/2 -translate-y-1/2 opacity-35 hidden md:block"
+  style="background: radial-gradient(circle, var(--ut-glow), transparent 70%);"
+></div>
+
+<!-- 3. ANIMATED BACKGROUND (PARTICLE NETWORK + CYBER GRID) -->
+<div class="fixed inset-0 -z-20 pointer-events-none overflow-hidden">
+  <div class="ut-bg-grid absolute inset-0 opacity-60"></div>
+  <canvas id="ut-particle-canvas" class="absolute inset-0 w-full h-full"></canvas>
+</div>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const root = document.documentElement;
+    const dot = document.getElementById('ut-cursor-dot');
+    const ring = document.getElementById('ut-cursor-ring');
+    const spotlight = document.getElementById('ut-cursor-spotlight');
+    const scrollProgress = document.getElementById('ut-scroll-progress');
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let ringX = mouseX;
+    let ringY = mouseY;
+
+    // A. Custom Cursor + Hero Parallax Aura
+    if (isFinePointer) {
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (dot) {
+          dot.style.left = `${mouseX}px`;
+          dot.style.top = `${mouseY}px`;
+        }
+        if (spotlight) {
+          spotlight.style.left = `${mouseX}px`;
+          spotlight.style.top = `${mouseY}px`;
+        }
+
+        // Hero ambient parallax orbs
+        const aura1 = document.getElementById('ut-hero-aura-1');
+        const aura2 = document.getElementById('ut-hero-aura-2');
+        const xOff = (mouseX - window.innerWidth / 2) * 0.035;
+        const yOff = (mouseY - window.innerHeight / 2) * 0.035;
+        if (aura1) {
+          aura1.style.transform = `translate(calc(-50% + ${xOff}px), calc(-50% + ${yOff}px))`;
+        }
+        if (aura2) {
+          aura2.style.transform = `translate(${-xOff * 1.3}px, ${-yOff * 1.3}px)`;
+        }
+      });
+
+      const animateRing = () => {
+        ringX += (mouseX - ringX) * 0.18;
+        ringY += (mouseY - ringY) * 0.18;
+        if (ring) {
+          ring.style.left = `${ringX}px`;
+          ring.style.top = `${ringY}px`;
+        }
+        requestAnimationFrame(animateRing);
+      };
+      animateRing();
+
+      // Delegated hover feedback (works even on dynamically rendered cards/buttons!)
+      document.addEventListener('mouseover', (e) => {
+        const target = e.target instanceof Element
+          ? e.target.closest('a, button, input, label, [data-clickable]')
+          : null;
+        if (target) {
+          ring?.classList.add('scale-150');
+          if (ring) ring.style.backgroundColor = 'var(--ut-accent-soft)';
+          dot?.classList.add('scale-50');
+        }
+      });
+
+      document.addEventListener('mouseout', (e) => {
+        const target = e.target instanceof Element
+          ? e.target.closest('a, button, input, label, [data-clickable]')
+          : null;
+        if (target) {
+          ring?.classList.remove('scale-150');
+          if (ring) ring.style.backgroundColor = 'transparent';
+          dot?.classList.remove('scale-50');
+        }
+      });
+
+      // Delegated 3D Card Tilt & Radial Spotlight (Zero lag, supports dynamic cards)
+      let activeCard = null;
+      document.addEventListener('mousemove', (e) => {
+        const card = e.target instanceof Element ? e.target.closest('.ut-tilt-card') : null;
+        if (activeCard && activeCard !== card) {
+          activeCard.style.transition = 'transform 0.4s ease-out';
+          activeCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+          activeCard = null;
+        }
+        if (card instanceof HTMLElement) {
+          activeCard = card;
+          card.style.transition = 'none';
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -4.5;
+          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 4.5;
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+
+          const spot = card.querySelector('.ut-card-spotlight');
+          if (spot instanceof HTMLElement) {
+            spot.style.background = `radial-gradient(340px circle at ${x}px ${y}px, var(--ut-accent-soft), transparent 70%)`;
+          }
+        }
+      });
+    }
+
+    // B. Top Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      if (scrollProgress) scrollProgress.style.width = `${pct}%`;
+    });
+
+    // C. Interactive Connected Particle Network (Auto-adapts to active niche accent!)
+    const canvas = document.getElementById('ut-particle-canvas');
+    if (canvas instanceof HTMLCanvasElement) {
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+
+        window.addEventListener('resize', () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        });
+
+        const isMobile = window.innerWidth < 768;
+        const count = isMobile ? 16 : 42;
+        const particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.38,
+          vy: (Math.random() - 0.5) * 0.38,
+          size: Math.random() * 1.9 + 0.6,
+        }));
+
+        const getAccentRgb = () => {
+          const val = getComputedStyle(root).getPropertyValue('--ut-accent-rgb').trim();
+          return val || '34, 211, 238';
+        };
+
+        let cachedRgb = getAccentRgb();
+        const obs = new MutationObserver(() => {
+          cachedRgb = getAccentRgb();
+        });
+        obs.observe(root, { attributes: true, attributeFilter: ['data-niche', 'data-template-theme'] });
+
+        const draw = () => {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${cachedRgb}, 0.34)`;
+            ctx.fill();
+
+            if (!isMobile) {
+              const dxM = p.x - mouseX;
+              const dyM = p.y - mouseY;
+              const distM = Math.sqrt(dxM * dxM + dyM * dyM);
+              if (distM < 155) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(mouseX, mouseY);
+                ctx.strokeStyle = `rgba(${cachedRgb}, ${0.24 - distM / 650})`;
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            }
+
+            for (let j = i + 1; j < particles.length; j++) {
+              const p2 = particles[j];
+              const dx = p.x - p2.x;
+              const dy = p.y - p2.y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 118) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.strokeStyle = `rgba(${cachedRgb}, ${0.11 - dist / 1100})`;
+                ctx.lineWidth = 0.5;
+                ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(draw);
+        };
+        draw();
+      }
+    }
+  });
+</script>

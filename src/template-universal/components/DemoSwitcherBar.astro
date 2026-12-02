@@ -1,5 +1,6 @@
 ---
 import { PACKAGE_TIER_PRESETS } from '../config/site.config';
+import { ICONS, type IconName } from '../utils/icons';
 import type { NicheKey, PackageTierKey } from '../types';
 
 interface Props {
@@ -10,200 +11,158 @@ interface Props {
 
 const { activeNiche, activeTier, sellerWhatsapp } = Astro.props;
 
-const niches: { key: NicheKey; icon: string; label: string }[] = [
-  { key: 'editor', icon: '🎬', label: 'Video Editor' },
-  { key: 'illustrator', icon: '🎨', label: 'Ilustrator / Desainer' },
-  { key: 'vtuber', icon: '🎙️', label: 'VTuber Lite' },
-  { key: 'photographer', icon: '📸', label: 'Fotografer' },
+const niches: { key: NicheKey; icon: IconName; label: string; sub: string }[] = [
+  { key: 'editor', icon: 'film', label: 'Video Editor', sub: 'Portofolio Jasa' },
+  { key: 'illustrator', icon: 'penTool', label: 'Desainer & Ilustrator', sub: 'Portofolio Karya' },
+  { key: 'creator', icon: 'broadcast', label: 'Kreator & VTuber', sub: 'Profil & Komunitas' },
+  { key: 'photographer', icon: 'aperture', label: 'Fotografer', sub: 'Portofolio Sesi' },
 ];
 
-const tiers: PackageTierKey[] = ['mini', 'basic', 'vtuber', 'pro'];
+const tiers: PackageTierKey[] = ['dasar', 'menengah', 'lengkap'];
+const activeTierInfo = PACKAGE_TIER_PRESETS[activeTier];
 ---
 
-<div
-  id="ut-demo-bar"
-  class="sticky top-0 z-50 border-b backdrop-blur-xl transition-colors"
-  style="background-color: var(--ut-bg-elevated); border-color: var(--ut-border);"
->
-  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
-    <!-- Niche Switcher Pills (Full width on mobile/tablet, compact row on desktop) -->
-    <div class="flex items-center gap-1.5 flex-wrap lg:flex-nowrap min-w-0">
-      <span class="hidden xl:inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider ut-text-muted pr-1.5 shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        Contoh:
-      </span>
+<section id="ut-demo-studio" class="pt-28 pb-4 max-w-5xl mx-auto px-4 sm:px-6 relative z-20">
+  <div class="ut-surface rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5 relative overflow-hidden">
+    <!-- Top Accent Glow Bar -->
+    <div
+      class="absolute inset-x-0 top-0 h-[2px]"
+      style="background: linear-gradient(90deg, transparent, var(--ut-accent), var(--ut-accent-2), transparent);"
+    ></div>
 
-      {niches.map((item) => {
-        const isActive = item.key === activeNiche;
-        return (
-          <button
-            type="button"
-            data-demo-niche={item.key}
-            aria-pressed={isActive ? 'true' : 'false'}
-            class={`demo-niche-btn shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition-all cursor-pointer ${
-              isActive ? 'ut-accent-badge shadow-sm' : 'ut-text-muted hover:opacity-90'
-            }`}
-            style={
-              isActive
-                ? ''
-                : 'border-color: var(--ut-border); background-color: transparent;'
-            }
-          >
-            <span>{item.icon}</span>
-            <span>{item.label}</span>
-          </button>
-        );
-      })}
-    </div>
-
-    <!-- Right: Tier Preview Dropdown + Order CTA -->
-    <div class="flex items-center justify-between lg:justify-end gap-2 shrink-0">
-      <span class="lg:hidden whitespace-nowrap inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider ut-text-muted">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        Demo
-      </span>
-
-      <div class="flex items-center gap-1.5 shrink-0">
-        <div class="relative">
-          <button
-            id="ut-tier-toggle-btn"
-            type="button"
-            class="whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border ut-text-soft transition-colors cursor-pointer"
-            style="border-color: var(--ut-border); background-color: var(--ut-card);"
-            title="Simulasi fitur berdasarkan paket harga"
-          >
-            <span>⚙️</span>
-            <span class="hidden sm:inline">Paket:</span>
-            <span id="ut-tier-current-label" class="font-bold ut-accent-text">
-              {PACKAGE_TIER_PRESETS[activeTier].priceLabel}
-            </span>
-          </button>
-
-          <!-- Compact Tier Popover -->
-          <div
-            id="ut-tier-popover"
-            class="hidden absolute right-0 mt-2 w-72 rounded-2xl p-3 shadow-2xl border z-50 ut-surface-solid"
-          >
-            <div class="flex items-center justify-between px-1 pb-2 mb-2 border-b" style="border-color: var(--ut-border);">
-              <span class="text-xs font-bold">Simulasi Tampilan Paket</span>
-              <span class="text-[10px] font-mono ut-text-muted">1 Template Modular</span>
-            </div>
-            <div class="space-y-1.5">
-              {tiers.map((tierKey) => {
-                const info = PACKAGE_TIER_PRESETS[tierKey];
-                const isSelected = tierKey === activeTier;
-                return (
-                  <button
-                    type="button"
-                    data-demo-tier={tierKey}
-                    class={`demo-tier-btn w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer ${
-                      isSelected ? 'ut-accent-badge' : 'hover:opacity-90'
-                    }`}
-                    style={isSelected ? '' : 'border-color: var(--ut-border);'}
-                  >
-                    <div class="flex items-center justify-between text-xs font-bold mb-0.5">
-                      <span>{info.label}</span>
-                      <span class="ut-accent-text">{info.priceLabel}</span>
-                    </div>
-                    <p class="text-[11px] leading-snug ut-text-muted">{info.summaryId}</p>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        <button
-          id="ut-open-order-sheet"
-          type="button"
-          class="ut-btn-primary whitespace-nowrap px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
-        >
-          <span>Pesan Web Ini</span>
-          <span class="hidden sm:inline">&rarr;</span>
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Modal / Sheet Info Paket Jasa Choirul Rizal (Hanya aktif di Mode Demo) -->
-<div
-  id="ut-seller-modal"
-  class="fixed inset-0 z-[90] hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
->
-  <div class="w-full max-w-lg rounded-3xl p-6 ut-surface-solid shadow-2xl space-y-4 relative">
-    <div class="flex items-start justify-between gap-4">
-      <div>
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ut-accent-badge mb-2">
-          Web Portofolio Custom • Low-Risk
+    <!-- Header Row -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--ut-border);">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-xl ut-accent-badge flex items-center justify-center shrink-0">
+          <span class="w-4 h-4" set:html={ICONS.sliders} />
         </span>
-        <h3 class="text-lg font-extrabold leading-tight">
-          Mau Punya Website Seperti Demo Ini?
-        </h3>
-        <p class="text-xs ut-text-muted mt-1">
-          Warna, foto, profil, dan fitur tinggal disesuaikan dengan branding kamu. Terima beres online &amp; gratis hosting!
-        </p>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-sm sm:text-base font-extrabold ut-text-main">
+              Panel Simulasi Template Website
+            </h2>
+            <span class="whitespace-nowrap shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-mono ut-accent-badge">
+              Live Preview
+            </span>
+          </div>
+          <p class="text-xs ut-text-muted">
+            Pilih profesi dan tingkatan paket di bawah untuk melihat perubahan tampilan &amp; batas fiturnya secara langsung.
+          </p>
+        </div>
       </div>
-      <button
-        id="ut-close-seller-modal"
-        type="button"
-        class="w-8 h-8 rounded-full border flex items-center justify-center text-sm font-bold ut-text-muted hover:opacity-80 cursor-pointer shrink-0"
-        style="border-color: var(--ut-border);"
-        aria-label="Tutup"
-      >
-        &times;
-      </button>
-    </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-      <div class="p-3 rounded-2xl border" style="border-color: var(--ut-border);">
-        <div class="flex justify-between font-bold mb-1">
-          <span>Mini (Link-in-Bio)</span>
-          <span class="ut-accent-text">Rp75rb</span>
-        </div>
-        <p class="text-[11px] ut-text-muted">Avatar, bio, status Open/Close, tombol sosmed &amp; donasi.</p>
-      </div>
-      <div class="p-3 rounded-2xl border" style="border-color: var(--ut-border);">
-        <div class="flex justify-between font-bold mb-1">
-          <span>Dasar (Portofolio)</span>
-          <span class="ut-accent-text">Rp100rb</span>
-        </div>
-        <p class="text-[11px] ut-text-muted">Galeri karya + filter kategori + update sendiri via Google Sheets.</p>
-      </div>
-      <div class="p-3 rounded-2xl border" style="border-color: var(--ut-border);">
-        <div class="flex justify-between font-bold mb-1">
-          <span>VTuber Lite</span>
-          <span class="ut-accent-text">Rp150rb</span>
-        </div>
-        <p class="text-[11px] ut-text-muted">Tema karakter/lore + jadwal live + klip &amp; link Saweria/Trakteer.</p>
-      </div>
-      <div class="p-3 rounded-2xl border ut-accent-badge">
-        <div class="flex justify-between font-bold mb-1">
-          <span>Pro (Siap Jualan)</span>
-          <span>Rp225–300rb</span>
-        </div>
-        <p class="text-[11px] opacity-85">Rate Card Interaktif WA + Testimoni + ToS/FAQ + 2 Bahasa.</p>
-      </div>
-    </div>
-
-    <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-      <a
-        id="ut-seller-wa-link"
-        href={`https://wa.me/${sellerWhatsapp}?text=${encodeURIComponent('Halo Choirul, aku tertarik pesan website portofolio seperti demo! Niche saya: ' + activeNiche)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="ut-btn-primary flex-1 py-3 px-4 rounded-2xl text-xs font-bold flex items-center justify-center gap-2"
-      >
-        <span>Chat &amp; Konsultasi via WhatsApp</span>
-        <span>&rarr;</span>
-      </a>
       <a
         href="/"
-        class="py-3 px-4 rounded-2xl text-xs font-semibold border flex items-center justify-center ut-text-soft hover:opacity-80"
-        style="border-color: var(--ut-border);"
+        class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-semibold ut-text-soft hover:opacity-90 transition-opacity shrink-0"
+        style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
       >
-        Portofolio Developer
+        <span class="w-3.5 h-3.5" set:html={ICONS.arrowLeft} />
+        <span>Kembali ke Portofolio Utama</span>
+      </a>
+    </div>
+
+    <!-- STEP 1: Pilih Kategori / Profesi -->
+    <div class="space-y-2">
+      <div class="text-[11px] font-bold uppercase tracking-wider ut-text-muted">
+        1. Pilih Jenis Website
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        {niches.map((item) => {
+          const isActive = item.key === activeNiche;
+          return (
+            <button
+              type="button"
+              data-demo-niche={item.key}
+              aria-pressed={isActive ? 'true' : 'false'}
+              class={`demo-niche-btn text-left p-3 rounded-2xl border transition-all flex items-center gap-3 ${
+                isActive ? 'ut-accent-badge shadow-sm' : 'ut-text-soft hover:opacity-95'
+              }`}
+              style={isActive ? '' : 'border-color: var(--ut-border); background-color: var(--ut-bg-elevated);'}
+            >
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border" style="border-color: var(--ut-border); background-color: var(--ut-card);">
+                <span class="w-4 h-4 ut-accent-text" set:html={ICONS[item.icon]} />
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold ut-text-main truncate">{item.label}</div>
+                <div class="text-[10px] ut-text-muted truncate">{item.sub}</div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- STEP 2: Pilih Tingkatan Paket (Jelas Batasannya) -->
+    <div class="space-y-2">
+      <div class="text-[11px] font-bold uppercase tracking-wider ut-text-muted">
+        2. Pilih Tingkatan Paket (Bandingkan Fitur Dasar vs Menengah vs Lengkap)
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+        {tiers.map((tierKey) => {
+          const info = PACKAGE_TIER_PRESETS[tierKey];
+          const isSelected = tierKey === activeTier;
+          return (
+            <button
+              type="button"
+              data-demo-tier={tierKey}
+              aria-pressed={isSelected ? 'true' : 'false'}
+              class={`demo-tier-btn text-left p-3.5 rounded-2xl border transition-all flex flex-col justify-between gap-2 ${
+                isSelected ? 'ut-accent-badge shadow-sm' : 'ut-text-soft hover:opacity-95'
+              }`}
+              style={isSelected ? '' : 'border-color: var(--ut-border); background-color: var(--ut-bg-elevated);'}
+            >
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="inline-flex items-center gap-2 text-xs font-extrabold ut-text-main">
+                  <span class="w-4 h-4 ut-accent-text shrink-0" set:html={ICONS[info.iconName]} />
+                  <span>{info.labelId}</span>
+                </span>
+                <span class="text-xs font-black ut-accent-text">{info.priceLabel}</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                {info.highlightsId.map((chip) => (
+                  <span
+                    class="px-2 py-0.5 rounded-md text-[10px] font-medium border ut-text-muted"
+                    style="border-color: var(--ut-border); background-color: var(--ut-card);"
+                  >
+                    {chip}
+                  </span>
+                ))}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- Active Package Summary & Order Action -->
+    <div
+      class="p-3.5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+      style="border-color: var(--ut-accent-border); background-color: var(--ut-accent-soft);"
+    >
+      <p id="ut-demo-summary-text" class="text-xs leading-relaxed ut-text-main">
+        {activeTierInfo.summaryServiceId}
+      </p>
+      <a
+        id="ut-seller-wa-link"
+        href={`https://wa.me/${sellerWhatsapp}?text=${encodeURIComponent('Halo Choirul, saya tertarik buat website Paket Menengah (Rp175.000) untuk Video Editor.')}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ut-btn-primary px-4 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap"
+      >
+        <span class="w-4 h-4" set:html={ICONS.whatsapp} />
+        <span id="ut-seller-wa-label">Pesan {activeTierInfo.labelId}</span>
       </a>
     </div>
   </div>
-</div>
+</section>
+
+<!-- Floating Quick-Return Pill when user scrolls deep down -->
+<a
+  id="ut-floating-switch-btn"
+  href="#ut-demo-studio"
+  class="fixed bottom-5 right-5 z-40 hidden items-center gap-2 px-4 py-2.5 rounded-full ut-surface shadow-2xl text-xs font-bold ut-text-main hover:scale-105 transition-transform"
+  style="border-color: var(--ut-accent-border);"
+>
+  <span class="w-4 h-4 ut-accent-text" set:html={ICONS.sliders} />
+  <span>Ganti Paket / Profesi</span>
+</a>

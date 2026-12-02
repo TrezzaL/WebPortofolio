@@ -1,4 +1,5 @@
 ---
+import { ICONS, getSocialIconSvg } from '../utils/icons';
 import type { NicheProfileData } from '../types';
 
 interface Props {
@@ -11,72 +12,120 @@ const { profile, isDemoMode, sellerBrand } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<section id="ut-contact-section" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
-  <div class="ut-surface rounded-3xl p-6 sm:p-10 text-center space-y-5 relative overflow-hidden">
+<section id="ut-contact-section" class="scroll-mt-24 py-16 max-w-5xl mx-auto px-4 sm:px-6">
+  <div class="ut-surface rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl space-y-8 relative overflow-hidden">
     <div
-      class="absolute inset-x-0 top-0 h-[2px] opacity-80"
+      class="absolute inset-x-0 top-0 h-[2px]"
       style="background: linear-gradient(90deg, transparent, var(--ut-accent), var(--ut-accent-2), transparent);"
     ></div>
 
-    <span class="inline-flex px-3 py-1 rounded-full text-xs font-bold ut-accent-badge" data-ut-i18n-id="Siap Mulai Proyek?" data-ut-i18n-en="Ready to Collaborate?">
-      Siap Mulai Proyek?
-    </span>
-
-    <h2 class="text-2xl sm:text-4xl font-black tracking-tight max-w-2xl mx-auto">
-      <span data-ut-i18n-id="Diskusi Santai Langsung Lewat Chat" data-ut-i18n-en="Fast & Simple Chat Discussion">
-        Diskusi Santai Langsung Lewat Chat
+    <!-- Header -->
+    <div class="text-center max-w-2xl mx-auto space-y-3">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold ut-accent-badge">
+        <span class="w-2 h-2 rounded-full bg-current animate-ping"></span>
+        <span data-ut-i18n-id="Koneksi & Tautan Resmi" data-ut-i18n-en="Connect & Official Links">
+          Koneksi &amp; Tautan Resmi
+        </span>
       </span>
-    </h2>
 
-    <p class="text-xs sm:text-sm ut-text-muted max-w-lg mx-auto leading-relaxed" data-ut-i18n-id="Tidak perlu meeting panjang—kirim brief atau referensi karyamu lewat WhatsApp atau Discord, langsung kami estimasikan." data-ut-i18n-en="No long meetings needed—send your project brief or reference links via WhatsApp or Discord for a quick quote.">
-      Tidak perlu meeting panjang—kirim brief atau referensi karyamu lewat WhatsApp atau Discord, langsung kami estimasikan.
-    </p>
+      <h2 id="ut-contact-heading" class="text-2xl sm:text-4xl font-extrabold tracking-tight ut-text-main">
+        {profile.archetype === 'creator_hub'
+          ? 'Ikuti Kanal Resmi & Dukungan Komunitas'
+          : 'Mulai Diskusi Proyek Lewat Chat'}
+      </h2>
 
-    <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+      <p id="ut-contact-sub" class="text-xs sm:text-sm ut-text-muted leading-relaxed">
+        {profile.archetype === 'creator_hub'
+          ? 'Temukan seluruh kanal sosial media aktif, server komunitas, serta halaman apresiasi karya di satu tempat.'
+          : 'Tanpa perlu meeting tatap muka—cukup kirimkan brief atau referensi karyamu lewat WhatsApp atau sosial media.'}
+      </p>
+    </div>
+
+    <!-- Social Links Uniform Grid (Clean Custom SVG Icons) -->
+    <div id="ut-contact-socials" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      {profile.socials.map((soc) => (
+        <a
+          href={soc.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group p-4 rounded-2xl border flex items-center justify-between gap-3 transition-transform hover:-translate-y-0.5"
+          style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-9 h-9 rounded-xl ut-accent-badge flex items-center justify-center shrink-0">
+              <span class="w-4 h-4" set:html={getSocialIconSvg(soc.kind)} />
+            </span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold ut-text-main truncate">{soc.label}</div>
+              <div class="text-[11px] font-mono ut-text-muted truncate">{soc.handle}</div>
+            </div>
+          </div>
+          <span class="w-3.5 h-3.5 ut-text-muted group-hover:translate-x-0.5 transition-transform shrink-0" set:html={ICONS.arrowUpRight} />
+        </a>
+      ))}
+    </div>
+
+    <!-- Support / Donation Links (Visible when profile has donations, e.g. Kreator & VTuber / Ilustrator) -->
+    <div
+      id="ut-contact-donations-wrap"
+      class={profile.donations.length > 0 ? 'pt-4 border-t space-y-3' : 'hidden pt-4 border-t space-y-3'}
+      style="border-color: var(--ut-border);"
+    >
+      <div class="text-center text-xs font-bold uppercase tracking-wider ut-text-muted" data-ut-i18n-id="Dukungan & Apresiasi Karya" data-ut-i18n-en="Creator Support & Tips">
+        Dukungan &amp; Apresiasi Karya
+      </div>
+      <div id="ut-contact-donations" class="flex flex-wrap items-center justify-center gap-3">
+        {profile.donations.map((don) => (
+          <a
+            href={don.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-3 rounded-2xl text-xs font-bold ut-accent-badge hover:opacity-90 transition-opacity inline-flex items-center gap-2"
+          >
+            <span class="w-4 h-4" set:html={ICONS.heartSupport} />
+            <span>{don.label} — {don.handle}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Primary Direct Contact Action -->
+    <div class="pt-2 flex justify-center">
       <a
         id="ut-footer-wa-btn"
         href={`https://wa.me/${profile.whatsappNumber}`}
         target="_blank"
         rel="noopener noreferrer"
-        class="ut-btn-primary px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-2"
+        class="ut-btn-primary px-7 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-2.5"
       >
-        <span>💬</span>
-        <span data-ut-i18n-id="Chat WhatsApp Sekarang" data-ut-i18n-en="Chat on WhatsApp">
-          Chat WhatsApp Sekarang
+        <span class="w-4 h-4" set:html={ICONS.whatsapp} />
+        <span id="ut-footer-wa-label">
+          {profile.archetype === 'creator_hub' ? 'Kontak Bisnis & Kolaborasi' : 'Hubungi Langsung via WhatsApp'}
         </span>
-      </a>
-
-      <a
-        id="ut-footer-social-btn"
-        href={profile.socials[0]?.url || '#top'}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold border ut-text-soft hover:opacity-90"
-        style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
-      >
-        {profile.socials[0]?.label || 'Social'} ({profile.socials[0]?.handle || profile.handle})
       </a>
     </div>
   </div>
 </section>
 
-<footer class="border-t py-6 text-xs ut-text-muted" style="border-color: var(--ut-border);">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-    <p>
-      &copy; {year} <strong id="ut-footer-brand" class="ut-text-soft">{profile.brandName}</strong>
-      <span id="ut-footer-demo-tag" class={isDemoMode ? 'ml-2 px-2 py-0.5 rounded-md text-[10px] ut-accent-badge' : 'hidden'}>
-        Demo Template Portofolio Universal
-      </span>
-    </p>
+<footer class="border-t py-8 text-xs ut-text-muted" style="border-color: var(--ut-border);">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full" style="background-color: var(--ut-accent);"></span>
+      <p>
+        &copy; {year} <strong id="ut-footer-brand" class="ut-text-main">{profile.brandName}</strong>. All rights reserved.
+      </p>
+    </div>
+
     {isDemoMode ? (
       <div class="flex items-center gap-3">
-        <span>Template by <strong class="ut-text-soft">{sellerBrand}</strong></span>
-        <a href="/" class="ut-accent-text font-semibold hover:underline">
-          Lihat Web Utama &rarr;
+        <span>Template oleh <strong class="ut-text-main">{sellerBrand}</strong></span>
+        <a href="/" class="inline-flex items-center gap-1 ut-accent-text font-bold hover:underline">
+          <span>Portofolio Utama</span>
+          <span class="w-3.5 h-3.5" set:html={ICONS.arrowRight} />
         </a>
       </div>
     ) : (
-      <span>Powered by Static Web + Google Sheets</span>
+      <span>Built with Fast Static Web &amp; Google Sheets</span>
     )}
   </div>
 </footer>

@@ -1,4 +1,5 @@
 ---
+import { ICONS } from '../utils/icons';
 import type { ModuleToggles, NicheProfileData } from '../types';
 
 interface Props {
@@ -12,35 +13,42 @@ const { profile, modules } = Astro.props;
 <section
   id="ut-testimonials-section"
   data-ut-module="testimonials"
-  class={`max-w-6xl mx-auto px-4 sm:px-6 pb-14 ${modules.testimonials && profile.testimonials.length > 0 ? '' : 'hidden'}`}
+  class={`scroll-mt-24 py-14 max-w-6xl mx-auto px-4 sm:px-6 ${modules.testimonials && profile.testimonials.length > 0 ? '' : 'hidden'}`}
 >
-  <div class="space-y-1.5 mb-6">
-    <span class="inline-flex px-3 py-1 rounded-full text-[11px] font-bold ut-accent-badge" data-ut-i18n-id="Ulasan Klien" data-ut-i18n-en="Client Reviews">
-      Ulasan Klien
+  <div class="space-y-2.5 mb-8">
+    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ut-accent-badge">
+      <span class="w-3.5 h-3.5" set:html={ICONS.sparkles} />
+      <span id="ut-testimonials-badge">{profile.testimonialsBadge.id}</span>
     </span>
-    <h2 class="text-2xl sm:text-3xl font-black tracking-tight" data-ut-i18n-id="Kata Mereka yang Sudah Order" data-ut-i18n-en="What Clients Say">
-      Kata Mereka yang Sudah Order
+    <h2 id="ut-testimonials-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight ut-text-main">
+      {profile.testimonialsTitle.id}
     </h2>
   </div>
 
-  <div id="ut-testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <div id="ut-testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
     {profile.testimonials.map((item) => (
-      <article class="ut-surface rounded-3xl p-5 flex flex-col justify-between gap-4">
-        <div class="space-y-3">
-          <div class="flex items-center gap-1 text-amber-400 text-xs">
-            {'★'.repeat(item.rating)}
+      <article class="ut-tilt-card group relative ut-surface ut-card-hover rounded-3xl p-6 flex flex-col justify-between gap-5 overflow-hidden">
+        <div class="ut-card-spotlight pointer-events-none absolute inset-0 -z-10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+
+        <div class="space-y-3.5">
+          <div class="flex items-center gap-1 text-amber-400">
+            {Array.from({ length: item.rating }).map(() => (
+              <span class="w-4 h-4" set:html={ICONS.starFilled} />
+            ))}
           </div>
           <p class="text-xs sm:text-sm leading-relaxed ut-text-soft">
             “{item.quote.id}”
           </p>
         </div>
-        <div class="pt-3 border-t flex items-center justify-between gap-2" style="border-color: var(--ut-border);">
+
+        <div class="pt-4 border-t flex items-center justify-between gap-2" style="border-color: var(--ut-border);">
           <div>
-            <div class="text-xs font-extrabold">{item.clientName}</div>
+            <div class="text-xs sm:text-sm font-extrabold ut-text-main">{item.clientName}</div>
             <div class="text-[11px] ut-text-muted">{item.roleOrChannel}</div>
           </div>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
-            Verified
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
+            <span class="w-3 h-3" set:html={ICONS.check} />
+            <span>Verified</span>
           </span>
         </div>
       </article>

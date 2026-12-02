@@ -1,6 +1,10 @@
-export type NicheKey = 'editor' | 'illustrator' | 'vtuber' | 'photographer';
+import type { IconName } from './utils/icons';
 
-export type PackageTierKey = 'mini' | 'basic' | 'vtuber' | 'pro';
+export type NicheKey = 'editor' | 'illustrator' | 'creator' | 'photographer';
+
+export type NicheArchetype = 'service' | 'creator_hub';
+
+export type PackageTierKey = 'dasar' | 'menengah' | 'lengkap';
 
 export type MediaType = 'youtube' | 'gdrive' | 'image' | 'link' | 'demo-reel';
 
@@ -14,14 +18,13 @@ export interface LocalizedText {
 export interface ModuleToggles {
   showcase: boolean;
   sheetsSync: boolean;
-  vtuberSchedule: boolean;
-  donationLinks: boolean;
-  rateCardStatic: boolean;
-  rateCardInteractive: boolean;
-  tosFaq: boolean;
-  testimonials: boolean;
-  bilingual: boolean;
-  dualTheme: boolean;
+  creatorHubInfo: boolean; // Paket Menengah+ (khusus Kreator & VTuber: Profil/Lore + Jadwal Mingguan)
+  rateEstimator: boolean;  // Paket Menengah+ (khusus Jasa: Daftar Paket + Kalkulator Estimasi WA)
+  testimonials: boolean;   // Paket Menengah+ (Ulasan Klien / Sorotan Komunitas)
+  faq: boolean;            // Paket Menengah+ (Tanya Jawab)
+  proExtras: boolean;      // Paket Lengkap (Ketentuan ToS Jasa / Statistik Media Kit Kreator)
+  bilingual: boolean;      // Paket Lengkap (ID / EN)
+  dualTheme: boolean;      // Paket Lengkap (Dark / Light)
 }
 
 export interface SocialLink {
@@ -61,8 +64,7 @@ export interface RateAddonItem {
   id: string;
   name: LocalizedText;
   price: number;
-  isMultiplier?: boolean; // true = +percentage (e.g. 50 for +50%)
-  hint?: LocalizedText;
+  isMultiplier?: boolean;
 }
 
 export interface TestimonialItem {
@@ -78,33 +80,32 @@ export interface FaqItem {
   answer: LocalizedText;
 }
 
-export interface VtuberScheduleItem {
+export interface ScheduleItem {
   day: LocalizedText;
   time: string;
   title: LocalizedText;
   platform: string;
-  status?: 'live' | 'upcoming' | 'off';
+  isHighlight?: boolean;
 }
 
-export interface VtuberLore {
-  oshiMark: string;
-  fanName: string;
-  hashtags: string[];
-  height: string;
-  debutDate: string;
-  credits: string;
-  schedule: VtuberScheduleItem[];
+export interface CreatorHubProfile {
+  personaFacts: { label: LocalizedText; value: string }[];
+  communityTags: string[];
+  schedule: ScheduleItem[];
+  mediaKitStats: { metric: string; label: LocalizedText; detail: LocalizedText }[];
 }
 
 export interface NicheProfileData {
   niche: NicheKey;
+  archetype: NicheArchetype;
   nicheLabel: LocalizedText;
-  badgeEmoji: string;
+  iconName: IconName;
   accentPreset: NicheKey;
   brandName: string;
   handle: string;
   roleTitle: LocalizedText;
-  tagline: LocalizedText;
+  headlineTop: LocalizedText;
+  headlineHighlight: LocalizedText;
   bio: LocalizedText;
   avatarUrl: string;
   status: 'OPEN' | 'CLOSE';
@@ -115,15 +116,21 @@ export interface NicheProfileData {
   socials: SocialLink[];
   donations: SocialLink[];
   whatsappNumber: string;
+  primaryCtaLabel: LocalizedText;
+  secondaryCtaLabel: LocalizedText;
+  worksBadge: LocalizedText;
   worksTitle: LocalizedText;
   worksSubtitle: LocalizedText;
   works: WorkItem[];
   rateServices: RateServiceItem[];
   rateAddons: RateAddonItem[];
+  testimonialsTitle: LocalizedText;
+  testimonialsBadge: LocalizedText;
   testimonials: TestimonialItem[];
+  tosTitle: LocalizedText;
   tosPoints: LocalizedText[];
   faqs: FaqItem[];
-  vtuberLore?: VtuberLore;
+  creatorHub?: CreatorHubProfile;
 }
 
 export interface SiteConfig {

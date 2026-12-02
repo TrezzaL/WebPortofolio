@@ -1,5 +1,6 @@
 ---
 import '../styles/template.css';
+import TemplateVisualEffects from '../components/TemplateVisualEffects.astro';
 import type { NicheKey } from '../types';
 
 interface Props {
@@ -63,9 +64,10 @@ const {
               designer: 'illustrator',
               artist: 'illustrator',
               desainer: 'illustrator',
-              vtuber: 'vtuber',
-              streamer: 'vtuber',
-              creator: 'vtuber',
+              creator: 'creator',
+              vtuber: 'creator',
+              streamer: 'creator',
+              kreator: 'creator',
               photographer: 'photographer',
               fotografer: 'photographer',
               photo: 'photographer',
@@ -74,7 +76,7 @@ const {
             root.setAttribute('data-niche', niche);
 
             var rawPkg = (params.get('pkg') || '').toLowerCase();
-            if (niche !== defaultNiche || (rawPkg && rawPkg !== 'pro') || params.get('sheet')) {
+            if (niche !== defaultNiche || (rawPkg && rawPkg !== 'menengah') || params.get('sheet')) {
               root.classList.add('demo-hydrating');
               setTimeout(function () {
                 root.classList.remove('demo-hydrating');
@@ -88,19 +90,7 @@ const {
     </script>
   </head>
   <body class="ut-body min-h-screen antialiased selection:bg-cyan-500/30 selection:text-white overflow-x-hidden">
-    <!-- Background Grid & Ambient Glows -->
-    <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
-      <div class="ut-bg-grid absolute inset-0"></div>
-      <div
-        class="absolute -top-32 left-1/2 -translate-x-1/2 w-[540px] h-[360px] rounded-full blur-[130px] opacity-30"
-        style="background: radial-gradient(circle, var(--ut-accent), transparent 70%);"
-      ></div>
-      <div
-        class="absolute bottom-0 right-0 w-[420px] h-[320px] rounded-full blur-[130px] opacity-20"
-        style="background: radial-gradient(circle, var(--ut-accent-2), transparent 70%);"
-      ></div>
-    </div>
-
+    <TemplateVisualEffects />
     <div id="ut-app-root">
       <slot />
     </div>

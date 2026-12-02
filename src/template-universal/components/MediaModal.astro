@@ -1,5 +1,5 @@
 ---
-// Unified Media Modal: Lazy iframe (YouTube/Drive/IG/TikTok) + Interactive Demo Reel + Zoomable Image Lightbox
+import { ICONS } from '../utils/icons';
 ---
 
 <div
@@ -11,60 +11,59 @@
 >
   <div class="w-full max-w-4xl rounded-3xl overflow-hidden ut-surface-solid border shadow-2xl flex flex-col max-h-[92vh]">
     <!-- Top Modal Header -->
-    <div class="px-4 sm:px-5 py-3 border-b flex items-center justify-between gap-3" style="border-color: var(--ut-border);">
-      <div class="min-w-0">
-        <div class="flex items-center gap-2">
-          <span id="ut-modal-badge" class="px-2 py-0.5 rounded-md text-[10px] font-bold ut-accent-badge shrink-0">
-            Preview
-          </span>
-          <h3 id="ut-modal-title" class="text-xs sm:text-sm font-extrabold truncate">
-            Media Preview
-          </h3>
-        </div>
+    <div class="px-4 sm:px-6 py-3.5 border-b flex items-center justify-between gap-3" style="border-color: var(--ut-border);">
+      <div class="min-w-0 flex items-center gap-2.5">
+        <span id="ut-modal-badge" class="px-2.5 py-0.5 rounded-md text-[10px] font-bold ut-accent-badge shrink-0">
+          Preview
+        </span>
+        <h3 id="ut-modal-title" class="text-xs sm:text-sm font-extrabold ut-text-main truncate">
+          Media Preview
+        </h3>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
         <button
           id="ut-modal-zoom-btn"
           type="button"
-          class="hidden whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold border ut-text-soft hover:opacity-80 cursor-pointer"
+          class="hidden whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold border ut-text-soft hover:opacity-80 inline-flex items-center gap-1.5"
           style="border-color: var(--ut-border);"
         >
-          🔍 Zoom
+          <span class="w-3.5 h-3.5" set:html={ICONS.zoomIn} />
+          <span>Perbesar</span>
         </button>
         <button
           id="ut-modal-prev"
           type="button"
-          class="w-8 h-8 rounded-xl border flex items-center justify-center text-xs font-bold ut-text-soft hover:opacity-80 cursor-pointer"
+          class="w-8 h-8 rounded-xl border flex items-center justify-center ut-text-soft hover:opacity-80"
           style="border-color: var(--ut-border);"
           aria-label="Sebelumnya"
         >
-          &larr;
+          <span class="w-4 h-4" set:html={ICONS.arrowLeft} />
         </button>
         <button
           id="ut-modal-next"
           type="button"
-          class="w-8 h-8 rounded-xl border flex items-center justify-center text-xs font-bold ut-text-soft hover:opacity-80 cursor-pointer"
+          class="w-8 h-8 rounded-xl border flex items-center justify-center ut-text-soft hover:opacity-80"
           style="border-color: var(--ut-border);"
           aria-label="Berikutnya"
         >
-          &rarr;
+          <span class="w-4 h-4" set:html={ICONS.arrowRight} />
         </button>
         <button
           id="ut-modal-close"
           type="button"
-          class="w-8 h-8 rounded-xl border flex items-center justify-center text-sm font-bold ut-text-soft hover:opacity-80 cursor-pointer"
+          class="w-8 h-8 rounded-xl border flex items-center justify-center ut-text-soft hover:opacity-80"
           style="border-color: var(--ut-border);"
           aria-label="Tutup Preview"
         >
-          &times;
+          <span class="w-4 h-4" set:html={ICONS.close} />
         </button>
       </div>
     </div>
 
     <!-- Modal Stage -->
     <div class="relative bg-zinc-950 flex-1 overflow-auto flex items-center justify-center p-3 sm:p-5 min-h-[280px]">
-      <!-- 1. Lazy Iframe Container (YouTube / Google Drive / IG / TikTok) -->
+      <!-- 1. Lazy Iframe Container -->
       <div id="ut-modal-iframe-wrap" class="hidden w-full max-w-3xl aspect-video rounded-2xl overflow-hidden bg-black border border-zinc-800">
         <iframe
           id="ut-modal-iframe"
@@ -82,11 +81,12 @@
           id="ut-modal-image"
           src=""
           alt="Preview"
-          class="w-full h-[56vh] max-w-full object-contain rounded-2xl transition-transform duration-300 cursor-zoom-in mx-auto block"
+          data-clickable="true"
+          class="w-full h-[56vh] max-w-full object-contain rounded-2xl transition-transform duration-300 mx-auto block"
         />
       </div>
 
-      <!-- 3. Built-in Interactive Demo Reel Player (Zero broken external YouTube links!) -->
+      <!-- 3. Built-in Interactive Demo Reel Player -->
       <div id="ut-modal-reel-wrap" class="hidden w-full flex-col items-center justify-center">
         <div
           id="ut-reel-stage"
@@ -110,10 +110,10 @@
             ))}
           </div>
 
-          <!-- Controls Bar (Positioned cleanly at bottom so top artwork badges stay unobstructed) -->
+          <!-- Controls Bar -->
           <div class="relative z-10 space-y-2 pt-3">
             <div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono text-zinc-200">
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 border border-white/15 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/75 border border-white/15 whitespace-nowrap">
                 <span id="ut-reel-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span>SHOWREEL</span>
               </span>
@@ -122,7 +122,7 @@
               </span>
             </div>
 
-            <div class="w-full h-1.5 rounded-full bg-white/20 overflow-hidden cursor-pointer" id="ut-reel-track">
+            <div class="w-full h-1.5 rounded-full bg-white/20 overflow-hidden" id="ut-reel-track">
               <div
                 id="ut-reel-progress"
                 class="h-full w-0 transition-all duration-150"
@@ -134,12 +134,13 @@
               <button
                 id="ut-reel-play-btn"
                 type="button"
-                class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 font-bold cursor-pointer"
+                class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 font-bold inline-flex items-center gap-1.5"
               >
-                ⏸ Pause Preview
+                <span id="ut-reel-play-icon" class="w-3.5 h-3.5" set:html={ICONS.pause} />
+                <span id="ut-reel-play-text">Jeda Preview</span>
               </button>
               <span class="text-[10px] sm:text-[11px] text-zinc-300">
-                Di web klien otomatis putar YouTube / Google Drive
+                Otomatis memutar video YouTube / Google Drive di web asli
               </span>
             </div>
           </div>
@@ -148,7 +149,7 @@
     </div>
 
     <!-- Modal Caption Footer -->
-    <div class="px-4 sm:px-5 py-3 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-2" style="border-color: var(--ut-border);">
+    <div class="px-4 sm:px-6 py-3.5 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-2" style="border-color: var(--ut-border);">
       <p id="ut-modal-desc" class="text-xs ut-text-muted leading-relaxed"></p>
       <div id="ut-modal-tools" class="flex flex-wrap gap-1.5 shrink-0"></div>
     </div>

@@ -3,10 +3,10 @@ import type {
   MediaType,
   NicheProfileData,
   RateServiceItem,
+  ScheduleItem,
   SiteConfig,
   SocialLink,
   TestimonialItem,
-  VtuberScheduleItem,
   WorkItem,
 } from '../types';
 
@@ -25,7 +25,7 @@ export interface SheetsSyncResult {
   works?: WorkItem[];
   rateServices?: RateServiceItem[];
   testimonials?: TestimonialItem[];
-  schedule?: VtuberScheduleItem[];
+  schedule?: ScheduleItem[];
   syncedTabs: string[];
 }
 
@@ -54,7 +54,6 @@ function tableToRecords(table: GvizTable): { headers: string[]; rows: Record<str
   let headers = table.cols.map((col) => normalizeHeader(col.label || ''));
   let dataRows = table.rows || [];
 
-  // Fallback if Google Visualization did not populate col.label
   const hasAnyLabel = headers.some((h) => h.length > 0);
   if (!hasAnyLabel && dataRows.length > 0) {
     headers = (dataRows[0].c || []).map((cell) => normalizeHeader(String(cell?.v ?? '')));
@@ -127,12 +126,6 @@ function normalizePhone(raw: string): string {
   return digits;
 }
 
-/**
- * Mengambil data portofolio langsung dari Google Sheets publik (Share -> Viewer)
- * Mendukung 2 format sekaligus:
- * 1. Format ringkas dari panduan-update-konten.pdf (Tab Pengaturan & Portofolio)
- * 2. Format universal multi-media (Tab Pengaturan, Karya, RateCard, Testimoni, Jadwal)
- */
 export async function fetchSheetsPortfolio(
   sheetId: string,
   config: SiteConfig
@@ -140,7 +133,7 @@ export async function fetchSheetsPortfolio(
   const cleanId = sheetId.trim();
   if (!cleanId) return null;
 
-  const cacheKey = `ut-sheets-v1:${cleanId}`;
+  const cacheKey = `ut-sheets-v2:${cleanId}`;
   try {
     const cachedRaw = sessionStorage.getItem(cacheKey);
     if (cachedRaw) {
@@ -156,7 +149,7 @@ export async function fetchSheetsPortfolio(
   const tabs = config.googleSheets.tabs;
   const result: SheetsSyncResult = { profilePatch: {}, syncedTabs: [] };
 
-  // 1. Tab Pengaturan (key-value)
+  // 1. Tab Pengaturan
   try {
     const settingsTab = await fetchTab(cleanId, tabs.settings);
     if (settingsTab && settingsTab.rows.length > 0) {
@@ -178,9 +171,6 @@ export async function fetchSheetsPortfolio(
           const patch: Partial<NicheProfileData> = {};
           if (kv.nama || kv.brand || kv.nama_brand) {
             patch.brandName = kv.nama || kv.brand || kv.nama_brand;
-          }
-          if (kv.tagline) {
-            patch.tagline = { id: kv.tagline, en: kv.tagline_en || kv.tagline };
           }
           if (kv.bio || kv.deskripsi) {
             const b = kv.bio || kv.deskripsi;
@@ -219,7 +209,7 @@ export async function fetchSheetsPortfolio(
             socialList.push({ label: 'X / Twitter', handle: h, url: h.startsWith('http') ? h : `https://x.com/${h.replace(/^@/, '')}`, kind: 'x' });
           }
           if (kv.saweria) donationList.push({ label: 'Saweria', handle: 'Dukung Karya', url: kv.saweria, kind: 'saweria' });
-          if (kv.trakteer) donationList.push({ label: 'Trakteer', handle: 'Traktir Kopi', url: kv.trakteer, kind: 'trakteer' });
+          if (kv.trakteer) donationList.push({ label: 'Trakteer', handle: 'Apresiasi', url: kv.trakteer, kind: 'trakteer' });
           if (kv.sociabuzz) donationList.push({ label: 'Sociabuzz', handle: 'Support', url: kv.sociabuzz, kind: 'sociabuzz' });
 
           if (socialList.length > 0) patch.socials = socialList;
@@ -229,7 +219,7 @@ export async function fetchSheetsPortfolio(
       }
     }
   } catch {
-    // ignore settings tab error
+    // ignore
   }
 
   // 2. Tab Karya / Portofolio
@@ -275,13 +265,13 @@ export async function fetchSheetsPortfolio(
           break;
         }
       } catch {
-        // try next fallback tab
+        // next fallback
       }
     }
   }
 
-  // 3. Tab RateCard (opsional)
-  if (config.modules.rateCardStatic || config.modules.rateCardInteractive) {
+  // 3. Tab RateCard
+  if (config.modules.rateEstimator) {
     try {
       const rateTab = await fetchTab(cleanId, tabs.rateCard);
       const looksLikeRates = rateTab?.headers.some((h) => ['nama_paket', 'harga_mulai', 'harga'].includes(h));
@@ -318,25 +308,27 @@ export async function fetchSheetsPortfolio(
     }
   }
 
-  // 4. Tab Testimoni (opsional)
+  // 4. Tab Testimoni
   if (config.modules.testimonials) {
     try {
       const revTab = await fetchTab(cleanId, tabs.testimonials);
       const looksLikeReviews = revTab?.headers.some((h) => ['nama_klien', 'isi_ulasan', 'ulasan', 'testimoni'].includes(h));
       if (revTab && looksLikeReviews) {
-        const reviews: TestimonialItem[] = revTab.rows.map((row, idx) => {
-          const clientName = pickField(row, ['nama_klien', 'nama', 'klien']) || 'Klien';
-          const role = pickField(row, ['peran_atau_channel', 'peran', 'channel', 'usaha']) || 'Creator';
-          const quote = pickField(row, ['isi_ulasan', 'ulasan', 'testimoni', 'komentar']);
-          const rating = Math.min(5, Math.max(1, Number(pickField(row, ['rating', 'bintang'])) || 5));
-          return {
-            id: `gs-rev-${idx}`,
-            clientName,
-            roleOrChannel: role,
-            quote: { id: quote, en: quote },
-            rating,
-          };
-        }).filter((r) => Boolean(r.quote.id));
+        const reviews: TestimonialItem[] = revTab.rows
+          .map((row, idx) => {
+            const clientName = pickField(row, ['nama_klien', 'nama', 'klien']) || 'Klien';
+            const role = pickField(row, ['peran_atau_channel', 'peran', 'channel', 'usaha']) || 'Partner';
+            const quote = pickField(row, ['isi_ulasan', 'ulasan', 'testimoni', 'komentar']);
+            const rating = Math.min(5, Math.max(1, Number(pickField(row, ['rating', 'bintang'])) || 5));
+            return {
+              id: `gs-rev-${idx}`,
+              clientName,
+              roleOrChannel: role,
+              quote: { id: quote, en: quote },
+              rating,
+            };
+          })
+          .filter((r) => Boolean(r.quote.id));
 
         if (reviews.length > 0) {
           result.testimonials = reviews;
@@ -348,13 +340,13 @@ export async function fetchSheetsPortfolio(
     }
   }
 
-  // 5. Tab Jadwal (VTuber Lite opsional)
-  if (config.modules.vtuberSchedule) {
+  // 5. Tab Jadwal (Kreator & VTuber)
+  if (config.modules.creatorHubInfo) {
     try {
       const schTab = await fetchTab(cleanId, tabs.schedule);
       const looksLikeSch = schTab?.headers.some((h) => ['hari', 'day', 'jam', 'waktu'].includes(h));
       if (schTab && looksLikeSch) {
-        const items: VtuberScheduleItem[] = schTab.rows.map((row) => {
+        const items: ScheduleItem[] = schTab.rows.map((row, idx) => {
           const day = pickField(row, ['hari', 'day']) || 'Senin';
           const time = pickField(row, ['jam', 'waktu', 'time']) || '20:00 WIB';
           const title = pickField(row, ['acara', 'judul', 'kegiatan', 'title']) || 'Live Stream';
@@ -364,6 +356,7 @@ export async function fetchSheetsPortfolio(
             time,
             title: { id: title, en: title },
             platform,
+            isHighlight: idx === 0,
           };
         });
         if (items.length > 0) {

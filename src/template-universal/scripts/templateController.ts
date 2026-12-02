@@ -1,4 +1,4 @@
-import { PACKAGE_TIER_PRESETS, siteConfig } from '../config/site.config';
+import { PACKAGE_TIER_PRESETS, resolvePackageTier, siteConfig } from '../config/site.config';
 import { DEMO_PRESETS, resolveNicheKey } from '../data/demoPresets';
 import type {
   ModuleToggles,
@@ -8,6 +8,7 @@ import type {
   SiteConfig,
   WorkItem,
 } from '../types';
+import { ICONS, getSocialIconSvg } from '../utils/icons';
 import { resolveMedia } from '../utils/media';
 import { fetchSheetsPortfolio } from '../utils/sheets';
 
@@ -26,15 +27,15 @@ function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
-function formatRupiah(amount: number): string {
-  return 'Rp' + Math.round(amount).toLocaleString('id-ID');
+function svgIcon(svgHtml: string, className = 'w-4 h-4'): HTMLSpanElement {
+  const span = document.createElement('span');
+  span.className = className;
+  span.innerHTML = svgHtml;
+  return span;
 }
 
-function ratioClass(ratio: string): string {
-  if (ratio === '9:16') return 'ut-ratio-9-16';
-  if (ratio === '1:1') return 'ut-ratio-1-1';
-  if (ratio === '4:5') return 'ut-ratio-4-5';
-  return 'ut-ratio-16-9';
+function formatRupiah(amount: number): string {
+  return 'Rp' + Math.round(amount).toLocaleString('id-ID');
 }
 
 function deepCloneProfile(p: NicheProfileData): NicheProfileData {
@@ -45,28 +46,13 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
   const root = document.documentElement;
   const params = new URLSearchParams(window.location.search);
 
-  // Set sticky navbar offset cleanly when Demo Switcher Bar is visible
-  const demoBar = byId('ut-demo-bar');
-  const syncNavOffset = () => {
-    const offset = demoBar ? `${demoBar.offsetHeight}px` : '0px';
-    root.style.setProperty('--ut-nav-offset', offset);
-  };
-  syncNavOffset();
-  window.addEventListener('resize', syncNavOffset);
-  if (demoBar && typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(syncNavOffset).observe(demoBar);
-  }
-
-  // State
   let activeNiche: NicheKey = runtimeConfig.isDemoMode
     ? resolveNicheKey(params.get('niche') || runtimeConfig.defaultNiche)
     : runtimeConfig.defaultNiche;
 
-  const rawPkg = (params.get('pkg') || '').toLowerCase() as PackageTierKey;
-  let activeTier: PackageTierKey =
-    runtimeConfig.isDemoMode && rawPkg in PACKAGE_TIER_PRESETS
-      ? rawPkg
-      : runtimeConfig.defaultPackageTier;
+  let activeTier: PackageTierKey = runtimeConfig.isDemoMode
+    ? resolvePackageTier(params.get('pkg'))
+    : runtimeConfig.defaultPackageTier;
 
   let activeModules: ModuleToggles = runtimeConfig.isDemoMode
     ? { ...PACKAGE_TIER_PRESETS[activeTier].modules }
@@ -116,12 +102,16 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
     return base;
   }
 
+  function effectiveLang(): 'id' | 'en' {
+    return activeModules.bilingual ? lang : 'id';
+  }
+
   function t(obj: { id: string; en: string }): string {
-    return lang === 'en' ? obj.en || obj.id : obj.id;
+    return effectiveLang() === 'en' ? obj.en || obj.id : obj.id;
   }
 
   // =========================================================
-  // 1. THEME & LANGUAGE SYNC
+  // 1. THEME, LANGUAGE & REVEAL ANIMATION
   // =========================================================
   function applyTheme(next: 'dark' | 'light'): void {
     theme = next;
@@ -143,9 +133,10 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
   }
 
   function applyStaticI18n(): void {
+    const curLang = effectiveLang();
     const idLabel = byId('ut-lang-id');
     const enLabel = byId('ut-lang-en');
-    if (lang === 'en') {
+    if (curLang === 'en') {
       enLabel?.classList.add('ut-accent-text');
       enLabel?.classList.remove('ut-text-muted');
       idLabel?.classList.remove('ut-accent-text');
@@ -158,30 +149,30 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
     }
 
     document.querySelectorAll<HTMLElement>('[data-ut-i18n-id][data-ut-i18n-en]').forEach((node) => {
-      const val = node.getAttribute(lang === 'en' ? 'data-ut-i18n-en' : 'data-ut-i18n-id');
+      const val = node.getAttribute(curLang === 'en' ? 'data-ut-i18n-en' : 'data-ut-i18n-id');
       if (val !== null) node.textContent = val;
     });
   }
 
   // =========================================================
-  // 2. MODULE VISIBILITY & DEMO BAR STATE
+  // 2. MODULE VISIBILITY & DEMO CONTROL PANEL
   // =========================================================
   function applyModuleVisibility(): void {
     const m = activeModules;
+    const isCreator = profile.archetype === 'creator_hub';
 
+    // When switching down from Paket Lengkap -> reset theme to dark if dualTheme disabled?
+    // Keep current theme if user already chose it, or ensure controls hide cleanly.
     document.querySelectorAll<HTMLElement>('[data-ut-module]').forEach((node) => {
       const key = node.getAttribute('data-ut-module') as keyof ModuleToggles | null;
       if (!key) return;
       let visible = Boolean(m[key]);
 
-      if (key === 'rateCardStatic') {
-        visible = m.rateCardStatic || m.rateCardInteractive;
+      if (key === 'creatorHubInfo') {
+        visible = Boolean(m.creatorHubInfo && isCreator && profile.creatorHub);
       }
-      if (key === 'vtuberSchedule') {
-        visible = Boolean(m.vtuberSchedule && profile.vtuberLore);
-      }
-      if (key === 'donationLinks') {
-        visible = Boolean(m.donationLinks && profile.donations.length > 0);
+      if (key === 'rateEstimator') {
+        visible = Boolean(m.rateEstimator && !isCreator && profile.rateServices.length > 0);
       }
       if (key === 'testimonials') {
         visible = Boolean(m.testimonials && profile.testimonials.length > 0);
@@ -190,47 +181,56 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
       node.classList.toggle('hidden', !visible);
     });
 
-    // Update Hero primary CTA target based on showcase visibility
-    const primaryCta = byId<HTMLAnchorElement>('ut-hero-primary-cta');
-    if (primaryCta) {
-      primaryCta.href = m.showcase ? '#ut-works-section' : '#ut-contact-section';
-      const span = primaryCta.querySelector('span[data-ut-i18n-id]');
-      if (span) {
-        span.setAttribute('data-ut-i18n-id', m.showcase ? 'Lihat Galeri Karya' : 'Hubungi Sekarang');
-        span.setAttribute('data-ut-i18n-en', m.showcase ? 'Explore Works' : 'Contact Now');
-      }
+    // Basic Tier Boundary Notice inside WorkGallery (Demo Only)
+    const basicNotice = byId('ut-basic-tier-notice');
+    if (basicNotice) {
+      const showNotice = runtimeConfig.isDemoMode && activeTier === 'dasar';
+      basicNotice.classList.toggle('hidden', !showNotice);
+      basicNotice.classList.toggle('flex', showNotice);
     }
 
-    // Update Demo Bar badges
     if (runtimeConfig.isDemoMode) {
       document.querySelectorAll<HTMLButtonElement>('.demo-niche-btn').forEach((btn) => {
         const isCurrent = btn.dataset.demoNiche === activeNiche;
         btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
         btn.classList.toggle('ut-accent-badge', isCurrent);
         btn.classList.toggle('shadow-sm', isCurrent);
-        btn.classList.toggle('ut-text-muted', !isCurrent);
         btn.style.borderColor = isCurrent ? '' : 'var(--ut-border)';
+        btn.style.backgroundColor = isCurrent ? '' : 'var(--ut-bg-elevated)';
       });
-
-      const tierLabel = byId('ut-tier-current-label');
-      if (tierLabel) tierLabel.textContent = PACKAGE_TIER_PRESETS[activeTier].priceLabel;
 
       document.querySelectorAll<HTMLButtonElement>('.demo-tier-btn').forEach((btn) => {
         const isCurrent = btn.dataset.demoTier === activeTier;
+        btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
         btn.classList.toggle('ut-accent-badge', isCurrent);
+        btn.classList.toggle('shadow-sm', isCurrent);
         btn.style.borderColor = isCurrent ? '' : 'var(--ut-border)';
+        btn.style.backgroundColor = isCurrent ? '' : 'var(--ut-bg-elevated)';
       });
+
+      const tierInfo = PACKAGE_TIER_PRESETS[activeTier];
+      const summaryText = byId('ut-demo-summary-text');
+      if (summaryText) {
+        summaryText.textContent = isCreator
+          ? tierInfo.summaryCreatorId
+          : tierInfo.summaryServiceId;
+      }
+
+      const sellerLabel = byId('ut-seller-wa-label');
+      if (sellerLabel) {
+        sellerLabel.textContent = `Pesan ${tierInfo.labelId}`;
+      }
 
       const sellerWa = byId<HTMLAnchorElement>('ut-seller-wa-link');
       if (sellerWa) {
-        const msg = `Halo Choirul, aku tertarik pesan website portofolio seperti demo! Niche: ${profile.nicheLabel.id} (${PACKAGE_TIER_PRESETS[activeTier].label})`;
+        const msg = `Halo Choirul, saya tertarik pesan website ${tierInfo.labelId} (${tierInfo.priceLabel}) untuk kategori ${profile.nicheLabel.id}.`;
         sellerWa.href = `https://wa.me/${runtimeConfig.sellerInfo.whatsappNumber}?text=${encodeURIComponent(msg)}`;
       }
     }
   }
 
   // =========================================================
-  // 3. RENDER PROFILE, GALLERY, VTUBER, RATE CARD, REVIEWS, FAQ
+  // 3. RENDER ALL SECTIONS
   // =========================================================
   function renderProfile(): void {
     root.setAttribute('data-niche', profile.accentPreset || activeNiche);
@@ -246,6 +246,11 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
       heroAvatar.alt = profile.brandName;
     }
 
+    const nicheIconWrap = byId('ut-hero-niche-icon');
+    if (nicheIconWrap) {
+      nicheIconWrap.innerHTML = ICONS[profile.iconName] || ICONS.sparkles;
+    }
+
     const setText = (id: string, value: string) => {
       const node = byId(id);
       if (node) node.textContent = value;
@@ -255,53 +260,33 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
     setText('ut-nav-handle', profile.handle);
     setText('ut-hero-name', profile.brandName);
     setText('ut-hero-role', t(profile.roleTitle));
-    setText('ut-hero-tagline', t(profile.tagline));
+    setText('ut-hero-location', profile.location);
+    setText('ut-hero-headline-top', t(profile.headlineTop));
+    setText('ut-hero-headline-highlight', t(profile.headlineHighlight));
     setText('ut-hero-bio', t(profile.bio));
-    setText('ut-hero-niche-emoji', profile.badgeEmoji);
-    setText('ut-hero-niche-label', t(profile.nicheLabel));
     setText('ut-hero-status-text', t(profile.statusNote));
+    setText('ut-hero-primary-label', t(profile.primaryCtaLabel));
+    setText('ut-hero-secondary-label', t(profile.secondaryCtaLabel));
     setText('ut-footer-brand', profile.brandName);
 
-    const locWrap = byId('ut-hero-location');
-    if (locWrap && locWrap.children[1]) {
-      locWrap.children[1].textContent = profile.location;
-    }
-
-    // Status pill colors
     const isOpen = profile.status === 'OPEN';
     const navDot = byId('ut-nav-status-dot');
     if (navDot) {
-      navDot.className = `w-2 h-2 rounded-full shrink-0 ${isOpen ? 'bg-emerald-400' : 'bg-rose-400'}`;
+      navDot.className = `w-2 h-2 rounded-full shrink-0 ${
+        isOpen ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-rose-400'
+      }`;
     }
     const statusPill = byId('ut-hero-status-pill');
     if (statusPill) {
-      statusPill.className = `inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold border ${
+      statusPill.className = `inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border backdrop-blur-xl text-xs font-semibold mb-7 shadow-lg ${
         isOpen
           ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-400'
           : 'bg-rose-500/10 border-rose-500/35 text-rose-400'
       }`;
-      const pings = statusPill.querySelectorAll('span.rounded-full');
-      pings.forEach((p) => {
+      statusPill.querySelectorAll('span.rounded-full').forEach((p) => {
         p.classList.toggle('bg-emerald-400', isOpen);
         p.classList.toggle('bg-rose-400', !isOpen);
       });
-    }
-
-    // Tools
-    const toolsWrap = byId('ut-hero-tools');
-    if (toolsWrap) {
-      toolsWrap.replaceChildren(
-        ...profile.tools.map((tool) => {
-          const pill = el(
-            'span',
-            'px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium border ut-text-soft',
-            tool
-          );
-          pill.style.borderColor = 'var(--ut-border)';
-          pill.style.backgroundColor = 'var(--ut-bg-elevated)';
-          return pill;
-        })
-      );
     }
 
     // Stats
@@ -309,143 +294,44 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
     if (statsWrap) {
       statsWrap.replaceChildren(
         ...profile.stats.map((st) => {
-          const card = el('div', 'p-3 rounded-2xl border text-center');
-          card.style.borderColor = 'var(--ut-border)';
-          card.style.backgroundColor = 'var(--ut-bg-elevated)';
+          const card = el('div', 'ut-surface rounded-2xl p-3.5 sm:p-4 text-center');
           card.append(
-            el('div', 'text-base sm:text-lg font-black ut-accent-text', st.value),
-            el('div', 'text-[10px] sm:text-[11px] ut-text-muted leading-tight mt-0.5', t(st.label))
+            el('div', 'text-lg sm:text-2xl font-black ut-accent-text', st.value),
+            el('div', 'text-[11px] sm:text-xs ut-text-muted mt-0.5', t(st.label))
           );
           return card;
         })
       );
     }
 
-    // Social links
-    const socialsWrap = byId('ut-hero-socials');
-    if (socialsWrap) {
-      socialsWrap.replaceChildren(
-        ...profile.socials.map((soc) => {
-          const a = el(
-            'a',
-            'flex items-center justify-between px-3 py-2 rounded-xl border text-xs ut-text-main transition-transform hover:translate-x-0.5'
-          );
-          a.href = soc.url;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          a.style.borderColor = 'var(--ut-border)';
-          a.style.backgroundColor = 'var(--ut-card)';
-          a.append(
-            el('span', 'font-bold ut-text-main', soc.label),
-            el('span', 'ut-text-muted font-mono text-[11px] truncate ml-2', soc.handle)
-          );
-          return a;
+    // Tools
+    const toolsWrap = byId('ut-hero-tools');
+    if (toolsWrap) {
+      toolsWrap.replaceChildren(
+        ...profile.tools.map((tool) => {
+          const pill = el('span', 'px-3 py-1 rounded-lg text-[11px] font-mono ut-text-soft border', tool);
+          pill.style.borderColor = 'var(--ut-border)';
+          pill.style.backgroundColor = 'var(--ut-bg-elevated)';
+          return pill;
         })
       );
     }
 
-    // Donations
-    const donWrap = byId('ut-hero-donations');
-    if (donWrap) {
-      donWrap.replaceChildren(
-        ...profile.donations.map((don) => {
-          const a = el(
-            'a',
-            'flex-1 min-w-[110px] px-3 py-2 rounded-xl text-xs font-bold text-center ut-accent-badge hover:opacity-90 transition-opacity',
-            `☕ ${don.label}`
-          );
-          a.href = don.url;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          return a;
-        })
-      );
-    }
-
-    // WhatsApp & Footer CTA
-    const heroWa = byId<HTMLAnchorElement>('ut-hero-wa-cta');
-    const footerWa = byId<HTMLAnchorElement>('ut-footer-wa-btn');
-    const waHref = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(
-      `Halo ${profile.brandName}, saya tertarik diskusi proyek.`
-    )}`;
-    if (heroWa) heroWa.href = waHref;
-    if (footerWa) footerWa.href = waHref;
-
-    const footerSoc = byId<HTMLAnchorElement>('ut-footer-social-btn');
-    if (footerSoc && profile.socials[0]) {
-      footerSoc.href = profile.socials[0].url;
-      footerSoc.textContent = `${profile.socials[0].label} (${profile.socials[0].handle})`;
-    }
-
-    renderVtuberSection();
     renderWorksSection();
+    renderCreatorSection();
     renderRateCard();
     renderTestimonials();
-    renderTosFaq();
+    renderFaqAndProExtras();
+    renderContactSection();
     applyModuleVisibility();
     applyStaticI18n();
   }
 
-  function renderVtuberSection(): void {
-    const lore = profile.vtuberLore;
-    if (!lore) return;
-
-    const setText = (id: string, val: string) => {
-      const n = byId(id);
-      if (n) n.textContent = val;
-    };
-
-    setText('ut-vt-oshi', lore.oshiMark);
-    setText('ut-vt-fanname', lore.fanName);
-    setText('ut-vt-debut', lore.debutDate);
-    setText('ut-vt-height', lore.height);
-    const creditsNode = byId('ut-vt-credits');
-    if (creditsNode) {
-      creditsNode.textContent = lore.credits;
-      creditsNode.title = lore.credits;
-    }
-
-    const tagsWrap = byId('ut-vt-tags');
-    if (tagsWrap) {
-      tagsWrap.replaceChildren(
-        ...lore.hashtags.map((tag) =>
-          el('span', 'px-2.5 py-1 rounded-full text-[11px] font-mono ut-accent-badge', tag)
-        )
-      );
-    }
-
-    const schGrid = byId('ut-vt-schedule-grid');
-    if (schGrid) {
-      schGrid.replaceChildren(
-        ...lore.schedule.map((item) => {
-          const card = el('div', 'p-3.5 rounded-2xl border flex flex-col justify-between gap-2');
-          card.style.borderColor = 'var(--ut-border)';
-          card.style.backgroundColor = 'var(--ut-bg-elevated)';
-
-          const top = el('div', 'flex items-center justify-between gap-2');
-          top.append(
-            el('span', 'text-xs font-extrabold ut-accent-text', `${t(item.day)} • ${item.time}`),
-            el(
-              'span',
-              `px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                item.status === 'live'
-                  ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40'
-                  : 'ut-accent-badge'
-              }`,
-              item.platform
-            )
-          );
-
-          card.append(top, el('p', 'text-xs sm:text-sm font-semibold leading-snug', t(item.title)));
-          return card;
-        })
-      );
-    }
-  }
-
   function renderWorksSection(): void {
+    const badgeEl = byId('ut-works-badge');
     const titleEl = byId('ut-works-title');
     const subEl = byId('ut-works-subtitle');
+    if (badgeEl) badgeEl.textContent = t(profile.worksBadge);
     if (titleEl) titleEl.textContent = t(profile.worksTitle);
     if (subEl) subEl.textContent = t(profile.worksSubtitle);
 
@@ -457,20 +343,16 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
       filtersWrap.replaceChildren(
         ...categories.map((cat) => {
           const isCurrent = cat === activeCategory;
-          const label = cat === 'Semua' && lang === 'en' ? 'All' : cat;
+          const label = cat === 'Semua' && effectiveLang() === 'en' ? 'All' : cat;
           const btn = el(
             'button',
-            `work-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
-              isCurrent ? 'ut-accent-badge' : 'ut-text-muted hover:opacity-90'
+            `work-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+              isCurrent ? 'ut-accent-badge shadow-sm' : 'ut-text-muted hover:opacity-100'
             }`,
             label
           );
           btn.type = 'button';
           btn.dataset.workFilter = cat;
-          if (!isCurrent) {
-            btn.style.borderColor = 'var(--ut-border)';
-            btn.style.backgroundColor = 'var(--ut-bg-elevated)';
-          }
           btn.addEventListener('click', () => {
             activeCategory = cat;
             renderWorksSection();
@@ -488,61 +370,92 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
     const grid = byId('ut-works-grid');
     if (!grid) return;
 
+    const curLang = effectiveLang();
+
     grid.replaceChildren(
       ...filteredWorks.map((work, idx) => {
         const resolved = resolveMedia(work.mediaUrl, work.mediaType, work.thumbnailUrl);
         const isVideo = resolved.renderKind === 'iframe' || resolved.renderKind === 'demo-reel';
-        const title = lang === 'en' && work.titleEn ? work.titleEn : work.title;
-        const desc = lang === 'en' && work.descriptionEn ? work.descriptionEn : work.description;
+        const isPortraitOrSquare = work.ratio !== '16:9';
+        const title = curLang === 'en' && work.titleEn ? work.titleEn : work.title;
+        const desc = curLang === 'en' && work.descriptionEn ? work.descriptionEn : work.description;
 
         const card = el(
           'article',
-          'ut-work-card break-inside-avoid mb-5 ut-surface rounded-3xl overflow-hidden group cursor-pointer transition-transform duration-300 hover:-translate-y-1 shadow-lg'
+          'ut-work-card ut-tilt-card group relative rounded-3xl ut-surface ut-card-hover flex flex-col overflow-hidden'
         );
+        card.setAttribute('data-clickable', 'true');
         card.addEventListener('click', () => openMediaModal(idx));
 
-        const mediaBox = el(
+        const spot = el(
           'div',
-          `relative w-full overflow-hidden bg-zinc-900 ${ratioClass(work.ratio)}`
+          'ut-card-spotlight pointer-events-none absolute inset-0 -z-10 transition-opacity duration-300 opacity-0 group-hover:opacity-100'
         );
-        const img = el(
-          'img',
-          'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105'
+
+        // Uniform h-56 Studio Stage
+        const stage = el('div', 'relative h-56 w-full overflow-hidden bg-zinc-950 flex items-center justify-center');
+        if (isPortraitOrSquare) {
+          const blurBg = el('img', 'absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-40');
+          blurBg.src = resolved.thumbnailUrl;
+          blurBg.alt = '';
+          blurBg.loading = 'lazy';
+
+          const fgImg = el(
+            'img',
+            'relative z-10 h-[88%] w-auto object-contain rounded-xl shadow-2xl transition-transform duration-500 group-hover:scale-105'
+          );
+          fgImg.src = resolved.thumbnailUrl;
+          fgImg.alt = title;
+          fgImg.loading = 'lazy';
+          stage.append(blurBg, fgImg);
+        } else {
+          const wideImg = el(
+            'img',
+            'w-full h-full object-cover transition-transform duration-700 group-hover:scale-110'
+          );
+          wideImg.src = resolved.thumbnailUrl;
+          wideImg.alt = title;
+          wideImg.loading = 'lazy';
+          stage.append(wideImg);
+        }
+
+        const grad = el('div', 'absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-zinc-950/30 pointer-events-none');
+
+        const topBar = el('div', 'absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 z-20');
+        const catPill = el(
+          'span',
+          'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-zinc-950/75 text-zinc-100 backdrop-blur-md border border-white/15'
         );
-        img.src = resolved.thumbnailUrl;
-        img.alt = title;
-        img.loading = 'lazy';
-
-        const overlay = el('div', 'absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent');
-
-        const topBar = el('div', 'absolute top-3 left-3 right-3 flex items-center justify-between gap-2');
+        catPill.append(
+          el('span', 'w-1.5 h-1.5 rounded-full bg-current ut-accent-text'),
+          el('span', '', work.category)
+        );
         topBar.append(
-          el('span', 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-black/65 text-white backdrop-blur-md border border-white/15', work.category),
-          el('span', 'px-2 py-0.5 rounded-md text-[10px] font-mono bg-black/65 text-zinc-200 border border-white/10', work.ratio)
+          catPill,
+          el('span', 'px-2 py-0.5 rounded-md text-[10px] font-mono bg-zinc-950/75 text-zinc-300 border border-white/10', work.ratio)
         );
 
-        const iconCenter = el('div', 'absolute inset-0 flex items-center justify-center');
+        const playOverlay = el('div', 'absolute inset-0 flex items-center justify-center z-20 pointer-events-none');
         const circle = el(
           'div',
-          'w-12 h-12 rounded-full flex items-center justify-center text-white shadow-xl transition-transform duration-300 group-hover:scale-110'
+          'w-12 h-12 rounded-full flex items-center justify-center text-white shadow-xl opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300'
         );
         circle.style.background = 'linear-gradient(135deg, var(--ut-accent), var(--ut-accent-2))';
-        circle.innerHTML = isVideo
-          ? '<svg class="w-5 h-5 fill-current translate-x-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
-          : '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm-3-7h6m-3-3v6"/></svg>';
-        iconCenter.append(circle);
+        circle.append(svgIcon(isVideo ? ICONS.play : ICONS.zoomIn, 'w-5 h-5'));
+        playOverlay.append(circle);
 
-        const bottomText = el('div', 'absolute bottom-3 left-3 right-3 text-white');
-        bottomText.append(el('h3', 'text-sm sm:text-base font-extrabold leading-snug line-clamp-2', title));
+        stage.append(grad, topBar, playOverlay);
 
-        mediaBox.append(img, overlay, topBar, iconCenter, bottomText);
+        const body = el('div', 'p-6 flex flex-col flex-grow relative z-10');
+        body.append(
+          el('h3', 'text-base sm:text-lg font-bold ut-text-main mb-2 leading-snug line-clamp-2', title),
+          el('p', 'text-xs sm:text-sm ut-text-muted line-clamp-2 leading-relaxed mb-5 flex-grow', desc)
+        );
 
-        const body = el('div', 'p-4 space-y-2.5');
-        body.append(el('p', 'text-xs ut-text-muted leading-relaxed line-clamp-2', desc));
         if (work.tools && work.tools.length > 0) {
-          const toolsRow = el('div', 'flex flex-wrap gap-1.5');
-          work.tools.forEach((tool) => {
-            const chip = el('span', 'px-2 py-0.5 rounded-md text-[10px] font-mono border ut-text-soft', tool);
+          const toolsRow = el('div', 'flex flex-wrap gap-1.5 mb-5');
+          work.tools.forEach((tl) => {
+            const chip = el('span', 'px-2.5 py-1 rounded-lg text-[11px] font-mono border ut-text-soft', tl);
             chip.style.borderColor = 'var(--ut-border)';
             chip.style.backgroundColor = 'var(--ut-bg-elevated)';
             toolsRow.append(chip);
@@ -550,16 +463,87 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
           body.append(toolsRow);
         }
 
-        card.append(mediaBox, body);
+        const actionFoot = el('div', 'flex items-center justify-between pt-4 border-t text-xs font-semibold mt-auto');
+        actionFoot.style.borderColor = 'var(--ut-border)';
+        const ctaSpan = el('span', 'inline-flex items-center gap-1.5 ut-accent-text font-bold group-hover:translate-x-0.5 transition-transform');
+        const actionLabel = isVideo
+          ? curLang === 'en' ? 'Play Preview' : 'Putar Preview'
+          : curLang === 'en' ? 'Zoom Detail' : 'Perbesar Detail';
+        ctaSpan.append(el('span', '', actionLabel), svgIcon(ICONS.arrowRight, 'w-3.5 h-3.5'));
+        actionFoot.append(el('span', 'ut-text-muted font-mono text-[11px]', resolved.platformBadge), ctaSpan);
+
+        body.append(actionFoot);
+        card.append(spot, stage, body);
         return card;
       })
     );
   }
 
-  // =========================================================
-  // 4. RATE CARD & INTERACTIVE CALCULATOR
-  // =========================================================
+  function renderCreatorSection(): void {
+    const hub = profile.creatorHub;
+    if (!hub) return;
+
+    const factsWrap = byId('ut-creator-facts');
+    if (factsWrap) {
+      factsWrap.replaceChildren(
+        ...hub.personaFacts.map((fact) => {
+          const box = el('div', 'p-3.5 rounded-2xl border');
+          box.style.borderColor = 'var(--ut-border)';
+          box.style.backgroundColor = 'var(--ut-bg-elevated)';
+          box.append(
+            el('span', 'block text-[10px] font-mono uppercase tracking-wider ut-text-muted', t(fact.label)),
+            el('strong', 'text-xs sm:text-sm font-bold ut-text-main mt-0.5 block', fact.value)
+          );
+          return box;
+        })
+      );
+    }
+
+    const tagsWrap = byId('ut-creator-tags');
+    if (tagsWrap) {
+      tagsWrap.replaceChildren(
+        ...hub.communityTags.map((tag) =>
+          el('span', 'px-3 py-1 rounded-full text-xs font-mono ut-accent-badge', tag)
+        )
+      );
+    }
+
+    const schGrid = byId('ut-creator-schedule-grid');
+    if (schGrid) {
+      schGrid.replaceChildren(
+        ...hub.schedule.map((item) => {
+          const card = el(
+            'div',
+            'ut-tilt-card group relative p-4 rounded-2xl border flex flex-col justify-between gap-3 overflow-hidden'
+          );
+          card.style.borderColor = 'var(--ut-border)';
+          card.style.backgroundColor = 'var(--ut-bg-elevated)';
+
+          const spot = el('div', 'ut-card-spotlight pointer-events-none absolute inset-0 -z-10 opacity-0 group-hover:opacity-100 transition-opacity');
+          const top = el('div', 'flex items-center justify-between gap-2');
+          const timeSpan = el('span', 'inline-flex items-center gap-1.5 text-xs font-extrabold ut-accent-text');
+          timeSpan.append(svgIcon(ICONS.clock, 'w-3.5 h-3.5'), el('span', '', `${t(item.day)} • ${item.time}`));
+
+          const platSpan = el(
+            'span',
+            `px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+              item.isHighlight
+                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35'
+                : 'ut-accent-badge'
+            }`,
+            item.platform
+          );
+          top.append(timeSpan, platSpan);
+
+          card.append(spot, top, el('p', 'text-xs sm:text-sm font-bold ut-text-main leading-snug', t(item.title)));
+          return card;
+        })
+      );
+    }
+  }
+
   function renderRateCard(): void {
+    if (profile.archetype !== 'service' || profile.rateServices.length === 0) return;
     if (selectedServiceIdx >= profile.rateServices.length) selectedServiceIdx = 0;
 
     const listWrap = byId('ut-rate-cards-list');
@@ -569,25 +553,28 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
           const isSelected = idx === selectedServiceIdx;
           const card = el(
             'div',
-            `ut-rate-service-card p-5 rounded-3xl ut-surface cursor-pointer transition-all relative ${
-              isSelected && activeModules.rateCardInteractive ? 'ring-2 ring-cyan-400/60' : 'hover:opacity-95'
+            `ut-rate-service-card p-6 rounded-3xl ut-surface transition-all relative ${
+              isSelected ? 'ring-2 ring-cyan-400/50' : 'hover:opacity-95'
             }`
           );
-          if (isSelected && activeModules.rateCardInteractive) {
-            card.style.borderColor = 'var(--ut-accent)';
-          }
+          card.setAttribute('data-clickable', 'true');
+          if (isSelected) card.style.borderColor = 'var(--ut-accent)';
 
-          const head = el('div', 'flex flex-wrap items-start justify-between gap-3 mb-3');
+          const head = el('div', 'flex flex-wrap items-start justify-between gap-3 mb-4');
           const left = el('div');
           const titleRow = el('div', 'flex items-center gap-2');
-          titleRow.append(el('h3', 'text-base sm:text-lg font-extrabold', t(srv.name)));
+          titleRow.append(el('h3', 'text-base sm:text-lg font-extrabold ut-text-main', t(srv.name)));
           if (srv.popular) {
-            titleRow.append(el('span', 'px-2 py-0.5 rounded-full text-[10px] font-bold ut-accent-badge', lang === 'en' ? 'Popular' : 'Populer'));
+            titleRow.append(
+              el('span', 'px-2.5 py-0.5 rounded-full text-[10px] font-bold ut-accent-badge', effectiveLang() === 'en' ? 'Popular' : 'Populer')
+            );
           }
-          left.append(
-            titleRow,
-            el('p', 'text-xs ut-text-muted mt-0.5', `${t(srv.category)} • ⏱ ${t(srv.eta)}`)
-          );
+
+          const meta = el('p', 'text-xs ut-text-muted mt-1 inline-flex items-center gap-1.5');
+          const etaWrap = el('span', 'inline-flex items-center gap-1');
+          etaWrap.append(svgIcon(ICONS.clock, 'w-3.5 h-3.5 ut-accent-text'), el('span', '', t(srv.eta)));
+          meta.append(el('span', '', t(srv.category)), el('span', '', '•'), etaWrap);
+          left.append(titleRow, meta);
 
           const right = el('div', 'text-right');
           right.append(
@@ -597,11 +584,11 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
 
           head.append(left, right);
 
-          const ul = el('ul', 'grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs ut-text-soft');
-          const feats = lang === 'en' ? srv.features.en : srv.features.id;
+          const ul = el('ul', 'grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs ut-text-soft');
+          const feats = effectiveLang() === 'en' ? srv.features.en : srv.features.id;
           feats.forEach((f) => {
-            const li = el('li', 'flex items-center gap-1.5');
-            li.append(el('span', 'ut-accent-text font-bold', '✓'), el('span', '', f));
+            const li = el('li', 'flex items-center gap-2');
+            li.append(svgIcon(ICONS.check, 'w-3.5 h-3.5 ut-accent-text shrink-0'), el('span', '', f));
             ul.append(li);
           });
 
@@ -619,14 +606,11 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
     if (addonsWrap) {
       addonsWrap.replaceChildren(
         ...profile.rateAddons.map((addon, idx) => {
-          const label = el(
-            'label',
-            'flex items-center justify-between gap-2 p-2.5 rounded-xl border text-xs cursor-pointer'
-          );
+          const label = el('label', 'flex items-center justify-between gap-2 p-3 rounded-xl border text-xs');
           label.style.borderColor = 'var(--ut-border)';
           label.style.backgroundColor = 'var(--ut-bg-elevated)';
 
-          const left = el('span', 'flex items-center gap-2');
+          const left = el('span', 'flex items-center gap-2.5');
           const checkbox = el('input', 'ut-addon-checkbox accent-cyan-400');
           checkbox.type = 'checkbox';
           checkbox.checked = selectedAddonIndices.has(idx);
@@ -635,7 +619,7 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
             else selectedAddonIndices.delete(idx);
             updateCalcTotals();
           });
-          left.append(checkbox, el('span', 'font-medium', t(addon.name)));
+          left.append(checkbox, el('span', 'font-medium ut-text-main', t(addon.name)));
 
           const priceText = addon.isMultiplier ? `+${addon.price}%` : `+${formatRupiah(addon.price)}`;
           label.append(left, el('span', 'font-bold ut-accent-text shrink-0', priceText));
@@ -695,7 +679,7 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
         `- Jumlah: ${qty}${hasDiscount ? ' (Bundling -10%)' : ''}`,
       ];
       if (pickedAddonNames.length > 0) {
-        lines.push(`- Add-on: ${pickedAddonNames.join(', ')}`);
+        lines.push(`- Tambahan: ${pickedAddonNames.join(', ')}`);
       }
       lines.push(`- Estimasi Total: ${formatRupiah(subtotal)}`);
       if (noteVal) lines.push(`- Catatan: ${noteVal}`);
@@ -705,72 +689,69 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
   }
 
   function renderTestimonials(): void {
+    const badge = byId('ut-testimonials-badge');
+    const title = byId('ut-testimonials-title');
+    if (badge) badge.textContent = t(profile.testimonialsBadge);
+    if (title) title.textContent = t(profile.testimonialsTitle);
+
     const grid = byId('ut-testimonials-grid');
     if (!grid) return;
 
     grid.replaceChildren(
       ...profile.testimonials.map((item) => {
-        const card = el('article', 'ut-surface rounded-3xl p-5 flex flex-col justify-between gap-4');
-        const top = el('div', 'space-y-3');
-        top.append(
-          el('div', 'flex items-center gap-1 text-amber-400 text-xs', '★'.repeat(item.rating)),
-          el('p', 'text-xs sm:text-sm leading-relaxed ut-text-soft', `“${t(item.quote)}”`)
+        const card = el(
+          'article',
+          'ut-tilt-card group relative ut-surface ut-card-hover rounded-3xl p-6 flex flex-col justify-between gap-5 overflow-hidden'
         );
+        const spot = el('div', 'ut-card-spotlight pointer-events-none absolute inset-0 -z-10 opacity-0 group-hover:opacity-100 transition-opacity');
 
-        const foot = el('div', 'pt-3 border-t flex items-center justify-between gap-2');
+        const top = el('div', 'space-y-3.5');
+        const stars = el('div', 'flex items-center gap-1 text-amber-400');
+        for (let i = 0; i < item.rating; i++) {
+          stars.append(svgIcon(ICONS.starFilled, 'w-4 h-4'));
+        }
+        top.append(stars, el('p', 'text-xs sm:text-sm leading-relaxed ut-text-soft', `“${t(item.quote)}”`));
+
+        const foot = el('div', 'pt-4 border-t flex items-center justify-between gap-2');
         foot.style.borderColor = 'var(--ut-border)';
         const who = el('div');
         who.append(
-          el('div', 'text-xs font-extrabold', item.clientName),
+          el('div', 'text-xs sm:text-sm font-extrabold ut-text-main', item.clientName),
           el('div', 'text-[11px] ut-text-muted', item.roleOrChannel)
         );
-        foot.append(
-          who,
-          el('span', 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25', 'Verified')
-        );
+        const ver = el('span', 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25');
+        ver.append(svgIcon(ICONS.check, 'w-3 h-3'), el('span', '', 'Verified'));
 
-        card.append(top, foot);
+        foot.append(who, ver);
+        card.append(spot, top, foot);
         return card;
       })
     );
   }
 
-  function renderTosFaq(): void {
-    const tosWrap = byId('ut-tos-list');
-    if (tosWrap) {
-      tosWrap.replaceChildren(
-        ...profile.tosPoints.map((pt, idx) => {
-          const li = el('li', 'flex items-start gap-2.5');
-          li.append(
-            el('span', 'w-5 h-5 rounded-full ut-accent-badge text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5', String(idx + 1)),
-            el('span', 'leading-relaxed', t(pt))
-          );
-          return li;
-        })
-      );
-    }
-
+  function renderFaqAndProExtras(): void {
     const faqWrap = byId('ut-faq-list');
     if (faqWrap) {
       faqWrap.replaceChildren(
         ...profile.faqs.map((faq, idx) => {
-          const item = el('div', 'ut-faq-item rounded-2xl border overflow-hidden');
-          item.style.borderColor = 'var(--ut-border)';
-          item.style.backgroundColor = 'var(--ut-bg-elevated)';
+          const item = el('div', 'ut-faq-item ut-surface rounded-2xl overflow-hidden transition-colors');
 
           const btn = el(
             'button',
-            'ut-faq-trigger w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-xs sm:text-sm font-bold cursor-pointer'
+            'ut-faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-xs sm:text-sm font-bold ut-text-main'
           );
           btn.type = 'button';
           btn.setAttribute('aria-expanded', idx === 0 ? 'true' : 'false');
 
-          const icon = el('span', 'ut-faq-icon ut-accent-text text-base font-bold shrink-0', idx === 0 ? '−' : '+');
+          const icon = svgIcon(
+            ICONS.chevronDown,
+            `ut-faq-icon w-5 h-5 ut-accent-text shrink-0 transition-transform duration-200 ${idx === 0 ? 'rotate-180' : ''}`
+          );
           btn.append(el('span', '', t(faq.question)), icon);
 
           const body = el(
             'div',
-            `ut-faq-body px-4 pb-3.5 text-xs ut-text-muted leading-relaxed ${idx === 0 ? '' : 'hidden'}`,
+            `ut-faq-body px-5 pb-4 text-xs sm:text-sm ut-text-muted leading-relaxed ${idx === 0 ? '' : 'hidden'}`,
             t(faq.answer)
           );
 
@@ -778,7 +759,7 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
             const isOpen = !body.classList.contains('hidden');
             body.classList.toggle('hidden', isOpen);
             btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-            icon.textContent = isOpen ? '+' : '−';
+            icon.classList.toggle('rotate-180', !isOpen);
           });
 
           item.append(btn, body);
@@ -786,10 +767,143 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
         })
       );
     }
+
+    const proTitle = byId('ut-pro-title');
+    const proBadge = byId('ut-pro-badge');
+    const proContent = byId('ut-pro-content');
+    const isCreator = profile.archetype === 'creator_hub';
+
+    if (proTitle) proTitle.textContent = t(profile.tosTitle);
+    if (proBadge) {
+      proBadge.textContent = isCreator
+        ? effectiveLang() === 'en' ? 'Channel Media Kit' : 'Media Kit & Statistik Kanal'
+        : effectiveLang() === 'en' ? 'Service Terms' : 'Ketentuan Layanan';
+    }
+
+    if (proContent) {
+      if (isCreator && profile.creatorHub) {
+        const grid = el('div', 'grid grid-cols-1 md:grid-cols-3 gap-4');
+        profile.creatorHub.mediaKitStats.forEach((st) => {
+          const box = el('div', 'p-5 rounded-2xl border space-y-1.5');
+          box.style.borderColor = 'var(--ut-border)';
+          box.style.backgroundColor = 'var(--ut-bg-elevated)';
+          box.append(
+            el('div', 'text-2xl font-black ut-accent-text', st.metric),
+            el('div', 'text-sm font-bold ut-text-main', t(st.label)),
+            el('p', 'text-xs ut-text-muted leading-relaxed', t(st.detail))
+          );
+          grid.append(box);
+        });
+        proContent.replaceChildren(grid);
+      } else {
+        const ul = el('ul', 'grid grid-cols-1 md:grid-cols-3 gap-4');
+        profile.tosPoints.forEach((pt, idx) => {
+          const li = el('li', 'p-5 rounded-2xl border space-y-2');
+          li.style.borderColor = 'var(--ut-border)';
+          li.style.backgroundColor = 'var(--ut-bg-elevated)';
+          li.append(
+            el('span', 'w-7 h-7 rounded-xl ut-accent-badge text-xs font-extrabold flex items-center justify-center', `0${idx + 1}`),
+            el('p', 'text-xs sm:text-sm ut-text-soft leading-relaxed', t(pt))
+          );
+          ul.append(li);
+        });
+        proContent.replaceChildren(ul);
+      }
+    }
+  }
+
+  function renderContactSection(): void {
+    const isCreator = profile.archetype === 'creator_hub';
+    const curLang = effectiveLang();
+
+    const heading = byId('ut-contact-heading');
+    if (heading) {
+      heading.textContent = isCreator
+        ? curLang === 'en' ? 'Official Channels & Community Hub' : 'Ikuti Kanal Resmi & Dukungan Komunitas'
+        : curLang === 'en' ? 'Start Your Project via Chat' : 'Mulai Diskusi Proyek Lewat Chat';
+    }
+
+    const sub = byId('ut-contact-sub');
+    if (sub) {
+      sub.textContent = isCreator
+        ? curLang === 'en'
+          ? 'Find all active social channels, community servers, and creator support links in one hub.'
+          : 'Temukan seluruh kanal sosial media aktif, server komunitas, serta halaman apresiasi karya di satu tempat.'
+        : curLang === 'en'
+          ? 'No video meetings required—send your brief or reference links directly via WhatsApp or socials.'
+          : 'Tanpa perlu meeting tatap muka—cukup kirimkan brief atau referensi karyamu lewat WhatsApp atau sosial media.';
+    }
+
+    const socialsGrid = byId('ut-contact-socials');
+    if (socialsGrid) {
+      socialsGrid.replaceChildren(
+        ...profile.socials.map((soc) => {
+          const a = el(
+            'a',
+            'group p-4 rounded-2xl border flex items-center justify-between gap-3 transition-transform hover:-translate-y-0.5'
+          );
+          a.href = soc.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.style.borderColor = 'var(--ut-border)';
+          a.style.backgroundColor = 'var(--ut-bg-elevated)';
+
+          const left = el('div', 'flex items-center gap-3 min-w-0');
+          const iconBox = el('span', 'w-9 h-9 rounded-xl ut-accent-badge flex items-center justify-center shrink-0');
+          iconBox.append(svgIcon(getSocialIconSvg(soc.kind), 'w-4 h-4'));
+          const textWrap = el('div', 'min-w-0');
+          textWrap.append(
+            el('div', 'text-xs font-extrabold ut-text-main truncate', soc.label),
+            el('div', 'text-[11px] font-mono ut-text-muted truncate', soc.handle)
+          );
+          left.append(iconBox, textWrap);
+
+          a.append(
+            left,
+            svgIcon(ICONS.arrowUpRight, 'w-3.5 h-3.5 ut-text-muted group-hover:translate-x-0.5 transition-transform shrink-0')
+          );
+          return a;
+        })
+      );
+    }
+
+    const donWrap = byId('ut-contact-donations-wrap');
+    const donList = byId('ut-contact-donations');
+    if (donWrap && donList) {
+      const hasDon = profile.donations.length > 0;
+      donWrap.classList.toggle('hidden', !hasDon);
+      donList.replaceChildren(
+        ...profile.donations.map((don) => {
+          const a = el(
+            'a',
+            'px-5 py-3 rounded-2xl text-xs font-bold ut-accent-badge hover:opacity-90 transition-opacity inline-flex items-center gap-2'
+          );
+          a.href = don.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.append(svgIcon(ICONS.heartSupport, 'w-4 h-4'), el('span', '', `${don.label} — ${don.handle}`));
+          return a;
+        })
+      );
+    }
+
+    const footerWaBtn = byId<HTMLAnchorElement>('ut-footer-wa-btn');
+    const footerWaLabel = byId('ut-footer-wa-label');
+    if (footerWaBtn) {
+      const msg = isCreator
+        ? `Halo ${profile.brandName}, saya ingin berdiskusi terkait kolaborasi / komunitas.`
+        : `Halo ${profile.brandName}, saya tertarik mendiskusikan proyek.`;
+      footerWaBtn.href = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    }
+    if (footerWaLabel) {
+      footerWaLabel.textContent = isCreator
+        ? curLang === 'en' ? 'Business & Collab Contact' : 'Kontak Bisnis & Kolaborasi'
+        : curLang === 'en' ? 'Chat Directly on WhatsApp' : 'Hubungi Langsung via WhatsApp';
+    }
   }
 
   // =========================================================
-  // 5. UNIFIED MEDIA MODAL (IFRAME / DEMO REEL / LIGHTBOX)
+  // 4. UNIFIED MEDIA MODAL
   // =========================================================
   function stopReelSimulation(): void {
     if (reelTimer !== null) {
@@ -799,13 +913,19 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
     reelPlaying = false;
   }
 
+  function updateReelPlayButton(): void {
+    const icon = byId('ut-reel-play-icon');
+    const text = byId('ut-reel-play-text');
+    if (icon) icon.innerHTML = reelPlaying ? ICONS.pause : ICONS.play;
+    if (text) text.textContent = reelPlaying ? 'Jeda Preview' : 'Putar Preview';
+  }
+
   function startReelSimulation(): void {
     stopReelSimulation();
     reelPlaying = true;
-    const playBtn = byId('ut-reel-play-btn');
+    updateReelPlayButton();
     const prog = byId('ut-reel-progress');
     const timecode = byId('ut-reel-timecode');
-    if (playBtn) playBtn.textContent = '⏸ Pause Preview';
 
     reelTimer = window.setInterval(() => {
       if (!reelPlaying) return;
@@ -841,8 +961,9 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
     const reelStage = byId('ut-reel-stage');
     const reelBg = byId<HTMLImageElement>('ut-reel-bg');
 
-    const title = lang === 'en' && work.titleEn ? work.titleEn : work.title;
-    const desc = lang === 'en' && work.descriptionEn ? work.descriptionEn : work.description;
+    const curLang = effectiveLang();
+    const title = curLang === 'en' && work.titleEn ? work.titleEn : work.title;
+    const desc = curLang === 'en' && work.descriptionEn ? work.descriptionEn : work.description;
 
     if (titleEl) titleEl.textContent = title;
     if (badgeEl) badgeEl.textContent = `${resolved.platformBadge} • ${work.ratio}`;
@@ -851,14 +972,13 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
     if (toolsEl) {
       toolsEl.replaceChildren(
         ...(work.tools || []).map((tl) => {
-          const span = el('span', 'px-2 py-0.5 rounded-md text-[10px] font-mono border ut-text-soft', tl);
+          const span = el('span', 'px-2.5 py-0.5 rounded-md text-[10px] font-mono border ut-text-soft', tl);
           span.style.borderColor = 'var(--ut-border)';
           return span;
         })
       );
     }
 
-    // Reset all stage views
     stopReelSimulation();
     if (iframe) iframe.src = '';
     iframeWrap?.classList.add('hidden');
@@ -868,10 +988,7 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
     reelWrap?.classList.remove('flex');
     zoomBtn?.classList.add('hidden');
     isImageZoomed = false;
-    if (imgEl) {
-      imgEl.style.transform = 'scale(1)';
-      imgEl.style.cursor = 'zoom-in';
-    }
+    if (imgEl) imgEl.style.transform = 'scale(1)';
 
     if (resolved.renderKind === 'iframe' && iframe && iframeWrap) {
       const isVertical = work.ratio === '9:16' || resolved.suggestedRatio === '9:16';
@@ -912,7 +1029,7 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
   }
 
   // =========================================================
-  // 6. SWITCH NICHE / TIER & GOOGLE SHEETS SYNC
+  // 5. DEMO PRESET & TIER SWITCHING + GOOGLE SHEETS SYNC
   // =========================================================
   function switchDemoPreset(nextNiche: NicheKey): void {
     activeNiche = nextNiche;
@@ -921,12 +1038,6 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
     qty = 1;
     selectedAddonIndices.clear();
     profile = buildBaseProfile(nextNiche);
-
-    // If switching to VTuber while still in 'basic', showcase VTuber Lite neatly
-    if (nextNiche === 'vtuber' && activeTier === 'basic') {
-      activeTier = 'vtuber';
-      activeModules = { ...PACKAGE_TIER_PRESETS.vtuber.modules };
-    }
 
     const url = new URL(window.location.href);
     url.searchParams.set('niche', nextNiche);
@@ -943,8 +1054,8 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
     url.searchParams.set('pkg', nextTier);
     window.history.replaceState({}, '', url.toString());
 
-    applyModuleVisibility();
-    renderRateCard();
+    renderProfile();
+    document.querySelectorAll('.ut-reveal').forEach((sec) => sec.classList.add('ut-revealed'));
   }
 
   async function trySyncGoogleSheets(): Promise<void> {
@@ -963,23 +1074,50 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
       rateServices: synced.rateServices || profile.rateServices,
       testimonials: synced.testimonials || profile.testimonials,
     };
-    if (synced.schedule && profile.vtuberLore) {
-      profile.vtuberLore = { ...profile.vtuberLore, schedule: synced.schedule };
+    if (synced.schedule && profile.creatorHub) {
+      profile.creatorHub = { ...profile.creatorHub, schedule: synced.schedule };
     }
 
     const badge = byId('ut-sheets-badge');
     if (badge) {
-      badge.textContent = `⚡ Live Sheets (${synced.syncedTabs.length} tab)`;
+      badge.innerHTML = '';
+      badge.append(
+        svgIcon(ICONS.sheetSync, 'w-3.5 h-3.5 ut-accent-text'),
+        el('span', '', `Sheets Aktif (${synced.syncedTabs.length} tab)`)
+      );
     }
     renderProfile();
   }
 
   // =========================================================
-  // 7. EVENT LISTENERS
+  // 6. SCROLL REVEAL & FLOATING SWITCHER
+  // =========================================================
+  function initScrollReveal(): void {
+    const sections = document.querySelectorAll<HTMLElement>(
+      '#top > div, #ut-works-section > div:first-child, #ut-creator-section, #ut-ratecard-section, #ut-testimonials-section, #ut-faq-section, #ut-pro-section, #ut-contact-section'
+    );
+    sections.forEach((sec) => sec.classList.add('ut-reveal'));
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('ut-revealed');
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    sections.forEach((sec) => obs.observe(sec));
+  }
+
+  // =========================================================
+  // 7. WIRE EVENTS
   // =========================================================
   applyTheme(theme);
   renderProfile();
   root.classList.remove('demo-hydrating');
+  initScrollReveal();
   void trySyncGoogleSheets();
 
   byId('ut-theme-toggle')?.addEventListener('click', () => {
@@ -996,7 +1134,6 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
     renderProfile();
   });
 
-  // Rate card controls
   byId('ut-calc-qty-minus')?.addEventListener('click', () => {
     if (qty > 1) {
       qty -= 1;
@@ -1021,16 +1158,14 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
     const imgEl = byId<HTMLImageElement>('ut-modal-image');
     if (!imgEl) return;
     isImageZoomed = !isImageZoomed;
-    imgEl.style.transform = isImageZoomed ? 'scale(1.5)' : 'scale(1)';
-    imgEl.style.cursor = isImageZoomed ? 'zoom-out' : 'zoom-in';
+    imgEl.style.transform = isImageZoomed ? 'scale(1.45)' : 'scale(1)';
   };
   byId('ut-modal-zoom-btn')?.addEventListener('click', toggleImageZoom);
   byId('ut-modal-image')?.addEventListener('click', toggleImageZoom);
 
   byId('ut-reel-play-btn')?.addEventListener('click', () => {
     reelPlaying = !reelPlaying;
-    const btn = byId('ut-reel-play-btn');
-    if (btn) btn.textContent = reelPlaying ? '⏸ Pause Preview' : '▶ Play Preview';
+    updateReelPlayButton();
   });
 
   window.addEventListener('keydown', (e) => {
@@ -1040,52 +1175,40 @@ export function initUniversalPortfolio(runtimeConfig: SiteConfig = siteConfig): 
       if (e.key === 'ArrowLeft') openMediaModal(modalWorksIndex - 1);
       if (e.key === 'ArrowRight') openMediaModal(modalWorksIndex + 1);
     }
-    const sellerModal = byId('ut-seller-modal');
-    if (sellerModal && !sellerModal.classList.contains('hidden') && e.key === 'Escape') {
-      sellerModal.classList.add('hidden');
-    }
   });
 
-  // Demo Switcher Bar events
   if (runtimeConfig.isDemoMode) {
     document.querySelectorAll<HTMLButtonElement>('.demo-niche-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const key = resolveNicheKey(btn.dataset.demoNiche);
-        switchDemoPreset(key);
+        switchDemoPreset(resolveNicheKey(btn.dataset.demoNiche));
       });
-    });
-
-    const tierBtn = byId('ut-tier-toggle-btn');
-    const tierPop = byId('ut-tier-popover');
-    tierBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      tierPop?.classList.toggle('hidden');
-    });
-    document.addEventListener('click', (e) => {
-      if (tierPop && !tierPop.contains(e.target as Node) && e.target !== tierBtn) {
-        tierPop.classList.add('hidden');
-      }
     });
 
     document.querySelectorAll<HTMLButtonElement>('.demo-tier-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const tier = btn.dataset.demoTier as PackageTierKey;
-        if (tier && tier in PACKAGE_TIER_PRESETS) {
-          switchPackageTier(tier);
-          tierPop?.classList.add('hidden');
-        }
+        switchPackageTier(resolvePackageTier(btn.dataset.demoTier));
       });
     });
 
-    const sellerModal = byId('ut-seller-modal');
-    byId('ut-open-order-sheet')?.addEventListener('click', () => {
-      sellerModal?.classList.remove('hidden');
+    byId('ut-upgrade-preview-btn')?.addEventListener('click', () => {
+      switchPackageTier('menengah');
+      byId('ut-creator-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      byId('ut-ratecard-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    byId('ut-close-seller-modal')?.addEventListener('click', () => {
-      sellerModal?.classList.add('hidden');
-    });
-    sellerModal?.addEventListener('click', (e) => {
-      if (e.target === sellerModal) sellerModal.classList.add('hidden');
-    });
+
+    // Show floating "Ganti Paket / Profesi" button when user scrolls past the Demo Studio panel
+    // and hide it near page bottom so it never overlaps footer links
+    const floatingBtn = byId('ut-floating-switch-btn');
+    const demoStudio = byId('ut-demo-studio');
+    if (floatingBtn && demoStudio) {
+      window.addEventListener('scroll', () => {
+        const rect = demoStudio.getBoundingClientRect();
+        const nearBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 110;
+        const show = rect.bottom < 0 && !nearBottom;
+        floatingBtn.classList.toggle('hidden', !show);
+        floatingBtn.classList.toggle('inline-flex', show);
+      });
+    }
   }
 }

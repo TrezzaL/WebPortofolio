@@ -1,35 +1,34 @@
 @import "tailwindcss";
 
 /* =========================================================
-   UNIVERSAL CREATIVE PORTFOLIO TEMPLATE — ISOLATED STYLES
-   Tanpa konflik dengan global.css portofolio pribadi
+   UNIVERSAL PORTFOLIO TEMPLATE — SIGNATURE VISUAL SYSTEM
+   Matched to Choirul Rizal's main portfolio visual effects
    ========================================================= */
 
 :root {
   --ut-bg: #09090b;
-  --ut-bg-elevated: #111115;
-  --ut-card: rgba(24, 24, 27, 0.72);
+  --ut-bg-elevated: #121216;
+  --ut-card: rgba(24, 24, 27, 0.62);
   --ut-card-solid: #18181b;
-  --ut-border: rgba(63, 63, 70, 0.55);
+  --ut-border: rgba(63, 63, 70, 0.65);
   --ut-text: #f4f4f5;
   --ut-text-muted: #a1a1aa;
   --ut-text-soft: #d4d4d8;
-  --ut-accent: #22d3ee;
-  --ut-accent-2: #6366f1;
-  --ut-accent-contrast: #042f2e;
-  --ut-accent-soft: rgba(34, 211, 238, 0.14);
+  --ut-accent: #06b6d4;
+  --ut-accent-2: #3b82f6;
+  --ut-accent-rgb: 34, 211, 238;
+  --ut-accent-soft: rgba(6, 182, 212, 0.12);
   --ut-accent-border: rgba(34, 211, 238, 0.38);
-  --ut-glow: rgba(34, 211, 238, 0.22);
+  --ut-glow: rgba(6, 182, 212, 0.28);
   --ut-grid-line: rgba(255, 255, 255, 0.035);
 }
 
-/* Light Theme Override */
 html[data-template-theme="light"] {
   --ut-bg: #f8fafc;
   --ut-bg-elevated: #ffffff;
   --ut-card: rgba(255, 255, 255, 0.88);
   --ut-card-solid: #ffffff;
-  --ut-border: rgba(203, 213, 225, 0.85);
+  --ut-border: rgba(203, 213, 225, 0.9);
   --ut-text: #0f172a;
   --ut-text-muted: #475569;
   --ut-text-soft: #334155;
@@ -39,41 +38,75 @@ html[data-template-theme="light"] {
 /* Niche Accent Palettes */
 html[data-niche="editor"] {
   --ut-accent: #06b6d4;
-  --ut-accent-2: #6366f1;
-  --ut-accent-soft: rgba(6, 182, 212, 0.14);
-  --ut-accent-border: rgba(6, 182, 212, 0.4);
-  --ut-glow: rgba(6, 182, 212, 0.24);
+  --ut-accent-2: #3b82f6;
+  --ut-accent-rgb: 34, 211, 238;
+  --ut-accent-soft: rgba(6, 182, 212, 0.13);
+  --ut-accent-border: rgba(34, 211, 238, 0.42);
+  --ut-glow: rgba(6, 182, 212, 0.3);
 }
 
 html[data-niche="illustrator"] {
   --ut-accent: #f43f5e;
   --ut-accent-2: #f59e0b;
-  --ut-accent-soft: rgba(244, 63, 94, 0.14);
-  --ut-accent-border: rgba(244, 63, 94, 0.4);
-  --ut-glow: rgba(244, 63, 94, 0.22);
+  --ut-accent-rgb: 244, 63, 94;
+  --ut-accent-soft: rgba(244, 63, 94, 0.13);
+  --ut-accent-border: rgba(244, 63, 94, 0.42);
+  --ut-glow: rgba(244, 63, 94, 0.28);
 }
 
-html[data-niche="vtuber"] {
-  --ut-accent: #ec4899;
-  --ut-accent-2: #8b5cf6;
-  --ut-accent-soft: rgba(236, 72, 153, 0.14);
-  --ut-accent-border: rgba(236, 72, 153, 0.42);
-  --ut-glow: rgba(236, 72, 153, 0.24);
+html[data-niche="creator"] {
+  --ut-accent: #a855f7;
+  --ut-accent-2: #ec4899;
+  --ut-accent-rgb: 168, 85, 247;
+  --ut-accent-soft: rgba(168, 85, 247, 0.13);
+  --ut-accent-border: rgba(168, 85, 247, 0.42);
+  --ut-glow: rgba(168, 85, 247, 0.28);
 }
 
 html[data-niche="photographer"] {
-  --ut-accent: #eab308;
-  --ut-accent-2: #f97316;
-  --ut-accent-soft: rgba(234, 179, 8, 0.14);
-  --ut-accent-border: rgba(234, 179, 8, 0.42);
-  --ut-glow: rgba(234, 179, 8, 0.2);
+  --ut-accent: #f59e0b;
+  --ut-accent-2: #ea580c;
+  --ut-accent-rgb: 245, 158, 11;
+  --ut-accent-soft: rgba(245, 158, 11, 0.13);
+  --ut-accent-border: rgba(245, 158, 11, 0.42);
+  --ut-glow: rgba(245, 158, 11, 0.26);
 }
 
 html[data-template-theme="light"][data-niche="photographer"] {
   --ut-accent: #b45309;
   --ut-accent-2: #d97706;
-  --ut-accent-soft: rgba(180, 83, 9, 0.12);
+  --ut-accent-rgb: 180, 83, 9;
+  --ut-accent-soft: rgba(180, 83, 9, 0.11);
   --ut-accent-border: rgba(180, 83, 9, 0.35);
+}
+
+/* Custom Desktop Cursor (Matching Main Portfolio) */
+@media (min-width: 768px) and (pointer: fine) {
+  body.ut-body,
+  body.ut-body a,
+  body.ut-body button,
+  body.ut-body input,
+  body.ut-body select,
+  body.ut-body textarea,
+  body.ut-body label,
+  body.ut-body [data-clickable] {
+    cursor: none !important;
+  }
+}
+
+/* Modern Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ut-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ut-accent);
 }
 
 body.ut-body {
@@ -87,26 +120,46 @@ body.ut-body {
 html.demo-hydrating #ut-app-root {
   opacity: 0;
 }
-
 #ut-app-root {
   transition: opacity 0.18s ease-out;
 }
 
-/* Subtle Architectural Grid Background */
+/* Cyber Grid Pattern (Matching Main Portfolio) */
 .ut-bg-grid {
-  background-size: 42px 42px;
+  background-size: 45px 45px;
   background-image:
     linear-gradient(to right, var(--ut-grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--ut-grid-line) 1px, transparent 1px);
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, #000 50%, transparent 100%);
+  mask-image: radial-gradient(circle at center, black 40%, transparent 95%);
 }
 
-/* Surface Tokens */
+/* Scroll Reveal Blur-to-Crisp Effect (Matching Main Portfolio) */
+.ut-reveal {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+  filter: blur(5px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ut-reveal.ut-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0px);
+}
+
+/* Glassmorphism Surface Tokens */
 .ut-surface {
   background-color: var(--ut-card);
   border: 1px solid var(--ut-border);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+html[data-template-theme="light"] .ut-surface {
+  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
 }
 
 .ut-surface-solid {
@@ -114,18 +167,23 @@ html.demo-hydrating #ut-app-root {
   border: 1px solid var(--ut-border);
 }
 
-.ut-text-muted {
-  color: var(--ut-text-muted);
+.ut-card-hover {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
-
-.ut-text-soft {
-  color: var(--ut-text-soft);
+.ut-card-hover:hover {
+  border-color: var(--ut-accent-border);
+  box-shadow: 0 14px 36px -10px var(--ut-glow);
 }
 
 .ut-text-main {
   color: var(--ut-text);
 }
-
+.ut-text-muted {
+  color: var(--ut-text-muted);
+}
+.ut-text-soft {
+  color: var(--ut-text-soft);
+}
 .ut-accent-text {
   color: var(--ut-accent);
 }
@@ -137,29 +195,45 @@ html.demo-hydrating #ut-app-root {
 }
 
 .ut-gradient-text {
-  background-image: linear-gradient(120deg, var(--ut-accent), var(--ut-accent-2));
+  background-image: linear-gradient(125deg, var(--ut-accent), var(--ut-accent-2));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .ut-btn-primary {
+  position: relative;
+  overflow: hidden;
   background-image: linear-gradient(135deg, var(--ut-accent), var(--ut-accent-2));
-  color: #ffffff;
-  box-shadow: 0 10px 28px -8px var(--ut-glow);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  color: #ffffff !important;
+  box-shadow: 0 8px 26px -6px var(--ut-glow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.2s ease;
 }
 
 .ut-btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 32px -6px var(--ut-glow);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px -4px var(--ut-glow);
 }
 
 .ut-btn-primary:active {
   transform: scale(0.98);
 }
 
-/* Hide scrollbars on horizontal pill bars (mobile friendly) */
+/* Shimmer Flare on Primary CTA (Matching Main Portfolio) */
+.ut-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transition: transform 0.85s ease-out;
+  pointer-events: none;
+}
+.ut-btn-primary:hover::after {
+  transform: translateX(120%);
+}
+
+/* Hide scrollbars on horizontal pill bars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -168,7 +242,7 @@ html.demo-hydrating #ut-app-root {
   scrollbar-width: none;
 }
 
-/* Aspect ratios for universal portfolio cards */
+/* Aspect ratios */
 .ut-ratio-16-9 {
   aspect-ratio: 16 / 9;
 }
@@ -182,7 +256,6 @@ html.demo-hydrating #ut-app-root {
   aspect-ratio: 4 / 5;
 }
 
-/* Animated waveform bar for interactive demo-reel player */
 @keyframes utWave {
   0%, 100% {
     transform: scaleY(0.35);

@@ -28,12 +28,12 @@ const initialProfile =
     : basePreset;
 
 const pageTitle = siteConfig.isDemoMode
-  ? `Demo Template Portofolio Kreatif — ${siteConfig.sellerInfo.brandName}`
+  ? `Demo Template Website Portofolio & Kreator — ${siteConfig.sellerInfo.brandName}`
   : `${initialProfile.brandName} — ${initialProfile.roleTitle.id}`;
 
 const pageDesc = siteConfig.isDemoMode
-  ? 'Demo interaktif template portofolio universal untuk Video Editor, Ilustrator, Desainer, VTuber, dan Fotografer.'
-  : initialProfile.tagline.id;
+  ? 'Simulasi interaktif template website portofolio Video Editor, Desainer/Ilustrator, Kreator & VTuber, serta Fotografer.'
+  : initialProfile.bio.id;
 ---
 
 <TemplateLayout
@@ -43,6 +43,12 @@ const pageDesc = siteConfig.isDemoMode
   defaultTheme={siteConfig.defaultTheme}
   isDemoMode={siteConfig.isDemoMode}
 >
+  <HeaderNav
+    profile={initialProfile}
+    modules={initialModules}
+    isDemoMode={siteConfig.isDemoMode}
+  />
+
   {siteConfig.isDemoMode && (
     <DemoSwitcherBar
       activeNiche={initialNiche}
@@ -51,19 +57,30 @@ const pageDesc = siteConfig.isDemoMode
     />
   )}
 
-  <HeaderNav
-    profile={initialProfile}
-    modules={initialModules}
-    isDemoMode={siteConfig.isDemoMode}
-  />
-
   <main>
-    <HeroProfile profile={initialProfile} modules={initialModules} />
-    <VtuberLoreBar profile={initialProfile} modules={initialModules} />
-    <WorkGallery profile={initialProfile} modules={initialModules} />
-    <RateCardCalc profile={initialProfile} modules={initialModules} />
+    <HeroProfile profile={initialProfile} isDemoMode={siteConfig.isDemoMode} />
+    <WorkGallery
+      profile={initialProfile}
+      modules={initialModules}
+      isDemoMode={siteConfig.isDemoMode}
+      activeTier={initialTier}
+    />
+    <VtuberLoreBar
+      profile={initialProfile}
+      modules={initialModules}
+      isDemoMode={siteConfig.isDemoMode}
+    />
+    <RateCardCalc
+      profile={initialProfile}
+      modules={initialModules}
+      isDemoMode={siteConfig.isDemoMode}
+    />
     <Testimonials profile={initialProfile} modules={initialModules} />
-    <TosFaq profile={initialProfile} modules={initialModules} />
+    <TosFaq
+      profile={initialProfile}
+      modules={initialModules}
+      isDemoMode={siteConfig.isDemoMode}
+    />
   </main>
 
   <ContactFooter

@@ -1,4 +1,5 @@
 ---
+import { ICONS } from '../utils/icons';
 import type { ModuleToggles, NicheProfileData } from '../types';
 
 interface Props {
@@ -7,34 +8,34 @@ interface Props {
   isDemoMode: boolean;
 }
 
-const { profile, modules } = Astro.props;
+const { profile, modules, isDemoMode } = Astro.props;
+const isCreator = profile.archetype === 'creator_hub';
 ---
 
-<header
-  id="ut-navbar"
-  class="sticky z-40 transition-all"
-  style="top: var(--ut-nav-offset, 0px);"
->
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3">
-    <div class="ut-surface rounded-2xl px-4 sm:px-5 h-14 flex items-center justify-between gap-3 shadow-lg">
-      <!-- Brand Identity -->
-      <a href="#top" class="flex items-center gap-2.5 min-w-0">
-        <img
-          id="ut-nav-avatar"
-          src={profile.avatarUrl}
-          alt={profile.brandName}
-          class="w-8 h-8 rounded-xl object-cover border shrink-0"
+<header id="ut-navbar" class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="ut-surface rounded-2xl px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shadow-[0_8px_32px_rgba(0,0,0,0.32)]">
+      <!-- 1. Brand Identity -->
+      <a href="#top" class="flex items-center gap-3 min-w-0 group">
+        <div
+          class="relative w-9 h-9 rounded-xl overflow-hidden border shrink-0 transition-colors"
           style="border-color: var(--ut-accent-border);"
-        />
+        >
+          <img
+            id="ut-nav-avatar"
+            src={profile.avatarUrl}
+            alt={profile.brandName}
+            class="w-full h-full object-cover"
+          />
+        </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <span id="ut-nav-brand" class="font-extrabold text-sm truncate">
+            <span id="ut-nav-brand" class="font-bold tracking-tight text-sm sm:text-base ut-text-main truncate">
               {profile.brandName}
             </span>
             <span
               id="ut-nav-status-dot"
-              class={`w-2 h-2 rounded-full shrink-0 ${profile.status === 'OPEN' ? 'bg-emerald-400' : 'bg-rose-400'}`}
-              title={profile.status}
+              class={`w-2 h-2 rounded-full shrink-0 ${profile.status === 'OPEN' ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-rose-400'}`}
             ></span>
           </div>
           <span id="ut-nav-handle" class="block text-[10px] font-mono ut-text-muted truncate">
@@ -43,101 +44,103 @@ const { profile, modules } = Astro.props;
         </div>
       </a>
 
-      <!-- Center Anchors -->
-      <nav class="hidden md:flex items-center gap-1 text-xs font-semibold ut-text-muted">
-        <a
-          href="#top"
-          class="px-3 py-1.5 rounded-xl hover:opacity-100 transition-opacity"
-          data-ut-i18n-id="Profil"
-          data-ut-i18n-en="Profile"
-        >
-          Profil
-        </a>
-        <a
-          href="#ut-vtuber-section"
-          data-ut-module="vtuberSchedule"
-          class={`px-3 py-1.5 rounded-xl hover:opacity-100 transition-opacity ${modules.vtuberSchedule && profile.vtuberLore ? '' : 'hidden'}`}
-          data-ut-i18n-id="Jadwal"
-          data-ut-i18n-en="Schedule"
-        >
-          Jadwal
-        </a>
+      <!-- 2. Center Nav Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-1 p-1 rounded-xl border" style="background-color: var(--ut-bg-elevated); border-color: var(--ut-border);">
+        {isDemoMode && (
+          <a
+            href="#ut-demo-studio"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold ut-accent-text hover:opacity-85 transition-opacity"
+            data-ut-i18n-id="Panel Paket"
+            data-ut-i18n-en="Tier Switcher"
+          >
+            Panel Paket
+          </a>
+        )}
         <a
           href="#ut-works-section"
           data-ut-module="showcase"
-          class={`px-3 py-1.5 rounded-xl hover:opacity-100 transition-opacity ${modules.showcase ? '' : 'hidden'}`}
+          class={`px-3.5 py-1.5 rounded-lg text-xs font-semibold ut-text-muted hover:opacity-100 transition-opacity ${modules.showcase ? '' : 'hidden'}`}
           data-ut-i18n-id="Karya"
           data-ut-i18n-en="Works"
         >
           Karya
         </a>
         <a
-          href="#ut-ratecard-section"
-          data-ut-module="rateCardStatic"
-          class={`px-3 py-1.5 rounded-xl hover:opacity-100 transition-opacity ${modules.rateCardStatic || modules.rateCardInteractive ? '' : 'hidden'}`}
-          data-ut-i18n-id="Pricelist"
-          data-ut-i18n-en="Pricing"
+          id="ut-nav-creator-link"
+          href="#ut-creator-section"
+          data-ut-module="creatorHubInfo"
+          class={`px-3.5 py-1.5 rounded-lg text-xs font-semibold ut-text-muted hover:opacity-100 transition-opacity ${modules.creatorHubInfo && isCreator ? '' : 'hidden'}`}
+          data-ut-i18n-id="Jadwal"
+          data-ut-i18n-en="Schedule"
         >
-          Pricelist
+          Jadwal
+        </a>
+        <a
+          id="ut-nav-rate-link"
+          href="#ut-ratecard-section"
+          data-ut-module="rateEstimator"
+          class={`px-3.5 py-1.5 rounded-lg text-xs font-semibold ut-text-muted hover:opacity-100 transition-opacity ${modules.rateEstimator && !isCreator ? '' : 'hidden'}`}
+          data-ut-i18n-id="Estimasi"
+          data-ut-i18n-en="Estimator"
+        >
+          Estimasi
         </a>
         <a
           href="#ut-testimonials-section"
           data-ut-module="testimonials"
-          class={`px-3 py-1.5 rounded-xl hover:opacity-100 transition-opacity ${modules.testimonials ? '' : 'hidden'}`}
-          data-ut-i18n-id="Testimoni"
+          class={`px-3.5 py-1.5 rounded-lg text-xs font-semibold ut-text-muted hover:opacity-100 transition-opacity ${modules.testimonials ? '' : 'hidden'}`}
+          data-ut-i18n-id="Ulasan"
           data-ut-i18n-en="Reviews"
         >
-          Testimoni
+          Ulasan
         </a>
         <a
-          href="#ut-faq-section"
-          data-ut-module="tosFaq"
-          class={`px-3 py-1.5 rounded-xl hover:opacity-100 transition-opacity ${modules.tosFaq ? '' : 'hidden'}`}
-          data-ut-i18n-id="ToS & FAQ"
-          data-ut-i18n-en="ToS & FAQ"
+          href="#ut-contact-section"
+          class="px-3.5 py-1.5 rounded-lg text-xs font-semibold ut-text-muted hover:opacity-100 transition-opacity"
+          data-ut-i18n-id="Kontak"
+          data-ut-i18n-en="Contact"
         >
-          ToS &amp; FAQ
+          Kontak
         </a>
       </nav>
 
-      <!-- Right Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Bilingual Toggle (ID / EN) -->
+      <!-- 3. Right Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Bilingual Toggle (Paket Lengkap) -->
         <button
           id="ut-lang-toggle"
           type="button"
           data-ut-module="bilingual"
-          class={`px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition-colors cursor-pointer ${modules.bilingual ? '' : 'hidden'}`}
+          class={`px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-colors ${modules.bilingual ? '' : 'hidden'}`}
           style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
-          aria-label="Ganti Bahasa"
+          aria-label="Switch Language"
         >
           <span id="ut-lang-id" class="ut-accent-text">ID</span>
           <span class="ut-text-muted mx-0.5">/</span>
           <span id="ut-lang-en" class="ut-text-muted">EN</span>
         </button>
 
-        <!-- Dual Theme Toggle (Dark / Light) -->
+        <!-- Dual Theme Toggle (Paket Lengkap) -->
         <button
           id="ut-theme-toggle"
           type="button"
           data-ut-module="dualTheme"
-          class={`w-8 h-8 rounded-xl border flex items-center justify-center ut-text-soft transition-colors cursor-pointer ${modules.dualTheme ? '' : 'hidden'}`}
+          class={`w-9 h-9 rounded-xl border flex items-center justify-center ut-text-soft transition-colors ${modules.dualTheme ? '' : 'hidden'}`}
           style="border-color: var(--ut-border); background-color: var(--ut-bg-elevated);"
-          aria-label="Ubah Tema Terang/Gelap"
+          aria-label="Toggle Theme"
         >
-          <span id="ut-theme-icon-sun" class="text-sm">☀️</span>
-          <span id="ut-theme-icon-moon" class="text-sm hidden">🌙</span>
+          <span id="ut-theme-icon-sun" class="w-4 h-4 block" set:html={ICONS.sun} />
+          <span id="ut-theme-icon-moon" class="w-4 h-4 hidden" set:html={ICONS.moon} />
         </button>
 
-        <!-- Contact Shortcut -->
+        <!-- Primary Nav CTA -->
         <a
           id="ut-nav-cta"
           href="#ut-contact-section"
-          class="ut-btn-primary px-3 py-1.5 rounded-xl text-xs font-bold hidden sm:inline-flex items-center gap-1"
-          data-ut-i18n-id="Hubungi"
-          data-ut-i18n-en="Contact"
+          class="ut-btn-primary px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5"
         >
-          Hubungi
+          <span data-ut-i18n-id="Hubungi" data-ut-i18n-en="Connect">Hubungi</span>
+          <span class="w-3.5 h-3.5" set:html={ICONS.arrowRight} />
         </a>
       </div>
     </div>
