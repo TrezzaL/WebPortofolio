@@ -1,0 +1,107 @@
+---
+interface Props {
+  sideLabel: string;
+  handwrittenLabel: string;
+  artist: string;
+}
+
+const { sideLabel, handwrittenLabel, artist } = Astro.props;
+---
+
+<div id="bd-cassette-shell" class="bd-cassette-shell" aria-label="Ilustrasi kaset pita lagu About You">
+  <svg
+    viewBox="0 0 360 228"
+    class="w-full max-w-[330px] mx-auto block drop-shadow-md"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <linearGradient id="cas-body" x1="0" y1="0" x2="360" y2="228" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F6EDE1" />
+        <stop offset="55%" stop-color="#E7D8C5" />
+        <stop offset="100%" stop-color="#D5C0A9" />
+      </linearGradient>
+      <linearGradient id="cas-label" x1="28" y1="24" x2="332" y2="152" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFFDF8" />
+        <stop offset="100%" stop-color="#F7EFE3" />
+      </linearGradient>
+      <linearGradient id="cas-window" x1="90" y1="88" x2="270" y2="144" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#4A3830" />
+        <stop offset="100%" stop-color="#2D221D" />
+      </linearGradient>
+      <linearGradient id="cas-bottom" x1="72" y1="176" x2="288" y2="220" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#DFCCB6" />
+        <stop offset="100%" stop-color="#CAAE91" />
+      </linearGradient>
+    </defs>
+
+    <!-- Outer rounded vintage cassette housing -->
+    <rect x="6" y="6" width="348" height="216" rx="18" fill="url(#cas-body)" stroke="#C6AE94" stroke-width="1.6" />
+    <rect x="14" y="14" width="332" height="200" rx="12" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.1" />
+
+    <!-- Four tiny brass corner screws -->
+    <g fill="#B99667" stroke="#8C6D46" stroke-width="0.9">
+      <circle cx="24" cy="24" r="4.5" />
+      <circle cx="336" cy="24" r="4.5" />
+      <circle cx="24" cy="204" r="4.5" />
+      <circle cx="336" cy="204" r="4.5" />
+    </g>
+
+    <!-- Paper Sticker Label -->
+    <rect x="30" y="24" width="300" height="132" rx="10" fill="url(#cas-label)" stroke="rgba(145, 114, 86, 0.25)" stroke-width="1" />
+    <!-- Soft rose/terracotta accent stripes across sticker -->
+    <rect x="30" y="34" width="300" height="7" fill="var(--bd-accent)" opacity="0.22" />
+    <rect x="30" y="44" width="300" height="3" fill="var(--bd-accent)" opacity="0.45" />
+
+    <!-- Side A + Artist micro header -->
+    <text x="44" y="60" font-family="system-ui, sans-serif" font-size="9" font-weight="700" letter-spacing="1.6" fill="var(--bd-accent)">
+      {sideLabel}
+    </text>
+    <text x="316" y="60" text-anchor="end" font-family="system-ui, sans-serif" font-size="9" font-weight="600" letter-spacing="1.2" fill="var(--bd-ink-muted)">
+      {artist.toUpperCase()}
+    </text>
+
+    <!-- Handwritten label line -->
+    <line x1="44" y1="88" x2="316" y2="88" stroke="rgba(145, 114, 86, 0.2)" stroke-width="1" stroke-dasharray="2 2" />
+    <text x="180" y="83" text-anchor="middle" class="font-handwriting" font-size="20" font-weight="600" fill="var(--bd-ink)">
+      {handwrittenLabel}
+    </text>
+
+    <!-- Smoked Translucent Tape Window -->
+    <rect x="74" y="96" width="212" height="50" rx="25" fill="url(#cas-window)" stroke="#8B725D" stroke-width="1.4" />
+    <!-- Magnetic tape ribbon visible across center -->
+    <rect x="136" y="109" width="88" height="24" rx="4" fill="#5A453B" opacity="0.55" />
+    <line x1="150" y1="115" x2="210" y2="115" stroke="#8C7162" stroke-width="1" stroke-dasharray="5 4" />
+    <line x1="150" y1="127" x2="210" y2="127" stroke="#8C7162" stroke-width="1" stroke-dasharray="5 4" />
+
+    <!-- Left Rotating Tape Reel -->
+    <g class="bd-cassette-reel" style="transform-origin: 112px 121px;">
+      <circle cx="112" cy="121" r="19" fill="#6E5245" opacity="0.7" />
+      <circle cx="112" cy="121" r="13.5" fill="#FAF4EB" stroke="#BBA48F" stroke-width="1.2" />
+      <circle cx="112" cy="121" r="5" fill="#3B2B24" />
+      <!-- Spokes -->
+      <line x1="112" y1="108" x2="112" y2="114" stroke="#8D7360" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="112" y1="128" x2="112" y2="134" stroke="#8D7360" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="99" y1="121" x2="105" y2="121" stroke="#8D7360" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="119" y1="121" x2="125" y2="121" stroke="#8D7360" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+
+    <!-- Right Rotating Tape Reel -->
+    <g class="bd-cassette-reel" style="transform-origin: 248px 121px;">
+      <circle cx="248" cy="121" r="16" fill="#6E5245" opacity="0.7" />
+      <circle cx="248" cy="121" r="13.5" fill="#FAF4EB" stroke="#BBA48F" stroke-width="1.2" />
+      <circle cx="248" cy="121" r="5" fill="#3B2B24" />
+      <!-- Spokes -->
+      <line x1="248" y1="108" x2="248" y2="114" stroke="#8D7360" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="248" y1="128" x2="248" y2="134" stroke="#8D7360" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="235" y1="121" x2="241" y2="121" stroke="#8D7360" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="255" y1="121" x2="261" y2="121" stroke="#8D7360" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+
+    <!-- Bottom Trapezoid Tape Head Bridge -->
+    <path d="M74 222 L92 174 H268 L286 222 Z" fill="url(#cas-bottom)" stroke="#B89E82" stroke-width="1.2" />
+    <circle cx="122" cy="198" r="6.5" fill="#4A3A31" opacity="0.65" />
+    <circle cx="238" cy="198" r="6.5" fill="#4A3A31" opacity="0.65" />
+    <rect x="164" y="191" width="32" height="14" rx="4" fill="#4A3A31" opacity="0.45" />
+  </svg>
+</div>

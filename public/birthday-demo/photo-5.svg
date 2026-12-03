@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 495" fill="none">
+  <defs>
+    <linearGradient id="h-sky" x1="0" y1="0" x2="0" y2="495" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#535D7A"/>
+      <stop offset="42%" stop-color="#B08188"/>
+      <stop offset="76%" stop-color="#E7B192"/>
+      <stop offset="100%" stop-color="#F6D7AE"/>
+    </linearGradient>
+  </defs>
+  <!-- Twilight Hill Sky Changing Colors -->
+  <rect width="600" height="495" fill="url(#h-sky)"/>
+  <!-- Wispy clouds -->
+  <ellipse cx="165" cy="142" rx="95" ry="18" fill="#FAD2B9" opacity="0.4"/>
+  <ellipse cx="445" cy="118" rx="110" ry="20" fill="#F6C3AC" opacity="0.35"/>
+  <ellipse cx="320" cy="215" rx="135" ry="16" fill="#FCE5C4" opacity="0.35"/>
+  <!-- First evening stars -->
+  <circle cx="120" cy="64" r="2" fill="#FFF7E4" opacity="0.8"/>
+  <circle cx="290" cy="46" r="1.8" fill="#FFF7E4" opacity="0.7"/>
+  <circle cx="485" cy="58" r="2.2" fill="#FFF7E4" opacity="0.85"/>
+  <!-- Distant layered misty hills -->
+  <path d="M0 358 Q160 296 340 342 T600 326 V495 H0 Z" fill="#7D626B" opacity="0.58"/>
+  <path d="M0 390 Q210 335 420 380 T600 366 V495 H0 Z" fill="#4E3F4A"/>
+  <!-- Two silhouettes sitting peacefully side by side watching the horizon -->
+  <g transform="translate(245, 315)">
+    <circle cx="36" cy="26" r="16" fill="#2A2129"/>
+    <path d="M12 96 C14 58, 22 44, 38 44 C54 44, 60 60, 62 96 Z" fill="#2A2129"/>
+    <circle cx="80" cy="32" r="15" fill="#2A2129"/>
+    <path d="M58 96 C60 62, 66 48, 82 48 C96 48, 102 64, 106 96 Z" fill="#2A2129"/>
+  </g>
+</svg>

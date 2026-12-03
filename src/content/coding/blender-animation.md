@@ -8,4 +8,5 @@ demoUrl: "https://youtube.com"
 featured: false
 date: "2026-08"
 ---
-Pembuatan visual 3D menggunakan physics modifier, simulasi partikel hujan, dan pencahayaan atmosferik.
+
+

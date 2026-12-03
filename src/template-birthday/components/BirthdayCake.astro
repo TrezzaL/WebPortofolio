@@ -1,0 +1,232 @@
+---
+/**
+ * Organic Watercolor/Artisan Buttercream Birthday Cake SVG
+ * Features 3 individually interactive glowing candles with organic flame flicker
+ * and slow curling smoke trails when blown out.
+ */
+---
+
+<div class="bd-cake-wrap" aria-label="Kue ulang tahun dengan tiga lilin menyala">
+  <svg
+    id="bd-cake-svg"
+    viewBox="0 0 340 310"
+    class="w-full max-w-[310px] mx-auto block overflow-visible"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <linearGradient id="ck-stand" x1="80" y1="240" x2="260" y2="298" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFFDF9" />
+        <stop offset="55%" stop-color="#EFE4D6" />
+        <stop offset="100%" stop-color="#D7C3AE" />
+      </linearGradient>
+      <linearGradient id="ck-body" x1="68" y1="145" x2="272" y2="245" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFFBF5" />
+        <stop offset="55%" stop-color="#F7E8DB" />
+        <stop offset="100%" stop-color="#E7CEBC" />
+      </linearGradient>
+      <linearGradient id="ck-icing" x1="68" y1="132" x2="272" y2="188" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FCE4E6" />
+        <stop offset="55%" stop-color="#F3C9CE" />
+        <stop offset="100%" stop-color="#E2A9B1" />
+      </linearGradient>
+      <radialGradient id="ck-flame-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFE79E" stop-opacity="0.72" />
+        <stop offset="55%" stop-color="#F7BA78" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#F7BA78" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="ck-flame-outer" x1="0.5" y1="0" x2="0.5" y2="1">
+        <stop offset="0%" stop-color="#FFF8D2" />
+        <stop offset="48%" stop-color="#F9C168" />
+        <stop offset="100%" stop-color="#DF7B4B" />
+      </linearGradient>
+      <filter id="ck-shadow" x="-15%" y="-15%" width="130%" height="135%">
+        <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#4A332A" flood-opacity="0.14" />
+      </filter>
+    </defs>
+
+    <!-- Soft Table Shadow -->
+    <ellipse cx="170" cy="292" rx="112" ry="13" fill="#4A332A" opacity="0.12" />
+
+    <!-- Ceramic Pedestal Cake Stand -->
+    <g filter="url(#ck-shadow)">
+      <path d="M138 258 H202 L192 282 C205 285, 214 290, 214 294 H126 C126 290, 135 285, 148 282 Z" fill="url(#ck-stand)" />
+      <ellipse cx="170" cy="252" rx="122" ry="20" fill="url(#ck-stand)" stroke="#DECBB8" stroke-width="1.2" />
+      <ellipse cx="170" cy="249" rx="108" ry="14" fill="#FFFDF9" opacity="0.75" />
+    </g>
+
+    <!-- Artisan Vintage Cake Body -->
+    <g filter="url(#ck-shadow)">
+      <!-- Cake Base Cylinder -->
+      <path
+        d="M78 156 V236 C78 250, 262 250, 262 236 V156 Z"
+        fill="url(#ck-body)"
+        stroke="#DFC6B3"
+        stroke-width="1.2"
+      />
+
+      <!-- Vintage Lambeth Buttercream Ribbon Swags around side -->
+      <path
+        d="M79 194 Q102 214 125 194 Q148 214 170 194 Q192 214 215 194 Q238 214 261 194"
+        stroke="#EAB6BE"
+        stroke-width="3.2"
+        stroke-linecap="round"
+        fill="none"
+      />
+      <path
+        d="M79 200 Q102 219 125 200 Q148 219 170 200 Q192 219 215 200 Q238 219 261 200"
+        stroke="#FFFBF6"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        fill="none"
+        opacity="0.85"
+      />
+
+      <!-- Tiny Ribbon Bows on swag peaks -->
+      <g fill="#D5828E">
+        <circle cx="125" cy="193" r="3.4" />
+        <circle cx="170" cy="193" r="3.4" />
+        <circle cx="215" cy="193" r="3.4" />
+      </g>
+
+      <!-- Bottom Cream Piping Border -->
+      <g fill="#FFFDF9" stroke="#EAD5C5" stroke-width="0.9">
+        <circle cx="88" cy="241" r="7" />
+        <circle cx="104" cy="244" r="7.5" />
+        <circle cx="122" cy="246" r="7.5" />
+        <circle cx="141" cy="247" r="7.5" />
+        <circle cx="160" cy="248" r="7.5" />
+        <circle cx="180" cy="248" r="7.5" />
+        <circle cx="199" cy="247" r="7.5" />
+        <circle cx="218" cy="246" r="7.5" />
+        <circle cx="236" cy="244" r="7.5" />
+        <circle cx="252" cy="241" r="7" />
+      </g>
+
+      <!-- Soft Blush Dripping Icing Top -->
+      <path
+        d="M76 156 C76 140, 264 140, 264 156 C264 166, 254 176, 246 172 C238 168, 232 184, 222 182 C212 180, 206 164, 196 168 C186 172, 180 186, 170 186 C160 186, 154 172, 144 168 C134 164, 128 180, 118 182 C108 184, 102 168, 94 172 C86 176, 76 166, 76 156 Z"
+        fill="url(#ck-icing)"
+      />
+      <ellipse cx="170" cy="153" rx="94" ry="18" fill="#FCE9EB" stroke="#ECC3C9" stroke-width="1" />
+
+      <!-- Cream Piping Rosettes & Tiny Berries on top rim -->
+      <g fill="#FFFDF9" stroke="#EFD6D9" stroke-width="0.9">
+        <circle cx="94" cy="152" r="7" />
+        <circle cx="116" cy="161" r="7" />
+        <circle cx="144" cy="166" r="7" />
+        <circle cx="170" cy="168" r="7.5" />
+        <circle cx="196" cy="166" r="7" />
+        <circle cx="224" cy="161" r="7" />
+        <circle cx="246" cy="152" r="7" />
+      </g>
+      <!-- Tiny Strawberries & Sage Leaves -->
+      <g>
+        <ellipse cx="102" cy="146" rx="6" ry="4" transform="rotate(-18 102 146)" fill="#8FA488" />
+        <path d="M104 148 C100 138, 112 135, 115 144 C116 150, 107 153, 104 148 Z" fill="#C95F68" />
+        <ellipse cx="238" cy="146" rx="6" ry="4" transform="rotate(18 238 146)" fill="#8FA488" />
+        <path d="M236 148 C240 138, 228 135, 225 144 C224 150, 233 153, 236 148 Z" fill="#C95F68" />
+        <circle cx="144" cy="165" r="2.2" fill="#D5AE72" />
+        <circle cx="196" cy="165" r="2.2" fill="#D5AE72" />
+        <circle cx="170" cy="167" r="2.5" fill="#D5AE72" />
+      </g>
+    </g>
+
+    <!-- 3 INTERACTIVE CANDLES (Tap each candle to gently blow out!) -->
+    <!-- Candle 0 (Left) -->
+    <g
+      class="bd-candle-group"
+      data-candle="0"
+      role="button"
+      tabindex="0"
+      aria-label="Tiup lilin pertama"
+      style="cursor: pointer;"
+    >
+      <!-- Generous invisible tap halo -->
+      <rect x="102" y="42" width="44" height="114" fill="transparent" />
+      <!-- Candle Stick -->
+      <rect x="118" y="96" width="12" height="54" rx="4" fill="#F4C7CB" stroke="#DFABB1" stroke-width="1" />
+      <path d="M118 110 L130 104 M118 124 L130 118 M118 138 L130 132" stroke="#FFFDF9" stroke-width="1.6" opacity="0.7" />
+      <line x1="124" y1="90" x2="124" y2="96" stroke="#5A453B" stroke-width="1.6" stroke-linecap="round" />
+      <!-- Warm Halo -->
+      <circle class="bd-candle-glow" cx="124" cy="76" r="28" fill="url(#ck-flame-glow)" />
+      <!-- Organic Flickering Flame -->
+      <g class="bd-candle-flame" style="transform-origin: 124px 90px; --fl-dur: 1.9s; --fl-delay: 0s;">
+        <path d="M124 62 C131 73, 132 85, 124 90 C116 85, 117 73, 124 62 Z" fill="url(#ck-flame-outer)" />
+        <path d="M124 72 C127.5 78, 128 85, 124 88.5 C120 85, 120.5 78, 124 72 Z" fill="#FFFDF2" opacity="0.9" />
+      </g>
+      <!-- Curling Smoke Wisp (plays when blown out) -->
+      <path
+        class="bd-candle-smoke"
+        d="M124 88 C118 76, 132 64, 122 50 C114 40, 128 30, 124 20"
+        stroke="#A4958A"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        fill="none"
+      />
+    </g>
+
+    <!-- Candle 1 (Center — Slightly Taller) -->
+    <g
+      class="bd-candle-group"
+      data-candle="1"
+      role="button"
+      tabindex="0"
+      aria-label="Tiup lilin kedua"
+      style="cursor: pointer;"
+    >
+      <rect x="148" y="28" width="44" height="128" fill="transparent" />
+      <rect x="164" y="84" width="12" height="66" rx="4" fill="#FAF0E2" stroke="#E0CCB6" stroke-width="1" />
+      <path d="M164 100 L176 94 M164 116 L176 110 M164 132 L176 126" stroke="#DF9CA4" stroke-width="1.5" opacity="0.6" />
+      <line x1="170" y1="78" x2="170" y2="84" stroke="#5A453B" stroke-width="1.6" stroke-linecap="round" />
+      <circle class="bd-candle-glow" cx="170" cy="64" r="30" fill="url(#ck-flame-glow)" />
+      <g class="bd-candle-flame" style="transform-origin: 170px 78px; --fl-dur: 2.2s; --fl-delay: 0.35s;">
+        <path d="M170 49 C177.5 60, 178.5 73, 170 78 C161.5 73, 162.5 60, 170 49 Z" fill="url(#ck-flame-outer)" />
+        <path d="M170 59 C173.5 65, 174 73, 170 76.5 C166 73, 166.5 65, 170 59 Z" fill="#FFFDF2" opacity="0.9" />
+      </g>
+      <path
+        class="bd-candle-smoke"
+        d="M170 76 C176 64, 162 52, 172 38 C178 28, 166 18, 170 8"
+        stroke="#A4958A"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        fill="none"
+      />
+    </g>
+
+    <!-- Candle 2 (Right) -->
+    <g
+      class="bd-candle-group"
+      data-candle="2"
+      role="button"
+      tabindex="0"
+      aria-label="Tiup lilin ketiga"
+      style="cursor: pointer;"
+    >
+      <rect x="194" y="42" width="44" height="114" fill="transparent" />
+      <rect x="210" y="96" width="12" height="54" rx="4" fill="#DCE5D7" stroke="#B7C6B1" stroke-width="1" />
+      <path d="M210 110 L222 104 M210 124 L222 118 M210 138 L222 132" stroke="#FFFDF9" stroke-width="1.6" opacity="0.72" />
+      <line x1="216" y1="90" x2="216" y2="96" stroke="#5A453B" stroke-width="1.6" stroke-linecap="round" />
+      <circle class="bd-candle-glow" cx="216" cy="76" r="28" fill="url(#ck-flame-glow)" />
+      <g class="bd-candle-flame" style="transform-origin: 216px 90px; --fl-dur: 1.75s; --fl-delay: 0.7s;">
+        <path d="M216 62 C223 73, 224 85, 216 90 C208 85, 209 73, 216 62 Z" fill="url(#ck-flame-outer)" />
+        <path d="M216 72 C219.5 78, 220 85, 216 88.5 C212 85, 212.5 78, 216 72 Z" fill="#FFFDF2" opacity="0.9" />
+      </g>
+      <path
+        class="bd-candle-smoke"
+        d="M216 88 C222 76, 208 64, 218 50 C224 40, 212 30, 216 20"
+        stroke="#A4958A"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        fill="none"
+      />
+    </g>
+
+    <!-- Warm Celebratory Sparkles (Bloom gently when all 3 candles are blown out) -->
+    <g class="bd-cake-sparkles" fill="var(--bd-gold)">
+      <path d="M74 92 L77 100 L85 103 L77 106 L74 114 L71 106 L63 103 L71 100 Z" />
+      <path d="M266 86 L268.5 93 L275.5 95.5 L268.5 98 L266 105 L263.5 98 L256.5 95.5 L263.5 93 Z" />
+      <path d="M170 16 L172 22 L178 24 L172 26 L170 32 L168 26 L162 24 L168 22 Z" />
+    </g>
+  </svg>
+</div>

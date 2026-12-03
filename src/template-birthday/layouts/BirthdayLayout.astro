@@ -1,0 +1,67 @@
+---
+import '../styles/birthday.css';
+import type { BirthdayThemeKey } from '../types';
+
+interface Props {
+  title: string;
+  description: string;
+  defaultTheme: BirthdayThemeKey;
+}
+
+const { title, description, defaultTheme } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id" data-bday-theme={defaultTheme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Pre-paint theme hydration from URL query or saved choice -->
+    <script is:inline define:vars={{ defaultTheme }}>
+      (function () {
+        try {
+          var allowed = ['warm-vintage', 'soft-coquette', 'dreamy-cream'];
+          var params = new URLSearchParams(window.location.search);
+          var qTheme = params.get('theme');
+          var saved = localStorage.getItem('bd-theme');
+          var next =
+            qTheme && allowed.indexOf(qTheme) !== -1
+              ? qTheme
+              : saved && allowed.indexOf(saved) !== -1
+                ? saved
+                : defaultTheme;
+          document.documentElement.setAttribute('data-bday-theme', next);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bd-body antialiased">
+    <!-- Subtle cotton paper grain -->
+    <div class="bd-grain-overlay" aria-hidden="true"></div>
+
+    <!-- Ambient warm floating dust motes -->
+    <div class="bd-ambient-motes" aria-hidden="true">
+      <span class="bd-mote" style="left: 12%; top: 22%; width: 7px; height: 7px; --dur: 11s; --delay: 0s;"></span>
+      <span class="bd-mote" style="left: 82%; top: 18%; width: 9px; height: 9px; --dur: 14s; --delay: 2s;"></span>
+      <span class="bd-mote" style="left: 24%; top: 76%; width: 6px; height: 6px; --dur: 13s; --delay: 1.5s;"></span>
+      <span class="bd-mote" style="left: 74%; top: 68%; width: 8px; height: 8px; --dur: 12s; --delay: 3.5s;"></span>
+      <span class="bd-mote" style="left: 48%; top: 12%; width: 5px; height: 5px; --dur: 15s; --delay: 4s;"></span>
+    </div>
+
+    <!-- Drifting flower petals layer (populated when bouquet blooms) -->
+    <div id="bd-petal-layer" class="bd-petal-layer" aria-hidden="true"></div>
+
+    <slot />
+  </body>
+</html>

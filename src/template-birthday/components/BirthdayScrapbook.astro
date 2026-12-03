@@ -1,0 +1,1102 @@
+---
+import BirthdayLayout from '../layouts/BirthdayLayout.astro';
+import OpeningEnvelope from './OpeningEnvelope.astro';
+import VinylPlayer from './VinylPlayer.astro';
+import CassetteTape from './CassetteTape.astro';
+import BirthdayCake from './BirthdayCake.astro';
+import FlowerBouquet from './FlowerBouquet.astro';
+import { BIRTHDAY_THEMES, birthdayConfig } from '../config/birthday.config';
+import type { BirthdaySiteConfig } from '../types';
+
+interface Props {
+  config?: BirthdaySiteConfig;
+}
+
+const config = Astro.props.config ?? birthdayConfig;
+const waBaseNumber = config.surprise.whatsappNumber ?? '';
+const waBasePrefill = config.surprise.whatsappPrefill ?? '';
+const waUrl = waBaseNumber
+  ? `https://wa.me/${waBaseNumber}?text=${encodeURIComponent(waBasePrefill)}`
+  : null;
+---
+
+<BirthdayLayout
+  title={config.meta.pageTitle}
+  description={config.meta.pageDescription}
+  defaultTheme={config.meta.defaultTheme}
+>
+  {/* Optional Demo Mode Bar for Client Previews (hide via isDemoMode: false) */}
+  {config.meta.isDemoMode && (
+    <nav class="bd-demo-bar" aria-label="Pengaturan preview template">
+      {BIRTHDAY_THEMES.map((theme) => (
+        <button
+          type="button"
+          class:list={[
+            'bd-demo-pill',
+            theme.key === config.meta.defaultTheme && 'is-active',
+          ]}
+          data-theme-switch={theme.key}
+          title={theme.tagline}
+        >
+          <span
+            class="w-2.5 h-2.5 rounded-full border border-black/15 flex-shrink-0"
+            style={`background: ${theme.accent};`}
+          ></span>
+          <span class="hidden sm:inline">{theme.label}</span>
+        </button>
+      ))}
+      <span class="bd-demo-divider" aria-hidden="true"></span>
+      <a
+        href="/birthday/qr"
+        class="bd-demo-pill"
+        title="Buka Generator Kartu QR Bentuk Love"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 20.5s-7.5-4.8-9.3-9.2C1.4 8.1 3.3 4.5 6.8 4.5c2 0 3.6 1 5.2 2.8 1.6-1.8 3.2-2.8 5.2-2.8 3.5 0 5.4 3.6 4.1 6.8-1.8 4.4-9.3 9.2-9.3 9.2Z" />
+        </svg>
+        <span>QR Love</span>
+      </a>
+    </nav>
+  )}
+
+  {/* STAGE 1: LUXURY 3D WAX-SEALED OPENING ENVELOPE */}
+  <OpeningEnvelope
+    envelope={config.envelope}
+    senderName={config.couple.senderName}
+  />
+
+  {/* STAGE 2-7: INTERACTIVE 6-CHAPTER SCRAPBOOK BOOK */}
+  <main id="bd-book-shell" class="bd-book-shell" aria-label="Buku scrapbook ulang tahun">
+    {/* 6 Ribbon Bookmark Chapter Tabs (Progressive Mystery Unlock: ? until reached) */}
+    <div class="bd-bookmarks" role="tablist" aria-label="Halaman scrapbook">
+      <button type="button" role="tab" aria-selected="true" class="bd-bookmark-tab is-active" data-chapter-tab="0" data-chapter-label="Sampul">
+        Sampul
+      </button>
+      <button type="button" role="tab" aria-selected="false" aria-disabled="true" class="bd-bookmark-tab is-locked" data-chapter-tab="1" data-chapter-label="Momen" title="Buka halaman sebelumnya dulu">
+        ?
+      </button>
+      <button type="button" role="tab" aria-selected="false" aria-disabled="true" class="bd-bookmark-tab is-locked" data-chapter-tab="2" data-chapter-label="Lagu" title="Buka halaman sebelumnya dulu">
+        ?
+      </button>
+      <button type="button" role="tab" aria-selected="false" aria-disabled="true" class="bd-bookmark-tab is-locked" data-chapter-tab="3" data-chapter-label="Kue" title="Buka halaman sebelumnya dulu">
+        ?
+      </button>
+      <button type="button" role="tab" aria-selected="false" aria-disabled="true" class="bd-bookmark-tab is-locked" data-chapter-tab="4" data-chapter-label="Surat" title="Buka halaman sebelumnya dulu">
+        ?
+      </button>
+      <button type="button" role="tab" aria-selected="false" aria-disabled="true" class="bd-bookmark-tab is-locked" data-chapter-tab="5" data-chapter-label="Buket" title="Buka halaman sebelumnya dulu">
+        ?
+      </button>
+    </div>
+
+    {/* 3D Perspective Book Wrapper + Animated Paper Page-Turn Leaf */}
+    <div class="bd-book-perspective">
+      <div id="bd-page-turn-leaf" class="bd-page-turn-leaf" aria-hidden="true"></div>
+
+      {/* Main Tactile Scrapbook Sheet */}
+      <article id="bd-page-sheet" class="bd-page-sheet">
+        {/* ===================================================================
+            CHAPTER 0: COVER SCRAPBOOK
+        =================================================================== */}
+        <section class="bd-chapter is-active" data-chapter-panel="0" aria-label="Sampul scrapbook">
+          <div class="flex items-start justify-between gap-3 mb-5" data-reveal style="--rev-delay: 60ms;">
+            <div>
+              <span
+                class="inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.18em] px-2.5 py-1 rounded-full"
+                style="background: var(--bd-accent-bg); color: var(--bd-accent);"
+              >
+                {config.cover.badgeText}
+              </span>
+              <p class="mt-2 font-handwriting text-lg" style="color: var(--bd-ink-muted);">
+                Untuk {config.couple.recipientName}, {config.couple.birthdayDateLabel}
+              </p>
+            </div>
+
+            <div class="bd-stamp flex-shrink-0" aria-hidden="true">
+              <span class="text-[8.5px] font-bold tracking-[0.18em] uppercase">{config.cover.stampTop}</span>
+              <span class="font-serif-editorial text-lg font-bold leading-none mt-0.5">{config.cover.stampDate}</span>
+            </div>
+          </div>
+
+          {/* Tilted Hero Polaroid */}
+          <div class="relative mx-auto max-w-[340px] my-6" data-reveal="tilt-left" style="--rev-delay: 160ms;">
+            <span
+              class="bd-washi bd-washi--striped"
+              style="top: -11px; left: -14px; transform: rotate(-18deg);"
+              aria-hidden="true"
+            ></span>
+            <span
+              class="bd-washi bd-washi--dots"
+              style="bottom: 18px; right: -18px; width: 72px; transform: rotate(22deg);"
+              aria-hidden="true"
+            ></span>
+
+            <svg
+              class="absolute -top-5 right-5 w-7 h-12 z-10 drop-shadow-sm pointer-events-none"
+              viewBox="0 0 30 56"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M19 14 V38 C19 45, 9 45, 9 38 V12 C9 4, 22 4, 22 12 V36 C22 40, 14 40, 14 36 V18"
+                stroke="#C19A5B"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+            </svg>
+
+            <svg
+              class="absolute -left-7 bottom-8 w-16 h-24 pointer-events-none opacity-65"
+              viewBox="0 0 70 110"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M52 100 C36 72, 24 44, 18 12" stroke="var(--bd-sage)" stroke-width="1.6" stroke-linecap="round" />
+              <ellipse cx="26" cy="40" rx="11" ry="5.5" transform="rotate(-38 26 40)" fill="var(--bd-sage)" opacity="0.45" />
+              <ellipse cx="38" cy="64" rx="12" ry="6" transform="rotate(-26 38 64)" fill="var(--bd-sage)" opacity="0.4" />
+              <ellipse cx="18" cy="24" rx="8" ry="4.5" transform="rotate(-55 18 24)" fill="var(--bd-accent-soft)" opacity="0.55" />
+            </svg>
+
+            <div class="bd-polaroid transform -rotate-[1.6deg] transition-transform duration-500 hover:rotate-0">
+              <img
+                src={config.cover.heroPhoto}
+                alt={config.cover.heroCaption}
+                class="bd-polaroid-photo"
+                style={`object-position: ${config.cover.heroPhotoPosition ?? '50% 24%'};`}
+                loading="eager"
+              />
+              <div class="pt-3 px-1 flex items-baseline justify-between gap-2">
+                <p class="font-handwriting text-xl leading-tight" style="color: var(--bd-ink);">
+                  {config.cover.heroCaption}
+                </p>
+                <span class="text-[10px] tracking-wide flex-shrink-0" style="color: var(--bd-ink-muted);">
+                  {config.cover.heroDate}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-7 px-1" data-reveal style="--rev-delay: 120ms;">
+            <h2
+              class="font-serif-editorial text-3xl sm:text-[38px] font-semibold leading-[1.14]"
+              style="color: var(--bd-ink);"
+            >
+              {config.cover.headline}
+            </h2>
+            <p
+              class="mt-3 text-[13.5px] sm:text-sm leading-relaxed max-w-md mx-auto"
+              style="color: var(--bd-ink-soft);"
+            >
+              {config.cover.subheadline}
+            </p>
+          </div>
+
+          <div class="bd-torn-strip mt-6 flex items-center gap-3" data-reveal style="--rev-delay: 140ms;">
+            <span
+              class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
+              style="background: var(--bd-accent-bg); color: var(--bd-accent);"
+              aria-hidden="true"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+            </span>
+            <p class="font-handwriting text-lg leading-snug" style="color: var(--bd-ink-soft);">
+              {config.cover.tinyNote}
+            </p>
+          </div>
+
+          <div class="mt-7 flex justify-center" data-reveal style="--rev-delay: 160ms;">
+            <button type="button" class="bd-next-btn" data-go-chapter="1">
+              <span>{config.cover.nextButtonLabel}</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            CHAPTER 1: OUR MOMENTS (Counter, Polaroid Deck, Photo Booth, Flip Notes)
+        =================================================================== */}
+        <section class="bd-chapter" data-chapter-panel="1" aria-label="Halaman momen kenangan">
+          <div class="text-center mb-6" data-reveal style="--rev-delay: 40ms;">
+            <p class="text-[10.5px] font-semibold uppercase tracking-[0.2em]" style="color: var(--bd-accent);">
+              {config.moments.sectionEyebrow}
+            </p>
+            <h2
+              class="font-serif-editorial text-3xl sm:text-[34px] font-semibold leading-tight mt-1.5"
+              style="color: var(--bd-ink);"
+            >
+              {config.moments.sectionTitle}
+            </h2>
+            <p class="mt-2 text-[13px] leading-relaxed max-w-md mx-auto" style="color: var(--bd-ink-soft);">
+              {config.moments.sectionSubtitle}
+            </p>
+          </div>
+
+          {/* 1. Live Days Together Ticket Stub */}
+          <div
+            class="relative rounded-xl px-5 py-4 mb-8 text-center overflow-hidden"
+            style="background: var(--bd-paper-alt); border: 1.5px dashed rgba(145, 114, 86, 0.34); --rev-delay: 120ms;"
+            data-reveal
+          >
+            <span class="w-4 h-4 rounded-full absolute -left-2 top-1/2 -translate-y-1/2" style="background: var(--bd-paper);" aria-hidden="true"></span>
+            <span class="w-4 h-4 rounded-full absolute -right-2 top-1/2 -translate-y-1/2" style="background: var(--bd-paper);" aria-hidden="true"></span>
+            <p class="text-[11px] uppercase tracking-[0.18em] font-semibold" style="color: var(--bd-ink-muted);">
+              Catatan Waktu Kita
+            </p>
+            <p class="mt-1 font-serif-editorial text-2xl sm:text-[26px] font-semibold" style="color: var(--bd-ink);">
+              {config.moments.counterPrefix}{' '}
+              <span
+                id="bd-days-counter"
+                class="italic px-1"
+                style="color: var(--bd-accent);"
+                data-anniversary={config.moments.anniversaryDate}
+              >
+                ...
+              </span>{' '}
+              {config.moments.counterSuffix}
+            </p>
+            <p class="mt-1 font-handwriting text-base" style="color: var(--bd-ink-soft);">
+              {config.moments.counterSubnote}
+            </p>
+          </div>
+
+          {/* 2. Interactive Polaroid Card Deck */}
+          <div class="mb-10" data-reveal="tilt-left" style="--rev-delay: 120ms;">
+            <div class="flex items-center justify-between mb-3 px-1">
+              <h3 class="font-serif-editorial text-xl font-semibold" style="color: var(--bd-ink);">
+                Tumpukan Polaroid
+              </h3>
+              <span
+                id="bd-deck-counter"
+                class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full"
+                style="background: var(--bd-accent-bg); color: var(--bd-accent);"
+              >
+                1 / {config.moments.polaroids.length}
+              </span>
+            </div>
+
+            <div id="bd-polaroid-deck" class="bd-deck-stage" aria-live="polite">
+              {config.moments.polaroids.map((item, idx) => (
+                <div
+                  class:list={[
+                    'bd-deck-card',
+                    idx === 0 && 'is-front',
+                    idx === 1 && 'is-second',
+                    idx === 2 && 'is-third',
+                    idx > 2 && 'is-hidden',
+                  ]}
+                  data-deck-card={idx}
+                  style={`--tilt: ${item.tiltDeg ?? -1.5}deg;`}
+                  role="button"
+                  tabindex={idx === 0 ? 0 : -1}
+                  aria-label={`Foto kenangan ${idx + 1}: ${item.caption}`}
+                >
+                  <span
+                    class="bd-washi bd-washi--kraft"
+                    style="top: -10px; left: 50%; transform: translateX(-50%) rotate(-1.5deg); width: 68px; height: 18px;"
+                    aria-hidden="true"
+                  ></span>
+                  <img
+                    src={item.image}
+                    alt={item.caption}
+                    class="w-full aspect-square object-cover rounded-[3px] flex-shrink-0"
+                    style={`object-position: ${item.objectPosition ?? '50% 24%'};`}
+                    loading="lazy"
+                  />
+                  <div class="mt-3 flex-1 flex flex-col justify-between px-0.5">
+                    <p class="font-handwriting text-[19px] leading-snug" style="color: var(--bd-ink);">
+                      {item.caption}
+                    </p>
+                    <div class="mt-2 pt-2 border-t border-black/5 flex items-center justify-between text-[10.5px]" style="color: var(--bd-ink-muted);">
+                      <span>{item.location}</span>
+                      <span class="font-semibold">{item.date}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div class="mt-6 flex items-center justify-center gap-3">
+              <button
+                type="button"
+                id="bd-deck-prev"
+                class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer"
+                style="border-color: rgba(58, 43, 36, 0.16); color: var(--bd-ink-soft); background: rgba(255,253,249,0.7);"
+              >
+                ← Sebelumnya
+              </button>
+              <span class="text-[11px]" style="color: var(--bd-ink-muted);">Ketuk foto untuk lanjut</span>
+              <button
+                type="button"
+                id="bd-deck-next"
+                class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer"
+                style="background: var(--bd-accent-bg); color: var(--bd-accent);"
+              >
+                Berikutnya →
+              </button>
+            </div>
+          </div>
+
+          {/* 3. Authentic 4-Frame Photo Booth Strip */}
+          <div class="mb-10" data-reveal="tilt-right" style="--rev-delay: 100ms;">
+            <div class="text-center mb-4">
+              <h3 class="font-serif-editorial text-xl font-semibold" style="color: var(--bd-ink);">
+                Photo Booth Strip
+              </h3>
+              <p class="font-handwriting text-base" style="color: var(--bd-ink-soft);">
+                {config.moments.photoboothTitle}
+              </p>
+            </div>
+
+            <div class="relative py-2">
+              <div class="bd-photobooth-strip">
+                <span
+                  class="bd-washi bd-washi--striped"
+                  style="top: -11px; left: 50%; transform: translateX(-50%) rotate(2deg); width: 76px; height: 20px;"
+                  aria-hidden="true"
+                ></span>
+
+                <div class="space-y-2.5">
+                  {config.moments.photoboothFrames.map((frame, i) => (
+                    <div data-reveal style={`--rev-delay: ${i * 110}ms;`}>
+                      <div class="bd-strip-frame">
+                        <img
+                          src={frame.image}
+                          alt={frame.caption}
+                          class="w-full h-full object-cover block"
+                          style={`object-position: ${frame.objectPosition ?? '50% 24%'};`}
+                          loading="lazy"
+                        />
+                        <span class="absolute bottom-1 right-1.5 text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/35 text-white/90">
+                          0{i + 1}
+                        </span>
+                      </div>
+                      <p class="mt-1 text-center font-handwriting text-sm leading-tight" style="color: var(--bd-ink-soft);">
+                        {frame.caption}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div class="mt-3 pt-2 border-t border-black/10 flex items-center justify-between text-[9.5px] tracking-[0.16em] uppercase font-semibold" style="color: var(--bd-ink-muted);">
+                  <span>{config.couple.recipientName} &amp; {config.couple.senderName}</span>
+                  <span>{config.moments.photoboothDateStamp}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 4. Three Tactile 3D Flip Notes */}
+          <div class="mb-8" data-reveal style="--rev-delay: 80ms;">
+            <div class="text-center mb-4">
+              <h3 class="font-serif-editorial text-xl font-semibold" style="color: var(--bd-ink);">
+                {config.moments.flipNotesTitle}
+              </h3>
+              <p class="text-xs" style="color: var(--bd-ink-muted);">
+                Ketuk masing-masing catatan untuk membaliknya
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {config.moments.flipNotes.map((note, idx) => (
+                <div
+                  class="bd-flip-card"
+                  data-flip-card={idx}
+                  data-reveal
+                  style={`--rev-delay: ${idx * 120}ms;`}
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="false"
+                  aria-label={`${note.frontLabel}. Ketuk untuk melihat isi catatan`}
+                >
+                  <div class="bd-flip-inner">
+                    <div class:list={['bd-flip-face', `bd-tint-${note.tint}`]}>
+                      <div class="flex items-center justify-between">
+                        <span class="w-2.5 h-2.5 rounded-full" style="background: var(--bd-accent-soft);" aria-hidden="true"></span>
+                        <svg class="w-3.5 h-3.5 opacity-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <path d="M17 1l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M3 11V9a4 4 0 0 1 4-4h14" stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M7 23l-4-4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M21 13v2a4 4 0 0 1-4 4H3" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </div>
+                      <p class="font-serif-editorial text-[17px] font-semibold leading-snug" style="color: var(--bd-ink);">
+                        {note.frontLabel}
+                      </p>
+                      <span class="text-[10.5px]" style="color: var(--bd-ink-muted);">
+                        {note.frontHint}
+                      </span>
+                    </div>
+
+                    <div class:list={['bd-flip-face bd-flip-face--back', `bd-tint-${note.tint}`]}>
+                      <p class="text-[11.5px] leading-[1.55] text-center" style="color: var(--bd-ink);">
+                        {note.backText}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-6 flex justify-center" data-reveal style="--rev-delay: 120ms;">
+            <button type="button" class="bd-next-btn" data-go-chapter="2">
+              <span>{config.moments.nextButtonLabel}</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            CHAPTER 2 (NEW): KENAPA LAGU INI (VINTAGE CASSETTE + STORY)
+        =================================================================== */}
+        <section class="bd-chapter" data-chapter-panel="2" aria-label="Kenapa lagu ini">
+          <div class="text-center mb-6" data-reveal style="--rev-delay: 50ms;">
+            <p class="text-[10.5px] font-semibold uppercase tracking-[0.2em]" style="color: var(--bd-accent);">
+              {config.songStory.sectionEyebrow}
+            </p>
+            <h2
+              class="font-serif-editorial text-3xl sm:text-[34px] font-semibold leading-tight mt-1.5"
+              style="color: var(--bd-ink);"
+            >
+              {config.songStory.sectionTitle}
+            </h2>
+          </div>
+
+          {/* Vintage Cassette Tape SVG synced with live audio playback */}
+          <div class="relative my-5" data-reveal="tilt-left" style="--rev-delay: 140ms;">
+            <CassetteTape
+              sideLabel={config.songStory.cassetteSideLabel}
+              handwrittenLabel={config.songStory.cassetteHandwrittenLabel}
+              artist={config.music.artist}
+            />
+          </div>
+
+          {/* Highlighted Quote Scrapbook Card */}
+          <div
+            class="relative rounded-xl px-5 py-5 my-6 text-center"
+            style="background: #fffdf9; border: 1px solid rgba(58, 43, 36, 0.1); box-shadow: var(--bd-shadow-card); --rev-delay: 140ms;"
+            data-reveal
+          >
+            <span
+              class="bd-washi bd-washi--kraft"
+              style="top: -10px; right: 20px; transform: rotate(8deg); width: 70px; height: 18px;"
+              aria-hidden="true"
+            ></span>
+            <p class="font-serif-editorial italic text-xl sm:text-2xl leading-relaxed" style="color: var(--bd-ink);">
+              <span class="bd-lyric-highlight">{config.songStory.highlightedQuote}</span>
+            </p>
+            <p class="mt-2 font-handwriting text-base" style="color: var(--bd-ink-muted);">
+              {config.songStory.quoteAttribution}
+            </p>
+          </div>
+
+          {/* Sincere Story Paragraphs */}
+          <div class="space-y-3.5 text-[13.5px] sm:text-sm leading-[1.85] px-1" style="color: var(--bd-ink-soft);" data-reveal style="--rev-delay: 120ms;">
+            {config.songStory.storyParagraphs.map((para) => (
+              <p>{para}</p>
+            ))}
+          </div>
+
+          {/* 2 Tucked Film Snapshots under Song Story */}
+          {config.songStory.snapshots && config.songStory.snapshots.length > 0 && (
+            <div class="grid grid-cols-2 gap-4 my-7 px-1">
+              {config.songStory.snapshots.map((snap, i) => (
+                <figure
+                  class="relative"
+                  data-reveal={i % 2 === 0 ? 'tilt-left' : 'tilt-right'}
+                  style={`--rev-delay: ${100 + i * 140}ms;`}
+                >
+                  <span
+                    class:list={['bd-washi', i % 2 === 0 ? 'bd-washi--striped' : 'bd-washi--dots']}
+                    style={`top: -9px; left: 50%; transform: translateX(-50%) rotate(${i % 2 === 0 ? '-4deg' : '3deg'}); width: 62px; height: 17px;`}
+                    aria-hidden="true"
+                  ></span>
+                  <div
+                    class="bg-[#fffdf9] p-2 pb-3 rounded-[4px] border border-black/10 transition-transform duration-500 hover:rotate-0"
+                    style={`box-shadow: var(--bd-shadow-card); transform: rotate(${i % 2 === 0 ? '-2.2deg' : '2.2deg'});`}
+                  >
+                    <img
+                      src={snap.image}
+                      alt={snap.caption}
+                      class="w-full aspect-square object-cover rounded-[2px] block"
+                      style={`object-position: ${snap.objectPosition ?? '50% 50%'};`}
+                      loading="lazy"
+                    />
+                    <figcaption class="mt-2 text-center font-handwriting text-[15px] leading-tight" style="color: var(--bd-ink-soft);">
+                      {snap.caption}
+                    </figcaption>
+                  </div>
+                </figure>
+              ))}
+            </div>
+          )}
+
+          {/* Tiny Footnote + Restart Song Control */}
+          <div class="bd-torn-strip mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-reveal style="--rev-delay: 140ms;">
+            <p class="font-handwriting text-lg leading-snug" style="color: var(--bd-ink-soft);">
+              {config.songStory.tinyFootnote}
+            </p>
+            <button
+              type="button"
+              id="bd-restart-song-btn"
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11.5px] font-semibold flex-shrink-0 cursor-pointer transition-colors"
+              style="background: var(--bd-accent-bg); color: var(--bd-accent);"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{config.songStory.restartButtonLabel}</span>
+            </button>
+          </div>
+
+          <div class="mt-7 flex justify-center" data-reveal style="--rev-delay: 160ms;">
+            <button type="button" class="bd-next-btn" data-go-chapter="3">
+              <span>{config.songStory.nextButtonLabel}</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            CHAPTER 3 (NEW): MAKE A WISH & BLOW BIRTHDAY CANDLES
+        =================================================================== */}
+        <section class="bd-chapter" data-chapter-panel="3" aria-label="Ritual make a wish dan tiup lilin">
+          <div id="bd-wish-stage" class="bd-wish-stage">
+            <div class="text-center mb-4" data-reveal style="--rev-delay: 50ms;">
+              <p class="text-[10.5px] font-semibold uppercase tracking-[0.2em]" style="color: var(--bd-accent);">
+                {config.wishRitual.sectionEyebrow}
+              </p>
+              <h2
+                class="font-serif-editorial text-3xl sm:text-[34px] font-semibold leading-tight mt-1.5"
+                style="color: var(--bd-ink);"
+              >
+                {config.wishRitual.sectionTitle}
+              </h2>
+              <p class="mt-2 text-[13px] leading-relaxed max-w-md mx-auto" style="color: var(--bd-ink-soft);">
+                {config.wishRitual.sectionSubtitle}
+              </p>
+            </div>
+
+            {/* Interactive Birthday Cake with 3 Organic Candles */}
+            <div class="my-4" data-reveal style="--rev-delay: 140ms;">
+              <BirthdayCake />
+            </div>
+
+            {/* Live Candle Progress & Gentle Blow Helper */}
+            <div class="text-center mb-5" data-reveal style="--rev-delay: 160ms;">
+              <p
+                id="bd-candle-status"
+                class="inline-flex items-center gap-2 text-xs font-medium px-4 py-1.5 rounded-full"
+                style="background: var(--bd-accent-bg); color: var(--bd-accent);"
+              >
+                {config.wishRitual.candlePrompt} (0 / 3)
+              </p>
+
+              <div class="mt-3">
+                <button
+                  type="button"
+                  id="bd-blow-next-btn"
+                  class="px-4 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer"
+                  style="border-color: rgba(58, 43, 36, 0.16); color: var(--bd-ink-soft); background: rgba(255,253,249,0.75);"
+                >
+                  {config.wishRitual.blowAllButtonLabel}
+                </button>
+              </div>
+            </div>
+
+            {/* Wish Note Card (Reveals gracefully once all 3 candles are blown out) */}
+            <div class="bd-wish-card-wrap mt-6">
+              <div
+                class="relative rounded-xl p-5"
+                style="background: #fffdf9; border: 1px solid rgba(58, 43, 36, 0.11); box-shadow: var(--bd-shadow-card);"
+              >
+                <span
+                  class="bd-washi bd-washi--dots"
+                  style="top: -10px; left: 50%; transform: translateX(-50%) rotate(-1.2deg); width: 76px; height: 19px;"
+                  aria-hidden="true"
+                ></span>
+
+                <p class="font-serif-editorial italic text-2xl font-semibold text-center leading-snug" style="color: var(--bd-ink);">
+                  {config.wishRitual.allBlownHeadline}
+                </p>
+                <p class="mt-2 text-xs leading-relaxed text-center" style="color: var(--bd-ink-soft);">
+                  {config.wishRitual.allBlownSubtext}
+                </p>
+
+                {/* Mini Polaroid tucked inside Wish Card */}
+                {config.wishRitual.wishPhoto && (
+                  <figure class="relative mx-auto max-w-[205px] my-5">
+                    <span
+                      class="bd-washi bd-washi--kraft"
+                      style="top: -9px; left: 50%; transform: translateX(-50%) rotate(2deg); width: 62px; height: 17px;"
+                      aria-hidden="true"
+                    ></span>
+                    <div
+                      class="bg-[#fffdf9] p-2 pb-3 rounded-[4px] border border-black/10 transform -rotate-[1.6deg] transition-transform duration-500 hover:rotate-0"
+                      style="box-shadow: var(--bd-shadow-card);"
+                    >
+                      <img
+                        src={config.wishRitual.wishPhoto.image}
+                        alt={config.wishRitual.wishPhoto.caption}
+                        class="w-full aspect-square object-cover rounded-[2px] block"
+                        style={`object-position: ${config.wishRitual.wishPhoto.objectPosition ?? '50% 30%'};`}
+                        loading="lazy"
+                      />
+                      <figcaption class="mt-2 text-center font-handwriting text-[15px] leading-tight" style="color: var(--bd-ink-soft);">
+                        {config.wishRitual.wishPhoto.caption}
+                      </figcaption>
+                    </div>
+                  </figure>
+                )}
+
+                <div class="mt-4">
+                  <label for="bd-wish-input" class="block font-handwriting text-lg mb-1" style="color: var(--bd-ink);">
+                    {config.wishRitual.wishInputLabel}
+                  </label>
+                  <textarea
+                    id="bd-wish-input"
+                    rows="3"
+                    placeholder={config.wishRitual.wishPlaceholder}
+                    class="w-full rounded-lg px-3.5 py-2.5 text-sm outline-none resize-none"
+                    style="background: var(--bd-paper); border: 1px solid rgba(145, 114, 86, 0.22); color: var(--bd-ink);"
+                  ></textarea>
+
+                  <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                    <span id="bd-wish-saved-note" class="text-xs font-medium opacity-0 transition-opacity duration-500" style="color: var(--bd-sage);">
+                      ✓ {config.wishRitual.savedWishMessage}
+                    </span>
+                    <button
+                      type="button"
+                      id="bd-save-wish-btn"
+                      class="px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors"
+                      style="background: var(--bd-accent-bg); color: var(--bd-accent);"
+                    >
+                      {config.wishRitual.saveWishButtonLabel}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-7 flex justify-center">
+                <button type="button" class="bd-next-btn" data-go-chapter="4">
+                  <span>{config.wishRitual.nextButtonLabel}</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            CHAPTER 4: FOLDED TRIFOLD LINEN LETTER (DISTINCT FROM OPENING ENVELOPE)
+        =================================================================== */}
+        <section class="bd-chapter" data-chapter-panel="4" aria-label="Surat terlipat">
+          <div class="text-center mb-6" data-reveal style="--rev-delay: 50ms;">
+            <p class="text-[10.5px] font-semibold uppercase tracking-[0.2em]" style="color: var(--bd-accent);">
+              {config.letter.sectionEyebrow}
+            </p>
+            <h2
+              class="font-serif-editorial text-3xl sm:text-[34px] font-semibold leading-tight mt-1.5"
+              style="color: var(--bd-ink);"
+            >
+              {config.letter.foldedTitle}
+            </h2>
+          </div>
+
+          <div id="bd-letter-stage" class="bd-letter-stage" data-reveal style="--rev-delay: 140ms;">
+            <div
+              id="bd-folded-packet"
+              class="bd-folded-packet"
+              role="button"
+              tabindex="0"
+              aria-label="Ketuk kertas surat terlipat untuk membukanya"
+            >
+              <div class="bd-twine-vertical" aria-hidden="true"></div>
+
+              <div class="relative z-10 mx-auto w-28 h-28 flex items-center justify-center mb-3">
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm" fill="none" aria-hidden="true">
+                  <circle cx="60" cy="60" r="44" fill="#FFFDF9" stroke="rgba(145, 114, 86, 0.24)" stroke-width="1.2" stroke-dasharray="3 3" />
+                  <path d="M40 94 C52 72, 66 48, 82 22" stroke="#7A8B74" stroke-width="2" stroke-linecap="round" />
+                  <ellipse cx="74" cy="34" rx="5" ry="3" transform="rotate(-35 74 34)" fill="#9D83A8" />
+                  <ellipse cx="68" cy="43" rx="5.5" ry="3.2" transform="rotate(-35 68 43)" fill="#B195BC" />
+                  <ellipse cx="79" cy="40" rx="5" ry="3" transform="rotate(20 79 40)" fill="#A589B0" />
+                  <ellipse cx="62" cy="53" rx="5.5" ry="3.2" transform="rotate(-32 62 53)" fill="#9B7FA7" />
+                  <ellipse cx="72" cy="52" rx="5" ry="3" transform="rotate(25 72 52)" fill="#B89EC2" />
+                  <ellipse cx="54" cy="66" rx="8" ry="3.5" transform="rotate(-48 54 66)" fill="#899B82" />
+                  <ellipse cx="62" cy="70" rx="8" ry="3.5" transform="rotate(14 62 70)" fill="#788A71" />
+                  <path
+                    d="M46 38 L58 26 C63 21, 71 29, 66 34 L48 52 C44 56, 38 50, 42 46 L55 33"
+                    stroke="#C19A5B"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+
+              <div
+                class="relative z-10 inline-block px-5 py-3 rounded-lg"
+                style="background: rgba(255, 253, 249, 0.92); border: 1px solid rgba(58, 43, 36, 0.08);"
+              >
+                <p class="font-handwriting text-2xl" style="color: var(--bd-ink);">
+                  {config.letter.dateLine}
+                </p>
+                <p class="mt-1 text-xs font-medium" style="color: var(--bd-accent);">
+                  {config.letter.foldedHint}
+                </p>
+              </div>
+            </div>
+
+            <div class="bd-letter-sheet-wrap">
+              <div class="bd-stationery-paper">
+                <div class="bd-stationery-crease" style="top: 33%;" aria-hidden="true"></div>
+                <div class="bd-stationery-crease" style="top: 67%;" aria-hidden="true"></div>
+
+                <span
+                  class="bd-washi bd-washi--dots"
+                  style="top: -11px; left: 50%; transform: translateX(-50%) rotate(-1deg); width: 84px; height: 20px;"
+                  aria-hidden="true"
+                ></span>
+
+                <div class="flex items-center justify-between border-b pb-3 mb-5" style="border-color: rgba(145, 114, 86, 0.2);">
+                  <span class="text-[11px] uppercase tracking-[0.16em] font-semibold" style="color: var(--bd-ink-muted);">
+                    {config.letter.dateLine}
+                  </span>
+                  <button
+                    type="button"
+                    id="bd-refold-letter"
+                    class="text-[11px] font-medium underline underline-offset-4 cursor-pointer"
+                    style="color: var(--bd-ink-muted);"
+                  >
+                    Lipat kembali
+                  </button>
+                </div>
+
+                <p class="font-serif-editorial italic text-2xl font-semibold mb-4" style="color: var(--bd-ink);">
+                  {config.letter.salutation}
+                </p>
+
+                <div class="space-y-4 text-[14px] leading-[1.85]" style="color: var(--bd-ink-soft);">
+                  {config.letter.paragraphs.map((para) => (
+                    <p>{para}</p>
+                  ))}
+                </div>
+
+                <div class="mt-7 pt-4 flex items-end justify-between gap-4">
+                  {/* Paperclipped Mini Photo tucked inside unfolded letter */}
+                  {config.letter.clippedPhoto ? (
+                    <figure class="relative w-[132px] sm:w-[148px] flex-shrink-0">
+                      <svg
+                        class="absolute -top-4 left-3 w-5 h-9 z-10 pointer-events-none drop-shadow-sm"
+                        viewBox="0 0 30 56"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M19 14 V38 C19 45, 9 45, 9 38 V12 C9 4, 22 4, 22 12 V36 C22 40, 14 40, 14 36 V18"
+                          stroke="#C19A5B"
+                          stroke-width="2.6"
+                          stroke-linecap="round"
+                        />
+                      </svg>
+                      <div
+                        class="bg-[#fffdf9] p-1.5 pb-2.5 rounded-[4px] border border-black/10 transform -rotate-[3deg] transition-transform duration-500 hover:rotate-0"
+                        style="box-shadow: var(--bd-shadow-card);"
+                      >
+                        <img
+                          src={config.letter.clippedPhoto.image}
+                          alt={config.letter.clippedPhoto.caption}
+                          class="w-full aspect-square object-cover rounded-[2px] block"
+                          style={`object-position: ${config.letter.clippedPhoto.objectPosition ?? '50% 24%'};`}
+                          loading="lazy"
+                        />
+                        <figcaption class="mt-1.5 text-center font-handwriting text-xs leading-tight" style="color: var(--bd-ink-soft);">
+                          {config.letter.clippedPhoto.caption}
+                        </figcaption>
+                      </div>
+                    </figure>
+                  ) : (
+                    <span></span>
+                  )}
+
+                  <div class="flex flex-col items-end text-right">
+                    <p class="text-xs" style="color: var(--bd-ink-muted);">
+                      {config.letter.closing}
+                    </p>
+                    <p class="font-handwriting text-3xl mt-1" style="color: var(--bd-accent);">
+                      {config.letter.signature}
+                    </p>
+                  </div>
+                </div>
+
+                {config.letter.postscript && (
+                  <p
+                    class="mt-6 pt-3 border-t font-handwriting text-lg"
+                    style="border-color: rgba(145, 114, 86, 0.18); color: var(--bd-ink-soft);"
+                  >
+                    {config.letter.postscript}
+                  </p>
+                )}
+              </div>
+
+              <div class="mt-7 flex justify-center">
+                <button type="button" class="bd-next-btn" data-go-chapter="5">
+                  <span>{config.letter.nextButtonLabel}</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            CHAPTER 5 (UPGRADED): PETAL-CATCHING GAME -> BLOOMING FLOWER BOUQUET
+        =================================================================== */}
+        <section class="bd-chapter" data-chapter-panel="5" aria-label="Game merangkai buket dan kejutan bunga">
+          <div id="bd-surprise-stage" class="bd-surprise-stage">
+            {/* Phase A: Slow, Dreamy Petal-Catching Bouquet-Weaving Mini-Game */}
+            <div class="bd-surprise-closed pt-1 pb-2" data-reveal style="--rev-delay: 60ms;">
+              <div class="text-center mb-4">
+                <p class="text-[10.5px] font-semibold uppercase tracking-[0.2em]" style="color: var(--bd-accent);">
+                  {config.surprise.petalGame.sectionEyebrow}
+                </p>
+                <h2
+                  class="font-serif-editorial text-3xl sm:text-[34px] font-semibold leading-tight mt-1.5"
+                  style="color: var(--bd-ink);"
+                >
+                  {config.surprise.petalGame.title}
+                </h2>
+                <p class="mt-2 text-[13px] leading-relaxed max-w-md mx-auto" style="color: var(--bd-ink-soft);">
+                  {config.surprise.petalGame.subtitle}
+                </p>
+              </div>
+
+              {/* Progress Pill & Gentle Bar */}
+              <div class="mb-3 px-1">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <span class="font-handwriting text-base" style="color: var(--bd-ink-soft);">
+                    {config.surprise.petalGame.startHint}
+                  </span>
+                  <span
+                    id="bd-petal-count-label"
+                    class="font-semibold px-2.5 py-0.5 rounded-full text-[11px]"
+                    style="background: var(--bd-accent-bg); color: var(--bd-accent);"
+                  >
+                    0 / {config.surprise.petalGame.targetCount} kelopak
+                  </span>
+                </div>
+                <div class="w-full h-2 rounded-full overflow-hidden" style="background: rgba(145, 114, 86, 0.14);">
+                  <div
+                    id="bd-petal-progress-bar"
+                    class="h-full rounded-full transition-all duration-700 ease-out"
+                    style="width: 0%; background: linear-gradient(90deg, var(--bd-accent-soft), var(--bd-accent));"
+                  ></div>
+                </div>
+              </div>
+
+              {/* Sunlit Garden Petal-Catching Arena */}
+              <div
+                id="bd-petal-arena"
+                class="bd-petal-arena"
+                data-target-count={config.surprise.petalGame.targetCount}
+                data-whispers={JSON.stringify(config.surprise.petalGame.petalWhispers)}
+              >
+                {/* Soft sunlit sky bokeh inside arena */}
+                <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+                  <span class="absolute top-6 left-10 w-16 h-16 rounded-full bg-white/45 blur-xl"></span>
+                  <span class="absolute top-14 right-8 w-20 h-20 rounded-full bg-rose-100/35 blur-2xl"></span>
+                </div>
+
+                {/* Falling organic SVG petals container (managed via rAF physics) */}
+                <div id="bd-petal-layer-game" class="bd-petal-layer-game"></div>
+
+                {/* Waiting Kraft Bouquet Cone that visibly grows mini blooms as you catch petals */}
+                <div id="bd-arena-catcher" class="bd-arena-catcher" aria-hidden="true">
+                  <svg viewBox="0 0 160 130" class="w-full h-full block overflow-visible" fill="none">
+                    {/* Back kraft cone */}
+                    <path d="M40 52 Q80 42 120 52 L94 124 Q80 130 66 124 Z" fill="#E3CCA9" stroke="#C5A684" stroke-width="1.2" />
+                    <path d="M48 56 Q80 48 112 56 L92 114 H68 Z" fill="#FFFDF8" opacity="0.88" />
+
+                    {/* 8 Miniature Blooms that grow 1-by-1 as petals are caught! */}
+                    <g class="bd-mini-bloom" data-mini-bloom="1">
+                      <ellipse cx="56" cy="48" rx="11" ry="6" transform="rotate(-30 56 48)" fill="#8FA488" />
+                    </g>
+                    <g class="bd-mini-bloom" data-mini-bloom="2">
+                      <ellipse cx="104" cy="48" rx="11" ry="6" transform="rotate(30 104 48)" fill="#8FA488" />
+                    </g>
+                    <g class="bd-mini-bloom" data-mini-bloom="3">
+                      <circle cx="64" cy="44" r="11" fill="#F2B8BC" />
+                      <circle cx="64" cy="44" r="4.5" fill="#D57B84" />
+                    </g>
+                    <g class="bd-mini-bloom" data-mini-bloom="4">
+                      <circle cx="96" cy="44" r="11" fill="#F6D0B4" />
+                      <circle cx="96" cy="44" r="4.5" fill="#D68E6F" />
+                    </g>
+                    <g class="bd-mini-bloom" data-mini-bloom="5">
+                      <circle cx="80" cy="34" r="12" fill="#FFF7EB" stroke="#E8CEB6" stroke-width="1" />
+                      <circle cx="80" cy="34" r="4" fill="#E4B15B" />
+                    </g>
+                    <g class="bd-mini-bloom" data-mini-bloom="6">
+                      <circle cx="52" cy="35" r="8" fill="#FFFDF9" />
+                      <circle cx="52" cy="35" r="3" fill="#E2AE55" />
+                    </g>
+                    <g class="bd-mini-bloom" data-mini-bloom="7">
+                      <circle cx="108" cy="35" r="8" fill="#F5C4C8" />
+                      <circle cx="108" cy="35" r="3.2" fill="#C46B75" />
+                    </g>
+                    <g class="bd-mini-bloom" data-mini-bloom="8">
+                      <circle cx="80" cy="48" r="13.5" fill="#D87D85" />
+                      <circle cx="80" cy="48" r="6" fill="#A94E58" />
+                    </g>
+
+                    {/* Front folded kraft overlap + silk bow */}
+                    <path d="M46 58 L82 82 L72 126 Q66 125 63 118 Z" fill="#EFE0CC" stroke="#C7A683" stroke-width="1" />
+                    <path d="M114 58 L78 82 L88 126 Q94 125 97 118 Z" fill="#E7D1B4" stroke="#C09D78" stroke-width="1" />
+                    <path d="M78 90 C66 80, 56 84, 60 93 C64 99, 73 96, 78 92 Z" fill="var(--bd-accent)" />
+                    <path d="M82 90 C94 80, 104 84, 100 93 C96 99, 87 96, 82 92 Z" fill="var(--bd-accent)" />
+                    <circle cx="80" cy="91" r="4.5" fill="var(--bd-accent-soft)" />
+                  </svg>
+                </div>
+
+                {/* Dreamy completion veil before revealing the full bouquet */}
+                <div class="bd-arena-complete-overlay">
+                  <p class="font-serif-editorial italic text-2xl font-semibold" style="color: var(--bd-accent);">
+                    {config.surprise.petalGame.completedMessage}
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-3 text-center">
+                <button
+                  type="button"
+                  id="bd-skip-petal-game"
+                  class="text-[11px] underline underline-offset-4 cursor-pointer opacity-70 hover:opacity-100 transition-opacity"
+                  style="color: var(--bd-ink-muted);"
+                >
+                  atau langsung buka buket
+                </button>
+              </div>
+            </div>
+
+            {/* Phase B: Revealed Full Blooming Organic Flower Bouquet */}
+            <div class="bd-surprise-revealed text-center pt-1 pb-2">
+              <p class="text-[10.5px] font-semibold uppercase tracking-[0.22em]" style="color: var(--bd-accent);">
+                {config.surprise.revealedEyebrow}
+              </p>
+
+              <div class="my-2">
+                <FlowerBouquet />
+              </div>
+
+              <h2
+                class="font-serif-editorial text-3xl sm:text-[34px] font-semibold leading-tight mt-1"
+                style="color: var(--bd-ink);"
+              >
+                {config.surprise.revealedHeadline}
+              </h2>
+              <p
+                class="mt-3 text-[13.5px] sm:text-sm leading-relaxed max-w-md mx-auto"
+                style="color: var(--bd-ink-soft);"
+              >
+                {config.surprise.revealedMessage}
+              </p>
+
+              {/* Keepsake Mini Postcard Photo below Bouquet */}
+              {config.surprise.closingPhoto && (
+                <figure class="relative mx-auto max-w-[228px] mt-6 mb-2">
+                  <span
+                    class="bd-washi bd-washi--striped"
+                    style="top: -9px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 68px; height: 18px;"
+                    aria-hidden="true"
+                  ></span>
+                  <div
+                    class="bg-[#fffdf9] p-2 pb-3 rounded-[4px] border border-black/10 transform rotate-[1.4deg] transition-transform duration-500 hover:rotate-0"
+                    style="box-shadow: var(--bd-shadow-card);"
+                  >
+                    <img
+                      src={config.surprise.closingPhoto.image}
+                      alt={config.surprise.closingPhoto.caption}
+                      class="w-full aspect-square object-cover rounded-[2px] block"
+                      style={`object-position: ${config.surprise.closingPhoto.objectPosition ?? '50% 30%'};`}
+                      loading="lazy"
+                    />
+                    <figcaption class="mt-2 text-center font-handwriting text-[15px] leading-tight" style="color: var(--bd-ink-soft);">
+                      {config.surprise.closingPhoto.caption}
+                    </figcaption>
+                  </div>
+                </figure>
+              )}
+
+              {/* Sealed Wish Reminder (appears automatically if recipient typed a wish in Chapter 3!) */}
+              <div
+                id="bd-final-wish-echo"
+                class="hidden mt-4 rounded-xl px-4 py-3 text-center"
+                style="background: #fffdf9; border: 1px dashed rgba(158, 75, 69, 0.28);"
+              >
+                <p class="text-[10px] uppercase tracking-[0.18em] font-semibold" style="color: var(--bd-accent);">
+                  Harapan yang kamu titipkan hari ini
+                </p>
+                <p id="bd-final-wish-text" class="mt-1 font-handwriting text-xl" style="color: var(--bd-ink);"></p>
+              </div>
+
+              <div class="bd-torn-strip mt-5 text-center">
+                <p class="font-handwriting text-lg leading-snug" style="color: var(--bd-ink-soft);">
+                  {config.surprise.revealedFootnote}
+                </p>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                {waUrl && (
+                  <a
+                    id="bd-wa-reply-link"
+                    href={waUrl}
+                    data-wa-number={waBaseNumber}
+                    data-wa-prefill={waBasePrefill}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="bd-next-btn"
+                  >
+                    <span>{config.surprise.whatsappButtonLabel ?? `Kirim pesan ke ${config.couple.senderName}`}</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                )}
+
+                <button
+                  type="button"
+                  id="bd-replay-btn"
+                  class="px-4 py-2.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer"
+                  style="border-color: rgba(58, 43, 36, 0.16); color: var(--bd-ink-soft); background: rgba(255,253,249,0.75);"
+                >
+                  Putar ulang dari amplop
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  {/* FLOATING MINI VINYL PLAYER */}
+  <VinylPlayer music={config.music} />
+
+  <script>
+    import '../scripts/birthdayController';
+  </script>
+</BirthdayLayout>

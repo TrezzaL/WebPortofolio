@@ -1,0 +1,243 @@
+---
+import type { EnvelopeConfig } from '../types';
+
+interface Props {
+  envelope: EnvelopeConfig;
+  senderName: string;
+}
+
+const { envelope, senderName } = Astro.props;
+---
+
+<section
+  id="bd-gate-stage"
+  class="bd-gate-stage"
+  aria-label="Amplop pembuka hadiah ulang tahun"
+>
+  <!-- Delicate editorial top label (fades gently away when envelope opens so flap never covers text) -->
+  <div class="bd-gate-chrome bd-gate-chrome--top mb-7 text-center max-w-xs">
+    <p
+      class="text-[10.5px] font-semibold uppercase tracking-[0.24em] mb-2"
+      style="color: var(--bd-ink-muted);"
+    >
+      {envelope.eyebrow}
+    </p>
+    <h1
+      class="font-serif-editorial text-3xl sm:text-4xl font-semibold leading-tight"
+      style="color: var(--bd-ink);"
+    >
+      {envelope.toLabel} <span class="italic" style="color: var(--bd-accent);">{envelope.recipientLine}</span>
+    </h1>
+    <p class="mt-2 text-xs sm:text-[13px] leading-relaxed" style="color: var(--bd-ink-soft);">
+      {envelope.subline}
+    </p>
+  </div>
+
+  <!-- Luxury 3D Wax-Sealed Envelope -->
+  <div
+    id="bd-envelope-scene"
+    class="bd-envelope-scene"
+    role="button"
+    tabindex="0"
+    aria-label="Ketuk untuk membuka amplop dan memulai musik"
+  >
+    <div class="bd-envelope-shadow" aria-hidden="true"></div>
+
+    <div class="bd-envelope-wrapper">
+      <!-- 1. Envelope Back + Patterned Botanical Liner -->
+      <div class="bd-env-back">
+        <div class="bd-env-liner"></div>
+      </div>
+
+      <!-- 2. Embossed Invitation Card Rising All the Way Out -->
+      <div class="bd-env-card" aria-hidden="true">
+        <div
+          class="w-full h-full rounded-lg border border-dashed flex flex-col items-center justify-center px-4 py-3"
+          style="border-color: rgba(145, 114, 86, 0.24);"
+        >
+          <span
+            class="text-[9.5px] uppercase tracking-[0.24em] font-semibold"
+            style="color: var(--bd-ink-muted);"
+          >
+            Selamat Ulang Tahun
+          </span>
+          <p
+            class="font-serif-editorial italic text-3xl mt-1.5 font-semibold leading-none"
+            style="color: var(--bd-accent);"
+          >
+            {envelope.recipientLine}
+          </p>
+          <div
+            class="w-12 h-px my-2.5"
+            style="background: var(--bd-env-border);"
+          ></div>
+          <p class="font-handwriting text-lg leading-snug" style="color: var(--bd-ink-soft);">
+            dari {senderName}, dengan tulus.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3. Front Envelope Pocket Folds (Left, Right, Bottom with organic soft depth) -->
+      <div class="bd-env-pocket">
+        <svg viewBox="0 0 380 275" preserveAspectRatio="none" class="w-full h-full block">
+          <defs>
+            <linearGradient id="env-side-l" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" style="stop-color: var(--bd-env-body);" />
+              <stop offset="100%" style="stop-color: var(--bd-env-flap);" />
+            </linearGradient>
+            <linearGradient id="env-side-r" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" style="stop-color: var(--bd-env-body);" />
+              <stop offset="100%" style="stop-color: var(--bd-env-flap);" />
+            </linearGradient>
+            <linearGradient id="env-bottom-g" x1="0.5" y1="0" x2="0.5" y2="1">
+              <stop offset="0%" style="stop-color: var(--bd-env-flap);" />
+              <stop offset="100%" style="stop-color: var(--bd-env-body);" />
+            </linearGradient>
+            <filter id="env-fold-shadow" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="-2" stdDeviation="3.5" flood-color="#473226" flood-opacity="0.11" />
+            </filter>
+          </defs>
+          <!-- Left wing -->
+          <path d="M0 0 L185 142 L0 275 Z" fill="url(#env-side-l)" />
+          <!-- Right wing -->
+          <path d="M380 0 L195 142 L380 275 Z" fill="url(#env-side-r)" />
+          <!-- Bottom pocket fold with soft curved tip -->
+          <path
+            d="M0 275 L168 134 C182 123, 198 123, 212 134 L380 275 Z"
+            fill="url(#env-bottom-g)"
+            filter="url(#env-fold-shadow)"
+          />
+          <!-- Delicate stitched/embossed edge line -->
+          <path
+            d="M12 268 L171 139 C183 130, 197 130, 209 139 L368 268"
+            fill="none"
+            stroke="rgba(255,255,255,0.48)"
+            stroke-width="1.2"
+          />
+        </svg>
+      </div>
+
+      <!-- 4. Delicate Silk Ribbon Band -->
+      <div class="bd-env-ribbon" aria-hidden="true"></div>
+
+      <!-- 5. Top Folding Flap (3D rotateX) -->
+      <div class="bd-env-flap-wrap">
+        <svg viewBox="0 0 380 165" preserveAspectRatio="none" class="bd-env-flap-svg">
+          <defs>
+            <linearGradient id="env-top-flap" x1="0.5" y1="0" x2="0.5" y2="1">
+              <stop offset="0%" style="stop-color: var(--bd-env-body);" />
+              <stop offset="100%" style="stop-color: var(--bd-env-flap);" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 0 H380 L214 146 C198 160, 182 160, 166 146 Z"
+            fill="url(#env-top-flap)"
+            stroke="rgba(145, 114, 86, 0.22)"
+            stroke-width="1"
+          />
+          <path
+            d="M14 7 H366 L209 140 C196 150, 184 150, 171 140 Z"
+            fill="none"
+            stroke="rgba(255, 255, 255, 0.55)"
+            stroke-width="1.1"
+            stroke-dasharray="4 4"
+          />
+        </svg>
+      </div>
+
+      <!-- 6. Sculptural Organic 3D Wax Seal -->
+      <button
+        id="bd-wax-seal-btn"
+        type="button"
+        class="bd-wax-seal-btn"
+        aria-label="Buka segel lilin"
+      >
+        <span class="bd-wax-pulse" aria-hidden="true"></span>
+        <svg viewBox="0 0 92 92" class="w-full h-full block drop-shadow-md">
+          <defs>
+            <radialGradient id="wax-grad" cx="35%" cy="30%" r="72%">
+              <stop offset="0%" style="stop-color: var(--bd-wax-light);" />
+              <stop offset="52%" style="stop-color: var(--bd-wax-main);" />
+              <stop offset="100%" style="stop-color: var(--bd-wax-dark);" />
+            </radialGradient>
+            <radialGradient id="wax-inner" cx="62%" cy="66%" r="65%">
+              <stop offset="0%" style="stop-color: var(--bd-wax-light);" stop-opacity="0.5" />
+              <stop offset="100%" style="stop-color: var(--bd-wax-dark);" stop-opacity="0.7" />
+            </radialGradient>
+          </defs>
+          <!-- Organic hand-poured irregular molten wax silhouette -->
+          <path
+            d="M46 5 C59 4, 71 9, 78 18 C86 27, 89 41, 85 54 C82 67, 74 79, 61 84 C48 89, 32 88, 20 80 C9 72, 4 57, 6 43 C7 29, 15 17, 26 11 C32 7, 39 5, 46 5 Z"
+            fill="url(#wax-grad)"
+          />
+          <!-- Raised stamped inner rim -->
+          <circle
+            cx="46"
+            cy="46"
+            r="28.5"
+            fill="url(#wax-inner)"
+            stroke="rgba(255, 240, 232, 0.34)"
+            stroke-width="2"
+          />
+          <circle
+            cx="46"
+            cy="46"
+            r="24.5"
+            fill="none"
+            stroke="rgba(60, 15, 18, 0.28)"
+            stroke-width="1.1"
+          />
+          <!-- Specular glossy highlight -->
+          <path
+            d="M24 27 C31 18, 45 15, 57 18"
+            stroke="rgba(255, 250, 246, 0.36)"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <!-- Delicate pressed botanical laurel + initial -->
+          <path
+            d="M32 58 C27 51, 27 40, 33 34"
+            stroke="rgba(255, 242, 235, 0.52)"
+            stroke-width="1.3"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <path
+            d="M60 58 C65 51, 65 40, 59 34"
+            stroke="rgba(255, 242, 235, 0.52)"
+            stroke-width="1.3"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <text
+            x="46"
+            y="53"
+            text-anchor="middle"
+            class="font-serif-editorial italic"
+            font-size="24"
+            font-weight="600"
+            fill="rgba(255, 245, 238, 0.92)"
+          >
+            {envelope.waxInitials}
+          </text>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Gentle Hint Below Envelope (fades gently when opening) -->
+  <div class="bd-gate-chrome bd-gate-chrome--bottom mt-9 flex flex-col items-center gap-2 text-center">
+    <p
+      id="bd-gate-hint"
+      class="inline-flex items-center gap-2 text-xs font-medium px-4 py-2 rounded-full"
+      style="background: rgba(255, 252, 248, 0.72); color: var(--bd-ink-soft); border: 1px solid rgba(58, 43, 36, 0.09);"
+    >
+      <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background: var(--bd-accent);"></span>
+      {envelope.ctaHint}
+    </p>
+    <p class="text-[11px]" style="color: var(--bd-ink-muted);">
+      Nyalakan suara HP untuk dengar lagunya
+    </p>
+  </div>
+</section>

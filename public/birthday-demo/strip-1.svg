@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 262" fill="none">
+  <defs>
+    <linearGradient id="s1" x1="0" y1="0" x2="400" y2="262" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2E4D6"/>
+      <stop offset="100%" stop-color="#DCC7B5"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="262" fill="url(#s1)"/>
+  <!-- Curtain folds in photobooth -->
+  <path d="M0 0 H45 Q55 130 40 262 H0 Z" fill="#C9B09C" opacity="0.45"/>
+  <path d="M355 0 H400 V262 H360 Q345 130 355 0 Z" fill="#C9B09C" opacity="0.45"/>
+  <!-- Cute minimalist warm editorial couple portrait - Frame 1 (slightly shy/stiff) -->
+  <g transform="translate(95, 58)">
+    <!-- Person left -->
+    <path d="M22 204 C22 146, 36 122, 72 122 C108 122, 120 146, 120 204 Z" fill="#5D4B43"/>
+    <circle cx="71" cy="76" r="36" fill="#F6DFC9"/>
+    <path d="M35 72 C36 38, 106 38, 107 72 C95 58, 52 58, 35 72 Z" fill="#3D312C"/>
+    <circle cx="59" cy="78" r="2.6" fill="#3D312C"/><circle cx="83" cy="78" r="2.6" fill="#3D312C"/>
+    <path d="M64 92 Q71 96 78 92" stroke="#3D312C" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Person right -->
+    <path d="M112 204 C112 152, 126 130, 158 130 C190 130, 202 152, 202 204 Z" fill="#9E6260"/>
+    <path d="M122 86 C118 42, 198 42, 194 86 L202 148 H114 Z" fill="#3B2E2A"/>
+    <circle cx="158" cy="84" r="33" fill="#F9E5D2"/>
+    <path d="M125 78 C132 50, 184 50, 191 78 C174 66, 142 66, 125 78 Z" fill="#3B2E2A"/>
+    <circle cx="147" cy="86" r="2.5" fill="#3B2E2A"/><circle cx="169" cy="86" r="2.5" fill="#3B2E2A"/>
+    <path d="M152 99 Q158 103 164 99" stroke="#3B2E2A" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>

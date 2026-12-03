@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 495" fill="none">
+  <defs>
+    <linearGradient id="p-sky" x1="0" y1="0" x2="600" y2="495" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F9E9CE"/>
+      <stop offset="55%" stop-color="#E5E4C9"/>
+      <stop offset="100%" stop-color="#B9C7A7"/>
+    </linearGradient>
+    <linearGradient id="p-grass" x1="0" y1="300" x2="0" y2="495" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9EB18A"/>
+      <stop offset="100%" stop-color="#6F8460"/>
+    </linearGradient>
+  </defs>
+  <!-- Sunlit Afternoon Park -->
+  <rect width="600" height="495" fill="url(#p-sky)"/>
+  <!-- Soft golden tree canopy top left & right -->
+  <circle cx="70" cy="40" r="120" fill="#89A079" opacity="0.52"/>
+  <circle cx="170" cy="18" r="95" fill="#A9BC95" opacity="0.48"/>
+  <circle cx="530" cy="30" r="115" fill="#89A079" opacity="0.45"/>
+  <!-- Sunbeams through leaves -->
+  <circle cx="430" cy="120" r="46" fill="#FFF9E6" opacity="0.72"/>
+  <circle cx="430" cy="120" r="88" fill="#FFF9E6" opacity="0.22"/>
+  <!-- Park lawn -->
+  <path d="M0 325 Q300 288 600 322 V495 H0 Z" fill="url(#p-grass)"/>
+  <!-- Vintage Picnic Blanket -->
+  <polygon points="150,368 455,368 510,468 95,468" fill="#FAF2E4"/>
+  <polygon points="150,368 455,368 510,468 95,468" fill="#D59A92" opacity="0.25"/>
+  <!-- Basket & Flowers -->
+  <g transform="translate(175, 326)">
+    <rect x="0" y="32" width="84" height="54" rx="10" fill="#C49A6C"/>
+    <path d="M16 32 C16 4, 68 4, 68 32" stroke="#9F774E" stroke-width="6" fill="none"/>
+    <rect x="-4" y="28" width="92" height="12" rx="5" fill="#D7B288"/>
+  </g>
+  <!-- Open sketchbook & film camera on blanket -->
+  <g transform="translate(310, 382) rotate(-6)">
+    <rect width="98" height="64" rx="4" fill="#FFFDF9" stroke="#D9C8B6" stroke-width="2"/>
+    <line x1="49" y1="0" x2="49" y2="64" stroke="#E4D6C7" stroke-width="2"/>
+  </g>
+  <!-- Tiny daisies scattered on grass -->
+  <g>
+    <circle cx="96" cy="382" r="6" fill="#FFFDF9"/><circle cx="96" cy="382" r="2.5" fill="#E8B85C"/>
+    <circle cx="496" cy="355" r="5.5" fill="#FFFDF9"/><circle cx="496" cy="355" r="2.2" fill="#E8B85C"/>
+    <circle cx="530" cy="405" r="6" fill="#FFFDF9"/><circle cx="530" cy="405" r="2.5" fill="#E8B85C"/>
+    <circle cx="62" cy="435" r="5" fill="#FFFDF9"/><circle cx="62" cy="435" r="2" fill="#E8B85C"/>
+  </g>
+</svg>

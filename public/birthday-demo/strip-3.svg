@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 262" fill="none">
+  <defs>
+    <linearGradient id="s3" x1="0" y1="0" x2="400" y2="262" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFE2D5"/>
+      <stop offset="100%" stop-color="#D9C3B1"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="262" fill="url(#s3)"/>
+  <path d="M0 0 H45 Q55 130 40 262 H0 Z" fill="#C6AB98" opacity="0.45"/>
+  <path d="M355 0 H400 V262 H360 Q345 130 355 0 Z" fill="#C6AB98" opacity="0.45"/>
+  <!-- Frame 3: Playful serious look -->
+  <g transform="translate(95, 58)">
+    <path d="M22 204 C22 146, 36 122, 72 122 C108 122, 120 146, 120 204 Z" fill="#5D4B43"/>
+    <circle cx="71" cy="76" r="36" fill="#F6DFC9"/>
+    <path d="M35 72 C36 38, 106 38, 107 72 C95 58, 52 58, 35 72 Z" fill="#3D312C"/>
+    <!-- Sunglasses cool serious pose -->
+    <rect x="46" y="70" width="21" height="13" rx="4" fill="#2A2220"/>
+    <rect x="75" y="70" width="21" height="13" rx="4" fill="#2A2220"/>
+    <line x1="67" y1="75" x2="75" y2="75" stroke="#2A2220" stroke-width="2.5"/>
+    <line x1="65" y1="95" x2="77" y2="94" stroke="#3D312C" stroke-width="2.2" stroke-linecap="round"/>
+
+    <path d="M112 204 C112 152, 126 130, 158 130 C190 130, 202 152, 202 204 Z" fill="#9E6260"/>
+    <path d="M122 86 C118 42, 198 42, 194 86 L202 148 H114 Z" fill="#3B2E2A"/>
+    <circle cx="158" cy="84" r="33" fill="#F9E5D2"/>
+    <path d="M125 78 C132 50, 184 50, 191 78 C174 66, 142 66, 125 78 Z" fill="#3B2E2A"/>
+    <rect x="135" y="79" width="19" height="12" rx="4" fill="#2A2220"/>
+    <rect x="162" y="79" width="19" height="12" rx="4" fill="#2A2220"/>
+    <line x1="154" y1="84" x2="162" y2="84" stroke="#2A2220" stroke-width="2.2"/>
+    <path d="M153 100 Q158 102 163 100" stroke="#3B2E2A" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>

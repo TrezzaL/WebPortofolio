@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 495" fill="none">
+  <defs>
+    <linearGradient id="n-sky" x1="0" y1="0" x2="0" y2="495" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22273A"/>
+      <stop offset="55%" stop-color="#3B3A54"/>
+      <stop offset="100%" stop-color="#6B4F5B"/>
+    </linearGradient>
+    <radialGradient id="n-glow" cx="50%" cy="68%" r="45%">
+      <stop offset="0%" stop-color="#F5BD88" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#F5BD88" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- 9 PM City Lights Walk Home -->
+  <rect width="600" height="495" fill="url(#n-sky)"/>
+  <rect width="600" height="495" fill="url(#n-glow)"/>
+  <!-- Tiny stars & crescent moon -->
+  <circle cx="110" cy="74" r="2.2" fill="#FFF7E4" opacity="0.8"/>
+  <circle cx="240" cy="52" r="1.8" fill="#FFF7E4" opacity="0.65"/>
+  <circle cx="380" cy="88" r="2" fill="#FFF7E4" opacity="0.75"/>
+  <circle cx="495" cy="60" r="2.5" fill="#FFF7E4" opacity="0.8"/>
+  <path d="M442 105 C428 102, 424 85, 434 74 C420 77, 415 95, 425 107 C433 116, 448 114, 452 104 C449 106, 445 106, 442 105 Z" fill="#FCEAC2"/>
+  <!-- Dreamy City Bokeh Lights -->
+  <circle cx="95" cy="285" r="22" fill="#F8C68D" opacity="0.45"/>
+  <circle cx="155" cy="308" r="14" fill="#F29E8E" opacity="0.42"/>
+  <circle cx="235" cy="296" r="18" fill="#FFE6B5" opacity="0.5"/>
+  <circle cx="370" cy="295" r="16" fill="#FFE6B5" opacity="0.46"/>
+  <circle cx="455" cy="280" r="24" fill="#F7BA86" opacity="0.48"/>
+  <circle cx="520" cy="305" r="14" fill="#E89A9D" opacity="0.4"/>
+  <!-- City road & sidewalk perspective -->
+  <rect y="330" width="600" height="165" fill="#2A2633"/>
+  <polygon points="240,330 360,330 510,495 90,495" fill="#373242"/>
+  <line x1="300" y1="350" x2="300" y2="475" stroke="#F6D5A6" stroke-width="3" stroke-dasharray="18 16" opacity="0.45"/>
+  <!-- Two silhouettes holding hands walking slowly -->
+  <g transform="translate(238, 255)">
+    <circle cx="34" cy="28" r="16" fill="#1D1A24"/>
+    <path d="M16 142 L20 56 C20 46, 48 46, 48 56 L52 142 Z" fill="#1D1A24"/>
+    <circle cx="88" cy="36" r="15" fill="#1D1A24"/>
+    <path d="M72 142 L74 62 C74 52, 102 52, 102 62 L106 142 Z" fill="#1D1A24"/>
+    <!-- Joined hands -->
+    <path d="M48 82 Q61 95 74 84" stroke="#1D1A24" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

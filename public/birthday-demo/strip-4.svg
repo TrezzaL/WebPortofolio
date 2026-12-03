@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 262" fill="none">
+  <defs>
+    <linearGradient id="s4" x1="0" y1="0" x2="400" y2="262" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7E8DB"/>
+      <stop offset="100%" stop-color="#E3C7B9"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="262" fill="url(#s4)"/>
+  <path d="M0 0 H45 Q55 130 40 262 H0 Z" fill="#CCAFA0" opacity="0.45"/>
+  <path d="M355 0 H400 V262 H360 Q345 130 355 0 Z" fill="#CCAFA0" opacity="0.45"/>
+  <!-- Frame 4: Leaning warmly together (favorite!) -->
+  <g transform="translate(106, 58)">
+    <!-- Person left leaning slightly right -->
+    <g transform="rotate(6 78 125)">
+      <path d="M22 204 C22 146, 36 122, 72 122 C108 122, 120 146, 120 204 Z" fill="#5D4B43"/>
+      <circle cx="71" cy="76" r="36" fill="#F6DFC9"/>
+      <path d="M35 72 C36 38, 106 38, 107 72 C95 58, 52 58, 35 72 Z" fill="#3D312C"/>
+      <circle cx="60" cy="78" r="2.6" fill="#3D312C"/><circle cx="84" cy="78" r="2.6" fill="#3D312C"/>
+      <path d="M62 91 Q72 99 82 91" stroke="#3D312C" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+    <!-- Person right leaning gently onto shoulder -->
+    <g transform="rotate(-10 132 125)">
+      <path d="M98 204 C98 152, 112 130, 144 130 C176 130, 188 152, 188 204 Z" fill="#9E6260"/>
+      <path d="M108 86 C104 42, 184 42, 180 86 L188 148 H100 Z" fill="#3B2E2A"/>
+      <circle cx="144" cy="84" r="33" fill="#F9E5D2"/>
+      <path d="M111 78 C118 50, 170 50, 177 78 C160 66, 128 66, 111 78 Z" fill="#3B2E2A"/>
+      <path d="M129 86 Q134 81 139 86" stroke="#3B2E2A" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M150 86 Q155 81 160 86" stroke="#3B2E2A" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M136 98 Q144 105 152 98" stroke="#3B2E2A" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="127" cy="93" r="4" fill="#E3999E" opacity="0.45"/>
+      <circle cx="161" cy="93" r="4" fill="#E3999E" opacity="0.45"/>
+    </g>
+    <!-- Tiny hand-drawn warm sparkle -->
+    <path d="M96 20 L99 28 L107 31 L99 34 L96 42 L93 34 L85 31 L93 28 Z" fill="#C46D7E" opacity="0.65"/>
+  </g>
+</svg>

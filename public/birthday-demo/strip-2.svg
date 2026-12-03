@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 262" fill="none">
+  <defs>
+    <linearGradient id="s2" x1="0" y1="0" x2="400" y2="262" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5E6D9"/>
+      <stop offset="100%" stop-color="#E1C9B9"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="262" fill="url(#s2)"/>
+  <path d="M0 0 H45 Q55 130 40 262 H0 Z" fill="#CCAFA0" opacity="0.45"/>
+  <path d="M355 0 H400 V262 H360 Q345 130 355 0 Z" fill="#CCAFA0" opacity="0.45"/>
+  <!-- Frame 2: Laughing candidly -->
+  <g transform="translate(92, 58)">
+    <!-- Person left laughing -->
+    <g transform="rotate(-4 71 120)">
+      <path d="M22 204 C22 146, 36 122, 72 122 C108 122, 120 146, 120 204 Z" fill="#5D4B43"/>
+      <circle cx="71" cy="76" r="36" fill="#F6DFC9"/>
+      <path d="M35 72 C36 38, 106 38, 107 72 C95 58, 52 58, 35 72 Z" fill="#3D312C"/>
+      <path d="M54 78 Q60 72 66 78" stroke="#3D312C" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M78 78 Q84 72 90 78" stroke="#3D312C" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M62 90 Q72 102 82 90 Z" fill="#B56562"/>
+    </g>
+    <!-- Person right laughing & tilted -->
+    <g transform="rotate(6 158 120)">
+      <path d="M112 204 C112 152, 126 130, 158 130 C190 130, 202 152, 202 204 Z" fill="#9E6260"/>
+      <path d="M122 86 C118 42, 198 42, 194 86 L202 148 H114 Z" fill="#3B2E2A"/>
+      <circle cx="158" cy="84" r="33" fill="#F9E5D2"/>
+      <path d="M125 78 C132 50, 184 50, 191 78 C174 66, 142 66, 125 78 Z" fill="#3B2E2A"/>
+      <path d="M142 86 Q147 80 152 86" stroke="#3B2E2A" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M164 86 Q169 80 174 86" stroke="#3B2E2A" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M149 97 Q158 108 167 97 Z" fill="#C46D7E"/>
+      <circle cx="139" cy="94" r="4.5" fill="#E3999E" opacity="0.45"/>
+      <circle cx="177" cy="94" r="4.5" fill="#E3999E" opacity="0.45"/>
+    </g>
+  </g>
+</svg>

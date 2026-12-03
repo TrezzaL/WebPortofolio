@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 495" fill="none">
+  <defs>
+    <linearGradient id="g-sky" x1="0" y1="0" x2="600" y2="495" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6D8BE"/>
+      <stop offset="48%" stop-color="#E7B39C"/>
+      <stop offset="100%" stop-color="#B97B72"/>
+    </linearGradient>
+    <radialGradient id="g-sun" cx="68%" cy="32%" r="44%">
+      <stop offset="0%" stop-color="#FFF7E4" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#F9D0A8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#E7B39C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="g-table" x1="0" y1="315" x2="0" y2="495" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8C624D"/>
+      <stop offset="100%" stop-color="#5B3D31"/>
+    </linearGradient>
+    <filter id="film-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="over"/>
+    </filter>
+  </defs>
+  <!-- Warm cafe golden hour window -->
+  <rect width="600" height="495" fill="url(#g-sky)"/>
+  <rect width="600" height="495" fill="url(#g-sun)"/>
+  <!-- Soft diagonal sunlight beams -->
+  <polygon points="360,0 590,0 440,340 210,340" fill="#FFF7E4" opacity="0.22"/>
+  <polygon points="480,0 600,0 600,260 390,340" fill="#FFF7E4" opacity="0.16"/>
+  <!-- Window frame mullions -->
+  <rect x="0" y="0" width="600" height="24" fill="#6F4C3E" opacity="0.55"/>
+  <rect x="292" y="0" width="14" height="325" fill="#6F4C3E" opacity="0.45"/>
+  <rect x="0" y="180" width="600" height="10" fill="#6F4C3E" opacity="0.35"/>
+  <!-- Soft distant city rooftops -->
+  <path d="M0 320 L0 265 L65 265 L65 235 L130 235 L130 278 L210 278 L210 245 L290 245 L290 282 L370 282 L370 238 L455 238 L455 270 L535 270 L535 248 L600 248 L600 320 Z" fill="#9D685E" opacity="0.42"/>
+  <!-- Wooden cafe table -->
+  <rect y="318" width="600" height="177" fill="url(#g-table)"/>
+  <line x1="0" y1="320" x2="600" y2="320" stroke="#C5987C" stroke-width="2" opacity="0.55"/>
+  <!-- Sunlit warm patch on table -->
+  <ellipse cx="320" cy="400" rx="220" ry="56" fill="#F5C79B" opacity="0.18"/>
+  <!-- Two Ceramic Coffee Cups -->
+  <g transform="translate(155, 295)">
+    <ellipse cx="48" cy="96" rx="52" ry="13" fill="#472D23" opacity="0.35"/>
+    <ellipse cx="48" cy="88" rx="46" ry="11" fill="#F2E6D8"/>
+    <path d="M16 42 H80 V78 C80 90, 16 90, 16 78 Z" fill="#FAF2E8"/>
+    <path d="M80 50 C96 50, 96 74, 80 74" stroke="#FAF2E8" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="48" cy="42" rx="32" ry="8" fill="#B57B56"/>
+    <!-- Latte heart -->
+    <path d="M48 45 C42 40, 41 36, 45 36 C47 36, 48 38, 48 38 C48 38, 49 36, 51 36 C55 36, 54 40, 48 45 Z" fill="#FFF7EB"/>
+    <!-- Gentle steam -->
+    <path d="M36 28 C32 16, 44 10, 40 -4" stroke="#FFF7EB" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+    <path d="M56 26 C52 14, 64 8, 60 -6" stroke="#FFF7EB" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+  </g>
+  <g transform="translate(340, 310)">
+    <ellipse cx="48" cy="96" rx="52" ry="13" fill="#472D23" opacity="0.35"/>
+    <ellipse cx="48" cy="88" rx="46" ry="11" fill="#EAD9C8"/>
+    <path d="M16 42 H80 V78 C80 90, 16 90, 16 78 Z" fill="#F4E4D4"/>
+    <path d="M16 50 C0 50, 0 74, 16 74" stroke="#F4E4D4" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="48" cy="42" rx="32" ry="8" fill="#A96E4B"/>
+    <path d="M48 45 C42 40, 41 36, 45 36 C47 36, 48 38, 48 38 C48 38, 49 36, 51 36 C55 36, 54 40, 48 45 Z" fill="#FFF7EB"/>
+    <path d="M44 28 C48 16, 36 10, 42 -4" stroke="#FFF7EB" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/>
+  </g>
+  <!-- Small glass bud vase with single blush flower -->
+  <g transform="translate(275, 250)">
+    <path d="M22 108 C10 108, 8 92, 16 78 L20 62 H32 L36 78 C44 92, 42 108, 30 108 Z" fill="#FFF8EE" opacity="0.45" stroke="#FFF8EE" stroke-width="1.5"/>
+    <path d="M26 95 Q24 62 29 28" stroke="#6E8268" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="18" cy="52" rx="8" ry="4" transform="rotate(-28 18 52)" fill="#7E9476"/>
+    <circle cx="29" cy="24" r="11" fill="#F0B5B8"/>
+    <circle cx="29" cy="24" r="5" fill="#D57982"/>
+  </g>
+  <!-- Bokeh warm circles -->
+  <circle cx="110" cy="110" r="24" fill="#FFF7E4" opacity="0.22"/>
+  <circle cx="480" cy="95" r="32" fill="#FFF7E4" opacity="0.24"/>
+  <circle cx="420" cy="175" r="14" fill="#FFF7E4" opacity="0.2"/>
+  <rect width="600" height="495" fill="#F3C59F" opacity="0.08" filter="url(#film-grain)"/>
+</svg>

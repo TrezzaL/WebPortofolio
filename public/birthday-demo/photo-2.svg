@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 495" fill="none">
+  <defs>
+    <linearGradient id="c-wall" x1="0" y1="0" x2="600" y2="495" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7ECDF"/>
+      <stop offset="100%" stop-color="#E2CBB6"/>
+    </linearGradient>
+    <linearGradient id="c-drink1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4C7C9"/>
+      <stop offset="100%" stop-color="#D7848C"/>
+    </linearGradient>
+    <linearGradient id="c-drink2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D6A97B"/>
+      <stop offset="100%" stop-color="#7B5036"/>
+    </linearGradient>
+  </defs>
+  <!-- Second-floor cozy sunlit cafe table -->
+  <rect width="600" height="495" fill="url(#c-wall)"/>
+  <!-- Arched window shadow -->
+  <path d="M70 310 V140 C70 55, 250 55, 250 140 V310 Z" fill="#FFF9EF" opacity="0.52"/>
+  <path d="M350 310 V140 C350 55, 530 55, 530 140 V310 Z" fill="#FFF9EF" opacity="0.4"/>
+  <!-- Table surface -->
+  <rect y="302" width="600" height="193" fill="#B58E72"/>
+  <rect y="302" width="600" height="10" fill="#D5B297"/>
+  <!-- Sweet Strawberry Cream Iced Drink -->
+  <g transform="translate(152, 162)">
+    <rect x="26" y="65" width="96" height="145" rx="16" fill="#FFFBF7" opacity="0.72" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="32" y="102" width="84" height="102" rx="12" fill="url(#c-drink1)"/>
+    <!-- Whipped cream top -->
+    <ellipse cx="74" cy="96" rx="40" ry="18" fill="#FFFDF9"/>
+    <circle cx="74" cy="84" r="20" fill="#FFFDF9"/>
+    <circle cx="74" cy="70" r="8" fill="#D45F6D"/>
+    <!-- Straw -->
+    <line x1="92" y1="15" x2="82" y2="140" stroke="#C96B78" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- Iced Coffee Glass -->
+  <g transform="translate(335, 185)">
+    <rect x="22" y="55" width="88" height="135" rx="14" fill="#FFFBF7" opacity="0.65" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="28" y="88" width="76" height="96" rx="10" fill="url(#c-drink2)"/>
+    <!-- Ice cubes -->
+    <rect x="42" y="96" width="22" height="20" rx="5" fill="#FFF7EB" opacity="0.48" transform="rotate(-10 42 96)"/>
+    <rect x="68" y="104" width="20" height="20" rx="5" fill="#FFF7EB" opacity="0.42" transform="rotate(14 68 104)"/>
+    <line x1="56" y1="14" x2="64" y2="132" stroke="#6E4A36" stroke-width="6.5" stroke-linecap="round"/>
+  </g>
+  <!-- Small Pastry Plate -->
+  <ellipse cx="302" cy="408" rx="76" ry="22" fill="#FAF2E8" stroke="#E0CBB8" stroke-width="2"/>
+  <path d="M262 402 C275 372, 328 372, 342 402 C324 414, 280 414, 262 402 Z" fill="#D9A06B"/>
+</svg>

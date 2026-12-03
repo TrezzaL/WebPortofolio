@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 495" fill="none">
+  <defs>
+    <linearGradient id="r-bg" x1="0" y1="0" x2="0" y2="495" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6B7A88"/>
+      <stop offset="55%" stop-color="#8A96A0"/>
+      <stop offset="100%" stop-color="#535D68"/>
+    </linearGradient>
+    <radialGradient id="r-lamp" cx="24%" cy="32%" r="36%">
+      <stop offset="0%" stop-color="#FFE6B3" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#F2B872" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#F2B872" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Cozy Rainy Evening Bookstore Street -->
+  <rect width="600" height="495" fill="url(#r-bg)"/>
+  <rect width="600" height="495" fill="url(#r-lamp)"/>
+  <!-- Warm Bookstore Window Glow on Left -->
+  <rect x="28" y="135" width="170" height="220" rx="8" fill="#3B312E" opacity="0.72"/>
+  <rect x="42" y="152" width="142" height="175" rx="4" fill="#F3C98B" opacity="0.62"/>
+  <line x1="42" y1="210" x2="184" y2="210" stroke="#7A5238" stroke-width="4" opacity="0.5"/>
+  <line x1="42" y1="268" x2="184" y2="268" stroke="#7A5238" stroke-width="4" opacity="0.5"/>
+  <!-- Wet reflective sidewalk -->
+  <rect y="355" width="600" height="140" fill="#464E57"/>
+  <ellipse cx="115" cy="415" rx="95" ry="22" fill="#F5C98B" opacity="0.22"/>
+  <ellipse cx="360" cy="435" rx="115" ry="18" fill="#E8B99D" opacity="0.14"/>
+  <!-- Shared Translucent Cream Umbrella -->
+  <g transform="translate(230, 142)">
+    <path d="M120 120 V220" stroke="#3B312E" stroke-width="4" stroke-linecap="round"/>
+    <path d="M22 128 C35 45, 205 45, 218 128 C184 114, 152 118, 120 128 C88 118, 56 114, 22 128 Z" fill="#FBF2E6" opacity="0.9" stroke="#D8C2AC" stroke-width="2"/>
+    <path d="M120 64 V128" stroke="#D8C2AC" stroke-width="1.8"/>
+    <path d="M120 64 Q80 94 64 122" stroke="#D8C2AC" stroke-width="1.5"/>
+    <path d="M120 64 Q160 94 176 122" stroke="#D8C2AC" stroke-width="1.5"/>
+    <!-- Two warm silhouettes standing close under umbrella -->
+    <circle cx="96" cy="162" r="20" fill="#3B312E"/>
+    <path d="M68 258 C68 206, 78 186, 96 186 C114 186, 122 206, 122 258 Z" fill="#4A3C37"/>
+    <circle cx="144" cy="172" r="18" fill="#3B312E"/>
+    <path d="M120 258 C120 212, 128 194, 144 194 C160 194, 170 212, 170 258 Z" fill="#7D4C4A"/>
+  </g>
+  <!-- Soft diagonal rain streaks -->
+  <g stroke="#FFF9F0" stroke-width="1.5" stroke-linecap="round" opacity="0.32">
+    <line x1="90" y1="40" x2="72" y2="95"/>
+    <line x1="175" y1="25" x2="155" y2="85"/>
+    <line x1="265" y1="55" x2="248" y2="112"/>
+    <line x1="395" y1="30" x2="375" y2="92"/>
+    <line x1="485" y1="65" x2="465" y2="128"/>
+    <line x1="540" y1="145" x2="522" y2="205"/>
+    <line x1="505" y1="260" x2="488" y2="318"/>
+    <line x1="215" y1="290" x2="200" y2="342"/>
+  </g>
+  <!-- Warm streetlamp bokeh -->
+  <circle cx="485" cy="120" r="18" fill="#FFE6B3" opacity="0.5"/>
+  <circle cx="520" cy="180" r="10" fill="#FFE6B3" opacity="0.35"/>
+</svg>
