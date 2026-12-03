@@ -1,18 +1,19 @@
 ---
 import '../styles/birthday.css';
-import type { BirthdayThemeKey } from '../types';
+import type { BirthdayPackageKey, BirthdayThemeKey } from '../types';
 
 interface Props {
   title: string;
   description: string;
   defaultTheme: BirthdayThemeKey;
+  defaultPackage?: BirthdayPackageKey;
 }
 
-const { title, description, defaultTheme } = Astro.props;
+const { title, description, defaultTheme, defaultPackage = 'complete' } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="id" data-bday-theme={defaultTheme}>
+<html lang="id" data-bday-theme={defaultTheme} data-bday-pkg={defaultPackage}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -27,21 +28,35 @@ const { title, description, defaultTheme } = Astro.props;
       rel="stylesheet"
     />
 
-    <!-- Pre-paint theme hydration from URL query or saved choice -->
-    <script is:inline define:vars={{ defaultTheme }}>
+    <!-- Pre-paint theme & package hydration from URL query or saved choice -->
+    <script is:inline define:vars={{ defaultTheme, defaultPackage }}>
       (function () {
         try {
-          var allowed = ['warm-vintage', 'soft-coquette', 'dreamy-cream'];
+          var allowedThemes = ['warm-vintage', 'soft-coquette', 'dreamy-cream'];
+          var allowedPkgs = ['sweet', 'complete', 'custom'];
           var params = new URLSearchParams(window.location.search);
+
+          var qPkg = (params.get('pkg') || '').toLowerCase();
+          var savedPkg = localStorage.getItem('bd-pkg');
+          var nextPkg =
+            qPkg && allowedPkgs.indexOf(qPkg) !== -1
+              ? qPkg
+              : savedPkg && allowedPkgs.indexOf(savedPkg) !== -1
+                ? savedPkg
+                : defaultPackage;
+          document.documentElement.setAttribute('data-bday-pkg', nextPkg);
+
           var qTheme = params.get('theme');
-          var saved = localStorage.getItem('bd-theme');
-          var next =
-            qTheme && allowed.indexOf(qTheme) !== -1
-              ? qTheme
-              : saved && allowed.indexOf(saved) !== -1
-                ? saved
-                : defaultTheme;
-          document.documentElement.setAttribute('data-bday-theme', next);
+          var savedTheme = localStorage.getItem('bd-theme');
+          var nextTheme =
+            nextPkg === 'sweet'
+              ? defaultTheme
+              : qTheme && allowedThemes.indexOf(qTheme) !== -1
+                ? qTheme
+                : savedTheme && allowedThemes.indexOf(savedTheme) !== -1
+                  ? savedTheme
+                  : defaultTheme;
+          document.documentElement.setAttribute('data-bday-theme', nextTheme);
         } catch (e) {}
       })();
     </script>

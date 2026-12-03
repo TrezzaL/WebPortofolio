@@ -67,7 +67,26 @@ function initBirthdayScrapbook() {
   let maxUnlockedChapter = 0;
   let isTurningPage = false;
   let fadeRafId = 0;
+  let toastTimerId = 0;
   const openTimers: number[] = [];
+
+  type PkgKey = 'sweet' | 'complete' | 'custom';
+  const rawInitPkg = document.documentElement.getAttribute('data-bday-pkg');
+  let activePkg: PkgKey =
+    rawInitPkg === 'sweet' || rawInitPkg === 'complete' || rawInitPkg === 'custom'
+      ? rawInitPkg
+      : 'complete';
+
+  const pkgToastEl = document.getElementById('bd-pkg-toast');
+  const showPkgToast = (msg: string) => {
+    if (!pkgToastEl) return;
+    window.clearTimeout(toastTimerId);
+    pkgToastEl.textContent = msg;
+    pkgToastEl.classList.add('is-shown');
+    toastTimerId = window.setTimeout(() => {
+      pkgToastEl.classList.remove('is-shown');
+    }, 3200);
+  };
 
   const clearOpenTimers = () => {
     while (openTimers.length > 0) {
@@ -93,6 +112,10 @@ function initBirthdayScrapbook() {
     btn.addEventListener('click', () => {
       const next = btn.dataset.themeSwitch;
       if (!next) return;
+      if (activePkg === 'sweet' && next !== 'warm-vintage') {
+        showPkgToast('Pilihan 3 tema warna tersedia di Paket Complete & Custom — coba klik Complete 79k!');
+        return;
+      }
       document.documentElement.setAttribute('data-bday-theme', next);
       syncThemeButtons(next);
       try {
@@ -509,6 +532,12 @@ function initBirthdayScrapbook() {
 
   skipPetalGameBtn?.addEventListener('click', revealFullBouquet);
 
+  // Sweet package direct open bouquet buttons
+  const sweetOpenBouquetBtns = document.querySelectorAll<HTMLButtonElement>('[data-sweet-open-bouquet]');
+  sweetOpenBouquetBtns.forEach((btn) => {
+    btn.addEventListener('click', revealFullBouquet);
+  });
+
   // ---------------------------------------------------------------------------
   // 5. 3D SCRAPBOOK PAGE-TURN NAVIGATION (6 CHAPTERS)
   // ---------------------------------------------------------------------------
@@ -525,8 +554,8 @@ function initBirthdayScrapbook() {
   };
 
   const syncChapterSideEffects = (chapterIndex: number) => {
-    // Run slow petal-catching game only when Chapter 5 (Buket) is visible
-    if (chapterIndex === 5) {
+    // Run slow petal-catching game only when Chapter 5 (Buket) is visible in Complete/Custom mode
+    if (chapterIndex === 5 && activePkg !== 'sweet') {
       window.setTimeout(() => startPetalGame(), 420);
     } else {
       stopPetalGame();
@@ -708,25 +737,32 @@ function initBirthdayScrapbook() {
   let activeCardIndex = 0;
   let isAnimatingDeck = false;
 
+  const getVisibleDeckCards = () =>
+    activePkg === 'sweet' ? deckCards.slice(0, 5) : deckCards;
+
   const renderDeckPositions = () => {
-    const total = deckCards.length;
+    const visibleCards = getVisibleDeckCards();
+    const total = visibleCards.length;
     if (total === 0) return;
 
-    deckCards.forEach((card, idx) => {
-      const offset = (idx - activeCardIndex + total) % total;
+    if (activeCardIndex >= total) activeCardIndex = 0;
+
+    deckCards.forEach((card) => {
       card.classList.remove('is-front', 'is-second', 'is-third', 'is-hidden', 'is-leaving');
+      card.tabIndex = -1;
+    });
+
+    visibleCards.forEach((card, idx) => {
+      const offset = (idx - activeCardIndex + total) % total;
       if (offset === 0) {
         card.classList.add('is-front');
         card.tabIndex = 0;
       } else if (offset === 1) {
         card.classList.add('is-second');
-        card.tabIndex = -1;
       } else if (offset === 2) {
         card.classList.add('is-third');
-        card.tabIndex = -1;
       } else {
         card.classList.add('is-hidden');
-        card.tabIndex = -1;
       }
     });
 
@@ -736,11 +772,12 @@ function initBirthdayScrapbook() {
   };
 
   const stepDeck = (direction: 1 | -1) => {
-    const total = deckCards.length;
+    const visibleCards = getVisibleDeckCards();
+    const total = visibleCards.length;
     if (total <= 1 || isAnimatingDeck) return;
     isAnimatingDeck = true;
 
-    const currentCard = deckCards[activeCardIndex];
+    const currentCard = visibleCards[activeCardIndex];
     if (direction === 1 && currentCard) {
       currentCard.classList.add('is-leaving');
       window.setTimeout(() => {
@@ -910,6 +947,106 @@ function initBirthdayScrapbook() {
   refoldBtn?.addEventListener('click', () => {
     letterStage?.classList.remove('is-unfolded');
   });
+
+  // ---------------------------------------------------------------------------
+  // 11B. PACKAGE SWITCHER & CLIENT COMPARISON MODAL
+  // ---------------------------------------------------------------------------
+  const pkgButtons = document.querySelectorAll<HTMLButtonElement>('[data-pkg-switch]');
+  const pkgModal = document.getElementById('bd-pkg-modal');
+  const openPkgModalBtn = document.getElementById('bd-open-pkg-modal');
+  const closePkgModalBtn = document.getElementById('bd-pkg-modal-close');
+  const pkgModalBackdrop = document.getElementById('bd-pkg-modal-backdrop');
+  const pkgModalCards = document.querySelectorAll<HTMLElement>('[data-pkg-card]');
+  const modalSelectBtns = document.querySelectorAll<HTMLButtonElement>('[data-select-pkg-from-modal]');
+
+  const PKG_TOAST_LABELS: Record<PkgKey, string> = {
+    sweet: 'Preview Paket Sweet (Rp 49.000) — 4 babak inti & 6 foto.',
+    complete: 'Preview Paket Complete (Rp 79.000) — Full 6 babak, 18 foto, tiup lilin & game kelopak.',
+    custom: 'Preview Paket Express & Custom (Rp 139.000) — Full fitur + kilat 3–6 jam & request warna khusus.',
+  };
+
+  const syncPackageUI = () => {
+    pkgButtons.forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.pkgSwitch === activePkg);
+    });
+    pkgModalCards.forEach((card) => {
+      card.classList.toggle('is-current-preview', card.dataset.pkgCard === activePkg);
+    });
+  };
+
+  const applyPackage = (nextPkg: PkgKey, notify = true) => {
+    activePkg = nextPkg;
+    document.documentElement.setAttribute('data-bday-pkg', nextPkg);
+    syncPackageUI();
+
+    try {
+      localStorage.setItem('bd-pkg', nextPkg);
+      const url = new URL(window.location.href);
+      url.searchParams.set('pkg', nextPkg);
+      window.history.replaceState({}, '', url.toString());
+    } catch {}
+
+    if (nextPkg === 'sweet') {
+      document.documentElement.setAttribute('data-bday-theme', 'warm-vintage');
+      syncThemeButtons('warm-vintage');
+      stopPetalGame();
+      if (currentChapter === 2 || currentChapter === 3) {
+        setActiveChapter(1, false);
+      }
+    } else if (currentChapter === 5 && !surpriseStage?.classList.contains('is-bloomed')) {
+      startPetalGame();
+    }
+
+    renderDeckPositions();
+    if (notify) {
+      showPkgToast(PKG_TOAST_LABELS[nextPkg]);
+    }
+  };
+
+  const openPkgModal = () => {
+    if (!pkgModal) return;
+    syncPackageUI();
+    pkgModal.classList.add('is-open');
+    pkgModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closePkgModal = () => {
+    if (!pkgModal) return;
+    pkgModal.classList.remove('is-open');
+    pkgModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  pkgButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.pkgSwitch as PkgKey | undefined;
+      if (next) applyPackage(next, true);
+    });
+  });
+
+  openPkgModalBtn?.addEventListener('click', openPkgModal);
+  closePkgModalBtn?.addEventListener('click', closePkgModal);
+  pkgModalBackdrop?.addEventListener('click', closePkgModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && pkgModal?.classList.contains('is-open')) {
+      closePkgModal();
+    }
+  });
+
+  modalSelectBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.selectPkgFromModal as PkgKey | undefined;
+      if (next) {
+        applyPackage(next, true);
+        closePkgModal();
+      }
+    });
+  });
+
+  // Initial sync on load (respects ?pkg= URL query)
+  syncPackageUI();
+  renderDeckPositions();
 
   // ---------------------------------------------------------------------------
   // 12. REPLAY FROM OPENING ENVELOPE

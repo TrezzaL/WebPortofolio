@@ -1,0 +1,175 @@
+---
+import type { BirthdayPackageMeta } from '../types';
+
+interface Props {
+  packages: BirthdayPackageMeta[];
+  sellerWhatsappNumber?: string;
+}
+
+const { packages, sellerWhatsappNumber } = Astro.props;
+---
+
+<div
+  id="bd-pkg-modal"
+  class="bd-pkg-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="bd-pkg-modal-title"
+  aria-hidden="true"
+>
+  <div id="bd-pkg-modal-backdrop" class="bd-pkg-modal-backdrop"></div>
+
+  <div class="bd-pkg-modal-sheet">
+    {/* Modal Header */}
+    <div class="flex items-start justify-between gap-4 pb-4 border-b" style="border-color: rgba(145, 114, 86, 0.18);">
+      <div>
+        <p class="text-[10.5px] font-semibold uppercase tracking-[0.2em]" style="color: var(--bd-accent);">
+          Panduan Pilih Paket
+        </p>
+        <h2
+          id="bd-pkg-modal-title"
+          class="font-serif-editorial text-2xl sm:text-3xl font-semibold mt-0.5 leading-tight"
+          style="color: var(--bd-ink);"
+        >
+          Pilih paket yang paling pas untuk hadiahmu
+        </h2>
+        <p class="mt-1 text-xs leading-relaxed" style="color: var(--bd-ink-soft);">
+          Ketuk <strong>Lihat Preview</strong> di salah satu paket di bawah untuk langsung mencoba tampilan aslinya.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        id="bd-pkg-modal-close"
+        class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 border cursor-pointer transition-colors hover:bg-black/5"
+        style="border-color: rgba(58, 43, 36, 0.16); color: var(--bd-ink-soft);"
+        aria-label="Tutup panduan paket"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    {/* 3 Package Cards */}
+    <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+      {packages.map((pkg) => {
+        const isFeatured = pkg.key === 'complete';
+        const orderHref = sellerWhatsappNumber
+          ? `https://wa.me/${sellerWhatsappNumber}?text=${encodeURIComponent(pkg.whatsappOrderText)}`
+          : null;
+
+        return (
+          <div
+            class:list={['bd-pkg-card', isFeatured && 'is-featured']}
+            data-pkg-card={pkg.key}
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-serif-editorial text-xl font-bold leading-tight" style="color: var(--bd-ink);">
+                  {pkg.name}
+                </span>
+                {pkg.badge && (
+                  <span
+                    class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full"
+                    style={
+                      isFeatured
+                        ? 'background: var(--bd-accent); color: #fffdf9;'
+                        : 'background: var(--bd-accent-bg); color: var(--bd-accent);'
+                    }
+                  >
+                    {pkg.badge}
+                  </span>
+                )}
+              </div>
+
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-2xl font-bold tracking-tight" style="color: var(--bd-accent);">
+                  {pkg.priceLabel}
+                </span>
+                <span class="text-[11px]" style="color: var(--bd-ink-muted);">/ sekali bayar</span>
+              </div>
+
+              <p class="mt-1.5 text-xs leading-relaxed" style="color: var(--bd-ink-soft);">
+                {pkg.tagline}
+              </p>
+
+              {/* Quick Meta Chips */}
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                <span
+                  class="text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full"
+                  style="background: var(--bd-paper-alt); color: var(--bd-ink);"
+                >
+                  📷 {pkg.photoQuota}
+                </span>
+                <span
+                  class="text-[10.5px] font-medium px-2.5 py-0.5 rounded-full"
+                  style="background: var(--bd-paper-alt); color: var(--bd-ink-soft);"
+                >
+                  ⏱ {pkg.turnaround}
+                </span>
+              </div>
+
+              {/* Included List */}
+              <ul class="mt-4 space-y-2 text-[12px] leading-snug" style="color: var(--bd-ink);">
+                {pkg.included.map((feat) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-0.5 flex-shrink-0 font-bold" style="color: var(--bd-sage);">✓</span>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Excluded List (Only on Sweet so comparison is transparent) */}
+              {pkg.excluded && pkg.excluded.length > 0 && (
+                <ul class="mt-3 pt-3 border-t space-y-1.5 text-[11.5px] leading-snug" style="border-color: rgba(145, 114, 86, 0.14); color: var(--bd-ink-muted);">
+                  {pkg.excluded.map((miss) => (
+                    <li class="flex items-start gap-2">
+                      <span class="mt-0.5 flex-shrink-0">–</span>
+                      <span class="line-through decoration-black/25">{miss}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            {/* Card Actions */}
+            <div class="mt-5 pt-3 border-t flex flex-col gap-2" style="border-color: rgba(145, 114, 86, 0.14);">
+              <button
+                type="button"
+                class:list={[
+                  'w-full py-2.5 px-4 rounded-full text-xs font-semibold cursor-pointer transition-all',
+                  isFeatured ? 'bd-next-btn' : 'border hover:bg-black/5',
+                ]}
+                style={
+                  isFeatured
+                    ? ''
+                    : 'border-color: rgba(58, 43, 36, 0.18); color: var(--bd-ink); background: #fffdf9;'
+                }
+                data-select-pkg-from-modal={pkg.key}
+              >
+                Lihat Preview {pkg.name}
+              </button>
+
+              {orderHref && (
+                <a
+                  href={orderHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full py-2 px-4 rounded-full text-[11.5px] font-semibold text-center transition-opacity hover:opacity-85"
+                  style="background: var(--bd-accent-bg); color: var(--bd-accent);"
+                >
+                  Pesan {pkg.name} via WhatsApp →
+                </a>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+
+    <p class="mt-4 text-center text-[11px]" style="color: var(--bd-ink-muted);">
+      Semua paket bisa ganti nama, foto, lagu, isi surat, dan tanggal jadian sesuai permintaanmu.
+    </p>
+  </div>
+</div>

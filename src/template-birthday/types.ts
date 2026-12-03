@@ -1,5 +1,22 @@
 export type BirthdayThemeKey = 'warm-vintage' | 'soft-coquette' | 'dreamy-cream';
 
+export type BirthdayPackageKey = 'sweet' | 'complete' | 'custom';
+
+export interface BirthdayPackageMeta {
+  key: BirthdayPackageKey;
+  name: string;
+  shortLabel: string;
+  priceLabel: string;
+  badge?: string;
+  tagline: string;
+  photoQuota: string;
+  chapterSummary: string;
+  turnaround: string;
+  included: string[];
+  excluded?: string[];
+  whatsappOrderText: string;
+}
+
 export interface BirthdayThemeMeta {
   key: BirthdayThemeKey;
   label: string;
@@ -164,7 +181,9 @@ export interface BirthdaySiteConfig {
     pageTitle: string;
     pageDescription: string;
     defaultTheme: BirthdayThemeKey;
+    defaultPackage: BirthdayPackageKey;
     isDemoMode: boolean;
+    sellerWhatsappNumber?: string;
   };
   couple: {
     recipientName: string;

@@ -1,4 +1,76 @@
-import type { BirthdaySiteConfig, BirthdayThemeMeta } from '../types';
+import type {
+  BirthdayPackageMeta,
+  BirthdaySiteConfig,
+  BirthdayThemeMeta,
+} from '../types';
+
+export const BIRTHDAY_PACKAGES: BirthdayPackageMeta[] = [
+  {
+    key: 'sweet',
+    name: 'Paket Sweet',
+    shortLabel: 'Sweet · 49k',
+    priceLabel: 'Rp 49.000',
+    tagline: 'Simpel, hangat, dan langsung ke inti momen spesial.',
+    photoQuota: 'Hingga 6 foto',
+    chapterSummary: '4 Babak Inti (Amplop · Sampul · Momen · Surat · Buket)',
+    turnaround: 'Pengerjaan 1–2 hari · 1x revisi ringan',
+    included: [
+      'Amplop Segel Wax 3D + 1 lagu pilihan',
+      'Sampul Scrapbook + Penghitung Hari Bersama',
+      '5 Tumpukan Polaroid Interaktif & 3 Kartu Flip',
+      'Surat Terlipat 3D & Buket Bunga Mekar',
+      'Link aktif permanen untuk dibuka kapan pun',
+    ],
+    excluded: [
+      'Photo Booth Strip & foto selipan di tiap babak',
+      'Halaman Kaset Lagu & Ritual Tiup Lilin Kue',
+      'Game Tangkap Kelopak Bunga & File Kartu QR Love HD',
+    ],
+    whatsappOrderText:
+      'Halo, aku tertarik pesan Birthday Scrapbook *Paket Sweet (Rp 49.000)*. Boleh info cara ordernya?',
+  },
+  {
+    key: 'complete',
+    name: 'Paket Complete',
+    shortLabel: 'Complete · 79k',
+    priceLabel: 'Rp 79.000',
+    badge: 'Paling Laris',
+    tagline: 'Pengalaman scrapbook paling lengkap, interaktif, & bikin terharu.',
+    photoQuota: 'Hingga 18 foto',
+    chapterSummary: 'Full 6 Babak Lengkap + Tab Misteri Anti-Spoiler (?)',
+    turnaround: 'Pengerjaan 24 jam · 2x revisi',
+    included: [
+      'Semua fitur Paket Sweet + Tab Misteri (?)',
+      '8 Polaroid + Photo Booth Strip 4 Frame + foto di tiap babak',
+      'Halaman Kaset Pita "Kenapa Lagu Ini"',
+      'Ritual Make a Wish, Tiup Lilin Kue & Tulis Harapan',
+      'Game Tangkap Kelopak Bunga untuk Merangkai Buket',
+      'Bebas pilih 3 tema warna + Bonus File Kartu QR Love HD Siap Print',
+    ],
+    whatsappOrderText:
+      'Halo, aku tertarik pesan Birthday Scrapbook *Paket Complete (Rp 79.000)*. Boleh info cara ordernya?',
+  },
+  {
+    key: 'custom',
+    name: 'Paket Express & Custom',
+    shortLabel: 'Custom · 139k',
+    priceLabel: 'Rp 139.000',
+    badge: 'Prioritas',
+    tagline: 'Buat yang mepet hari H atau ingin request warna & detail khusus.',
+    photoQuota: 'Hingga 20+ foto',
+    chapterSummary: 'Full 6 Babak + Kustomisasi Penuh Sesuai Permintaan',
+    turnaround: 'Pengerjaan kilat 3–6 jam · Prioritas revisi',
+    included: [
+      'Semua fitur Paket Complete (Full 6 Babak + Kartu QR Love HD)',
+      'Pengerjaan Ekspres / Same-Day (3–6 jam jadi)',
+      'Request palet warna, gaya teks, atau urutan babak khusus',
+      'Opsi tambah catatan ekstra / pesan suara (voice note)',
+      'Bantuan setup link nama khusus / custom domain (di luar biaya domain)',
+    ],
+    whatsappOrderText:
+      'Halo, aku tertarik pesan Birthday Scrapbook *Paket Express & Custom (Rp 139.000)*. Boleh diskusi detailnya?',
+  },
+];
 
 export const BIRTHDAY_THEMES: BirthdayThemeMeta[] = [
   {
@@ -36,7 +108,9 @@ export const birthdayConfig: BirthdaySiteConfig = {
     pageTitle: 'Untuk Songmin — Selamat Ulang Tahun',
     pageDescription: 'Sebuah buku kenangan kecil untuk merayakan hari lahirmu.',
     defaultTheme: 'warm-vintage',
+    defaultPackage: 'complete',
     isDemoMode: true,
+    sellerWhatsappNumber: '6281234567890',
   },
 
   couple: {

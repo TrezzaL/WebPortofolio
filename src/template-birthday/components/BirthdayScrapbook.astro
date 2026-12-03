@@ -5,7 +5,12 @@ import VinylPlayer from './VinylPlayer.astro';
 import CassetteTape from './CassetteTape.astro';
 import BirthdayCake from './BirthdayCake.astro';
 import FlowerBouquet from './FlowerBouquet.astro';
-import { BIRTHDAY_THEMES, birthdayConfig } from '../config/birthday.config';
+import PackageGuideModal from './PackageGuideModal.astro';
+import {
+  BIRTHDAY_PACKAGES,
+  BIRTHDAY_THEMES,
+  birthdayConfig,
+} from '../config/birthday.config';
 import type { BirthdaySiteConfig } from '../types';
 
 interface Props {
@@ -24,39 +29,80 @@ const waUrl = waBaseNumber
   title={config.meta.pageTitle}
   description={config.meta.pageDescription}
   defaultTheme={config.meta.defaultTheme}
+  defaultPackage={config.meta.defaultPackage}
 >
-  {/* Optional Demo Mode Bar for Client Previews (hide via isDemoMode: false) */}
+  {/* Optional Demo Mode Package & Theme Preview Bar (hide via isDemoMode: false) */}
   {config.meta.isDemoMode && (
-    <nav class="bd-demo-bar" aria-label="Pengaturan preview template">
-      {BIRTHDAY_THEMES.map((theme) => (
+    <nav class="bd-demo-bar" aria-label="Pilih contoh paket dan tema">
+      {/* Row 1: Intuitive Package Switcher (always single-row even on narrow phones) */}
+      <div class="bd-demo-row">
+        {BIRTHDAY_PACKAGES.map((pkg) => (
+          <button
+            type="button"
+            class:list={[
+              'bd-demo-pill',
+              pkg.key === config.meta.defaultPackage && 'is-active',
+            ]}
+            data-pkg-switch={pkg.key}
+            title={pkg.tagline}
+          >
+            <span>{pkg.shortLabel}</span>
+            {pkg.key === 'complete' && <span aria-hidden="true">★</span>}
+          </button>
+        ))}
+      </div>
+
+      {/* Row 2: Theme Colors + Info Paket + QR Love Maker */}
+      <div class="bd-demo-row bd-demo-row--sub">
+        {BIRTHDAY_THEMES.map((theme) => (
+          <button
+            type="button"
+            class:list={[
+              'bd-demo-pill',
+              theme.key === config.meta.defaultTheme && 'is-active',
+            ]}
+            data-theme-switch={theme.key}
+            title={theme.tagline}
+          >
+            <span
+              class="w-2.5 h-2.5 rounded-full border border-black/15 flex-shrink-0"
+              style={`background: ${theme.accent};`}
+            ></span>
+            <span class="hidden sm:inline">{theme.label}</span>
+          </button>
+        ))}
+        <span class="bd-demo-divider" aria-hidden="true"></span>
         <button
           type="button"
-          class:list={[
-            'bd-demo-pill',
-            theme.key === config.meta.defaultTheme && 'is-active',
-          ]}
-          data-theme-switch={theme.key}
-          title={theme.tagline}
+          id="bd-open-pkg-modal"
+          class="bd-demo-pill bd-demo-pill--info"
+          title="Lihat perbandingan lengkap semua paket"
         >
-          <span
-            class="w-2.5 h-2.5 rounded-full border border-black/15 flex-shrink-0"
-            style={`background: ${theme.accent};`}
-          ></span>
-          <span class="hidden sm:inline">{theme.label}</span>
+          <span>Info Paket</span>
         </button>
-      ))}
-      <span class="bd-demo-divider" aria-hidden="true"></span>
-      <a
-        href="/birthday/qr"
-        class="bd-demo-pill"
-        title="Buka Generator Kartu QR Bentuk Love"
-      >
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 20.5s-7.5-4.8-9.3-9.2C1.4 8.1 3.3 4.5 6.8 4.5c2 0 3.6 1 5.2 2.8 1.6-1.8 3.2-2.8 5.2-2.8 3.5 0 5.4 3.6 4.1 6.8-1.8 4.4-9.3 9.2-9.3 9.2Z" />
-        </svg>
-        <span>QR Love</span>
-      </a>
+        <a
+          href="/birthday/qr"
+          class="bd-demo-pill"
+          title="Buka Generator Kartu QR Bentuk Love"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20.5s-7.5-4.8-9.3-9.2C1.4 8.1 3.3 4.5 6.8 4.5c2 0 3.6 1 5.2 2.8 1.6-1.8 3.2-2.8 5.2-2.8 3.5 0 5.4 3.6 4.1 6.8-1.8 4.4-9.3 9.2-9.3 9.2Z" />
+          </svg>
+          <span>QR Love</span>
+        </a>
+      </div>
     </nav>
+  )}
+
+  {/* Live Package Switch Toast */}
+  <div id="bd-pkg-toast" class="bd-pkg-toast" role="status" aria-live="polite"></div>
+
+  {/* Client-Friendly Package Comparison Modal */}
+  {config.meta.isDemoMode && (
+    <PackageGuideModal
+      packages={BIRTHDAY_PACKAGES}
+      sellerWhatsappNumber={config.meta.sellerWhatsappNumber ?? config.surprise.whatsappNumber}
+    />
   )}
 
   {/* STAGE 1: LUXURY 3D WAX-SEALED OPENING ENVELOPE */}
@@ -65,9 +111,13 @@ const waUrl = waBaseNumber
     senderName={config.couple.senderName}
   />
 
-  {/* STAGE 2-7: INTERACTIVE 6-CHAPTER SCRAPBOOK BOOK */}
-  <main id="bd-book-shell" class="bd-book-shell" aria-label="Buku scrapbook ulang tahun">
-    {/* 6 Ribbon Bookmark Chapter Tabs (Progressive Mystery Unlock: ? until reached) */}
+  {/* STAGE 2-7: INTERACTIVE SCRAPBOOK BOOK */}
+  <main
+    id="bd-book-shell"
+    class:list={['bd-book-shell', !config.meta.isDemoMode && 'is-client-mode']}
+    aria-label="Buku scrapbook ulang tahun"
+  >
+    {/* Ribbon Bookmark Chapter Tabs (Progressive Mystery Unlock: ? until reached) */}
     <div class="bd-bookmarks" role="tablist" aria-label="Halaman scrapbook">
       <button type="button" role="tab" aria-selected="true" class="bd-bookmark-tab is-active" data-chapter-tab="0" data-chapter-label="Sampul">
         Sampul
@@ -75,10 +125,10 @@ const waUrl = waBaseNumber
       <button type="button" role="tab" aria-selected="false" aria-disabled="true" class="bd-bookmark-tab is-locked" data-chapter-tab="1" data-chapter-label="Momen" title="Buka halaman sebelumnya dulu">
         ?
       </button>
-      <button type="button" role="tab" aria-selected="false" aria-disabled="true" class="bd-bookmark-tab is-locked" data-chapter-tab="2" data-chapter-label="Lagu" title="Buka halaman sebelumnya dulu">
+      <button type="button" role="tab" aria-selected="false" aria-disabled="true" class="bd-bookmark-tab is-locked" data-chapter-tab="2" data-chapter-label="Lagu" data-pkg-complete-only title="Buka halaman sebelumnya dulu">
         ?
       </button>
-      <button type="button" role="tab" aria-selected="false" aria-disabled="true" class="bd-bookmark-tab is-locked" data-chapter-tab="3" data-chapter-label="Kue" title="Buka halaman sebelumnya dulu">
+      <button type="button" role="tab" aria-selected="false" aria-disabled="true" class="bd-bookmark-tab is-locked" data-chapter-tab="3" data-chapter-label="Kue" data-pkg-complete-only title="Buka halaman sebelumnya dulu">
         ?
       </button>
       <button type="button" role="tab" aria-selected="false" aria-disabled="true" class="bd-bookmark-tab is-locked" data-chapter-tab="4" data-chapter-label="Surat" title="Buka halaman sebelumnya dulu">
@@ -291,6 +341,7 @@ const waUrl = waBaseNumber
                     idx > 2 && 'is-hidden',
                   ]}
                   data-deck-card={idx}
+                  data-pkg-complete-only={idx >= 5 ? '' : undefined}
                   style={`--tilt: ${item.tiltDeg ?? -1.5}deg;`}
                   role="button"
                   tabindex={idx === 0 ? 0 : -1}
@@ -342,8 +393,8 @@ const waUrl = waBaseNumber
             </div>
           </div>
 
-          {/* 3. Authentic 4-Frame Photo Booth Strip */}
-          <div class="mb-10" data-reveal="tilt-right" style="--rev-delay: 100ms;">
+          {/* 3. Authentic 4-Frame Photo Booth Strip (Complete & Custom) */}
+          <div class="mb-10" data-reveal="tilt-right" style="--rev-delay: 100ms;" data-pkg-complete-only>
             <div class="text-center mb-4">
               <h3 class="font-serif-editorial text-xl font-semibold" style="color: var(--bd-ink);">
                 Photo Booth Strip
@@ -445,8 +496,14 @@ const waUrl = waBaseNumber
           </div>
 
           <div class="mt-6 flex justify-center" data-reveal style="--rev-delay: 120ms;">
-            <button type="button" class="bd-next-btn" data-go-chapter="2">
+            <button type="button" class="bd-next-btn" data-go-chapter="2" data-pkg-complete-only>
               <span>{config.moments.nextButtonLabel}</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" class="bd-next-btn" data-go-chapter="4" data-pkg-sweet-only>
+              <span>Buka surat terlipat</span>
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -795,9 +852,9 @@ const waUrl = waBaseNumber
                 </div>
 
                 <div class="mt-7 pt-4 flex items-end justify-between gap-4">
-                  {/* Paperclipped Mini Photo tucked inside unfolded letter */}
+                  {/* Paperclipped Mini Photo tucked inside unfolded letter (Complete & Custom) */}
                   {config.letter.clippedPhoto ? (
-                    <figure class="relative w-[132px] sm:w-[148px] flex-shrink-0">
+                    <figure class="relative w-[132px] sm:w-[148px] flex-shrink-0" data-pkg-complete-only>
                       <svg
                         class="absolute -top-4 left-3 w-5 h-9 z-10 pointer-events-none drop-shadow-sm"
                         viewBox="0 0 30 56"
@@ -852,8 +909,14 @@ const waUrl = waBaseNumber
               </div>
 
               <div class="mt-7 flex justify-center">
-                <button type="button" class="bd-next-btn" data-go-chapter="5">
+                <button type="button" class="bd-next-btn" data-go-chapter="5" data-pkg-complete-only>
                   <span>{config.letter.nextButtonLabel}</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button type="button" class="bd-next-btn" data-go-chapter="5" data-pkg-sweet-only>
+                  <span>Lihat kejutan bunga</span>
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
@@ -868,8 +931,49 @@ const waUrl = waBaseNumber
         =================================================================== */}
         <section class="bd-chapter" data-chapter-panel="5" aria-label="Game merangkai buket dan kejutan bunga">
           <div id="bd-surprise-stage" class="bd-surprise-stage">
-            {/* Phase A: Slow, Dreamy Petal-Catching Bouquet-Weaving Mini-Game */}
-            <div class="bd-surprise-closed pt-1 pb-2" data-reveal style="--rev-delay: 60ms;">
+            {/* Phase A (Sweet Package): Direct Kraft Gift Tag -> Open Bouquet */}
+            <div class="bd-surprise-closed text-center py-6" data-pkg-sweet-only>
+              <p class="text-[10.5px] font-semibold uppercase tracking-[0.2em]" style="color: var(--bd-accent);">
+                Penutup · Kejutan Kecil
+              </p>
+              <h2
+                class="font-serif-editorial text-3xl sm:text-[34px] font-semibold leading-tight mt-2"
+                style="color: var(--bd-ink);"
+              >
+                Satu hal terakhir untukmu
+              </h2>
+              <p class="mt-2 text-[13px] leading-relaxed max-w-sm mx-auto" style="color: var(--bd-ink-soft);">
+                Bukan sesuatu yang mewah, tapi semoga cukup membuatmu tersenyum hari ini.
+              </p>
+
+              <div class="my-7 flex justify-center">
+                <button
+                  type="button"
+                  data-sweet-open-bouquet
+                  class="group relative w-48 h-48 rounded-2xl flex flex-col items-center justify-center p-5 transition-transform duration-500 hover:-translate-y-1.5 cursor-pointer"
+                  style="background: linear-gradient(155deg, var(--bd-paper-alt) 0%, var(--bd-paper-kraft) 100%); border: 1.5px solid rgba(145, 114, 86, 0.28); box-shadow: var(--bd-shadow-card);"
+                >
+                  <svg viewBox="0 0 120 110" class="w-24 h-24 transition-transform duration-500 group-hover:scale-105" fill="none" aria-hidden="true">
+                    <rect x="20" y="34" width="80" height="62" rx="10" fill="#FFFDF9" stroke="rgba(145, 114, 86, 0.25)" stroke-width="1.5" />
+                    <line x1="60" y1="34" x2="60" y2="96" stroke="var(--bd-ribbon)" stroke-width="8" opacity="0.82" />
+                    <line x1="20" y1="65" x2="100" y2="65" stroke="var(--bd-ribbon)" stroke-width="8" opacity="0.82" />
+                    <path d="M58 34 C38 14, 24 24, 34 36 C42 43, 52 38, 58 35 Z" fill="var(--bd-accent)" />
+                    <path d="M62 34 C82 14, 96 24, 86 36 C78 43, 68 38, 62 35 Z" fill="var(--bd-accent)" />
+                    <circle cx="60" cy="35" r="5.5" fill="var(--bd-accent-soft)" />
+                  </svg>
+                  <span class="mt-2 font-handwriting text-xl" style="color: var(--bd-ink);">
+                    Untuk {config.couple.recipientName}
+                  </span>
+                </button>
+              </div>
+
+              <button type="button" data-sweet-open-bouquet class="bd-next-btn">
+                <span>Buka kejutan bunga</span>
+              </button>
+            </div>
+
+            {/* Phase A (Complete & Custom): Slow, Dreamy Petal-Catching Bouquet-Weaving Mini-Game */}
+            <div class="bd-surprise-closed pt-1 pb-2" data-reveal style="--rev-delay: 60ms;" data-pkg-complete-only>
               <div class="text-center mb-4">
                 <p class="text-[10.5px] font-semibold uppercase tracking-[0.2em]" style="color: var(--bd-accent);">
                   {config.surprise.petalGame.sectionEyebrow}
@@ -1015,9 +1119,9 @@ const waUrl = waBaseNumber
                 {config.surprise.revealedMessage}
               </p>
 
-              {/* Keepsake Mini Postcard Photo below Bouquet */}
+              {/* Keepsake Mini Postcard Photo below Bouquet (Complete & Custom) */}
               {config.surprise.closingPhoto && (
-                <figure class="relative mx-auto max-w-[228px] mt-6 mb-2">
+                <figure class="relative mx-auto max-w-[228px] mt-6 mb-2" data-pkg-complete-only>
                   <span
                     class="bd-washi bd-washi--striped"
                     style="top: -9px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 68px; height: 18px;"
