@@ -110,7 +110,8 @@ export const birthdayConfig: BirthdaySiteConfig = {
     defaultTheme: 'warm-vintage',
     defaultPackage: 'complete',
     isDemoMode: true,
-    sellerWhatsappNumber: '6281234567890',
+    sellerWhatsappNumber: '6282115377730',
+    sellerInstagram: 'choirlrizl_',
   },
 
   couple: {
@@ -376,7 +377,7 @@ export const birthdayConfig: BirthdaySiteConfig = {
     },
     revealedFootnote:
       'Kalau sudah selesai baca, jangan lupa kabari aku ya—aku mau dengar bagaimana perasaanmu hari ini.',
-    whatsappNumber: '6281234567890',
+    whatsappNumber: '6282115377730',
     whatsappPrefill: 'Hai, aku baru selesai buka scrapbook ulang tahunnya. Makasih banyak ya :)',
     whatsappButtonLabel: 'Kirim pesan ke AL',
   },
@@ -385,5 +386,6 @@ export const birthdayConfig: BirthdaySiteConfig = {
     cardSubtitle: 'Scan ini ya, ada sesuatu kecil untuk hari lahirmu.',
     cardFooter: 'Dibuat khusus untukmu',
     defaultStyle: 'warm-vintage',
+    adminPin: '2026', // Ganti PIN rahasia seller di sini sebelum deploy!
   },
 };

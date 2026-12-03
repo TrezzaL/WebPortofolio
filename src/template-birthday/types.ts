@@ -174,6 +174,8 @@ export interface QrDefaultsConfig {
   cardSubtitle: string;
   cardFooter: string;
   defaultStyle: 'warm-vintage' | 'soft-coquette' | 'minimal-ivory';
+  /** PIN rahasia seller untuk membuka mode generator QR tanpa watermark */
+  adminPin?: string;
 }
 
 export interface BirthdaySiteConfig {
@@ -184,6 +186,7 @@ export interface BirthdaySiteConfig {
     defaultPackage: BirthdayPackageKey;
     isDemoMode: boolean;
     sellerWhatsappNumber?: string;
+    sellerInstagram?: string;
   };
   couple: {
     recipientName: string;

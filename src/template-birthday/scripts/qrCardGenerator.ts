@@ -1,4 +1,5 @@
 import QRCode from 'qrcode';
+import { hashSellerPin } from '../utils/pinHash';
 
 export type QrCardThemeKey = 'warm-vintage' | 'soft-coquette' | 'dreamy-cream';
 
@@ -60,6 +61,7 @@ export interface QrCardOptions {
   subtitle: string;
   footer: string;
   theme: QrCardThemeKey;
+  showWatermark?: boolean;
 }
 
 function escapeXml(str: string): string {
@@ -79,8 +81,6 @@ function isFinderZone(row: number, col: number, size: number): boolean {
 }
 
 function isInsideHeartContour(nx: number, ny: number): boolean {
-  // Classic smooth implicit heart equation: (x^2 + y^2 - 1)^3 - x^2 * y^3 <= 0
-  // Note: SVG y grows downward, so invert y for standard heart orientation
   const x = nx;
   const y = -ny;
   const a = x * x + y * y - 1;
@@ -89,8 +89,8 @@ function isInsideHeartContour(nx: number, ny: number): boolean {
 
 /**
  * Generates a print-ready SVG string (600x800) featuring a Heart-Shaped QR emblem.
- * Uses Error Correction Level 'H' (30% redundancy) + intact quiet zone around
- * the scannable QR core so every iPhone & Android camera scans it instantly.
+ * In Showcase Mode (showWatermark: true), displays a translucent DEMO overlay
+ * so visitors can admire the design without generating free unwatermarked QR cards.
  */
 export function buildHeartQrCardSvg(opts: QrCardOptions): string {
   const p = QR_PALETTES[opts.theme] ?? QR_PALETTES['warm-vintage'];
@@ -99,11 +99,9 @@ export function buildHeartQrCardSvg(opts: QrCardOptions): string {
   const count = qr.modules.size;
   const data = qr.modules.data;
 
-  // Card dimensions: 600 x 800 (3:4 printable greeting/polaroid gift card)
   const W = 600;
   const H = 800;
 
-  // Heart decorative dot halo framing the scannable QR core
   const heartCenterX = 300;
   const heartCenterY = 398;
   const qrBoxSize = 216;
@@ -111,12 +109,11 @@ export function buildHeartQrCardSvg(opts: QrCardOptions): string {
   const qrY = heartCenterY - qrBoxSize / 2 - 18;
   const quietPad = 12;
 
-  // Generate decorative heart dot mosaic OUTSIDE the QR quiet-zone
+  // Decorative heart dot mosaic OUTSIDE the QR quiet-zone
   const haloDots: string[] = [];
   const step = 11.5;
   for (let gx = 78; gx <= 522; gx += step) {
     for (let gy = 185; gy <= 610; gy += step) {
-      // Skip inside the clean QR quiet-zone box
       const insideQrQuiet =
         gx >= qrX - quietPad - 5 &&
         gx <= qrX + qrBoxSize + quietPad + 5 &&
@@ -127,10 +124,9 @@ export function buildHeartQrCardSvg(opts: QrCardOptions): string {
       const nx = (gx - heartCenterX) / 184;
       const ny = (gy - (heartCenterY - 8)) / 172;
       if (isInsideHeartContour(nx, ny)) {
-        // Organic seeded variation so the heart dots look artistic & playful
         const hash = Math.abs(Math.sin(gx * 12.9898 + gy * 78.233) * 43758.5453) % 1;
         if (hash > 0.24) {
-          const r = 2.6 + (hash * 2.1);
+          const r = 2.6 + hash * 2.1;
           const color = hash > 0.72 ? p.accent : p.dotAccent;
           const opacity = (0.38 + hash * 0.42).toFixed(2);
           haloDots.push(
@@ -141,9 +137,8 @@ export function buildHeartQrCardSvg(opts: QrCardOptions): string {
     }
   }
 
-  // Render real QR code modules (rounded organic dots + crisp custom finder eyes)
   const cell = qrBoxSize / count;
-  const centerClearRadius = count * 0.145; // Safe within H-level 30% budget!
+  const centerClearRadius = count * 0.145;
   const mid = (count - 1) / 2;
   const moduleElements: string[] = [];
 
@@ -152,7 +147,6 @@ export function buildHeartQrCardSvg(opts: QrCardOptions): string {
       if (!data[r * count + c]) continue;
       if (isFinderZone(r, c, count)) continue;
 
-      // Leave small center clear for the tiny heart emblem
       const dr = r - mid;
       const dc = c - mid;
       if (Math.hypot(dr, dc) < centerClearRadius) continue;
@@ -168,7 +162,6 @@ export function buildHeartQrCardSvg(opts: QrCardOptions): string {
     }
   }
 
-  // Custom rounded finder eyes (standard 7x7 structure so scanners lock instantly)
   const drawFinderEye = (startRow: number, startCol: number): string => {
     const x = qrX + startCol * cell;
     const y = qrY + startRow * cell;
@@ -195,6 +188,28 @@ export function buildHeartQrCardSvg(opts: QrCardOptions): string {
   const subtitleSafe = escapeXml((opts.subtitle || 'Scan ini ya, ada sesuatu kecil untukmu.').trim());
   const footerSafe = escapeXml((opts.footer || 'Dibuat khusus untuk hari lahirmu').trim());
 
+  const watermarkMarkup = opts.showWatermark
+    ? `
+  <!-- Showcase Demo Watermark (Removed automatically in Seller Admin Mode) -->
+  <g pointer-events="none">
+    <g transform="rotate(-24 300 400)" opacity="0.22">
+      <rect x="65" y="348" width="470" height="58" rx="12" fill="${p.cardBg}" stroke="${p.accent}" stroke-width="2" stroke-dasharray="6 4" />
+      <text x="300" y="384" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="4" fill="${p.accent}">
+        CONTOH DEMO
+      </text>
+    </g>
+    <g transform="rotate(-24 300 400)" opacity="0.14">
+      <text x="300" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="3.5" fill="${p.ink}">
+        BONUS PEMBELI PAKET COMPLETE
+      </text>
+      <text x="300" y="575" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="3.5" fill="${p.ink}">
+        FILE HD TANPA WATERMARK
+      </text>
+    </g>
+  </g>
+    `
+    : '';
+
   return `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
   <defs>
@@ -203,19 +218,16 @@ export function buildHeartQrCardSvg(opts: QrCardOptions): string {
     </pattern>
   </defs>
 
-  <!-- Card Paper Background -->
   <rect width="${W}" height="${H}" rx="28" fill="${p.cardBg}" />
   <rect width="${W}" height="${H}" rx="28" fill="url(#qr-grid)" />
   <rect x="20" y="20" width="${W - 40}" height="${H - 40}" rx="20" fill="none" stroke="${p.cardBorder}" stroke-width="1.5" stroke-dasharray="5 5" />
 
-  <!-- Decorative Top Botanical Sprigs -->
   <g opacity="0.55" fill="none" stroke="${p.accent}" stroke-width="1.4" stroke-linecap="round">
     <path d="M250 72 Q275 64 294 74" />
     <path d="M350 72 Q325 64 306 74" />
     <circle cx="300" cy="73" r="3" fill="${p.accent}" />
   </g>
 
-  <!-- Top Header -->
   <text x="300" y="114" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="38" font-weight="600" fill="${p.ink}">
     Untuk ${recipientSafe}
   </text>
@@ -223,7 +235,6 @@ export function buildHeartQrCardSvg(opts: QrCardOptions): string {
     ${subtitleSafe}
   </text>
 
-  <!-- Soft Organic Heart Silhouette Backdrop -->
   <path
     d="M300 606 C300 606, 94 494, 94 334 C94 252, 158 198, 224 198 C264 198, 288 220, 300 244 C312 220, 336 198, 376 198 C442 198, 506 252, 506 334 C506 494, 300 606, 300 606 Z"
     fill="${p.heartFill}"
@@ -232,10 +243,8 @@ export function buildHeartQrCardSvg(opts: QrCardOptions): string {
     stroke-dasharray="6 4"
   />
 
-  <!-- Heart Dot Mosaic Framing the QR Code -->
   <g>${haloDots.join('')}</g>
 
-  <!-- Clean Quiet Zone Frame for Instant Scanning -->
   <rect
     x="${(qrX - quietPad).toFixed(1)}"
     y="${(qrY - quietPad).toFixed(1)}"
@@ -247,17 +256,14 @@ export function buildHeartQrCardSvg(opts: QrCardOptions): string {
     stroke-width="1.2"
   />
 
-  <!-- Real Scannable QR Matrix -->
   <g>${moduleElements.join('')}${finders}</g>
 
-  <!-- Center Tiny Heart Emblem (within H-level EC budget) -->
   <circle cx="${centerX.toFixed(1)}" cy="${centerY.toFixed(1)}" r="16.5" fill="${p.qrBg}" />
   <path
     d="M${centerX.toFixed(1)} ${(centerY + 8.5).toFixed(1)} C${(centerX - 10).toFixed(1)} ${(centerY + 1.5).toFixed(1)}, ${(centerX - 11).toFixed(1)} ${(centerY - 7.5).toFixed(1)}, ${(centerX - 4.8).toFixed(1)} ${(centerY - 8.2).toFixed(1)} C${(centerX - 1.5).toFixed(1)} ${(centerY - 8.5).toFixed(1)}, ${centerX.toFixed(1)} ${(centerY - 5.2).toFixed(1)}, ${centerX.toFixed(1)} ${(centerY - 5.2).toFixed(1)} C${centerX.toFixed(1)} ${(centerY - 5.2).toFixed(1)}, ${(centerX + 1.5).toFixed(1)} ${(centerY - 8.5).toFixed(1)}, ${(centerX + 4.8).toFixed(1)} ${(centerY - 8.2).toFixed(1)} C${(centerX + 11).toFixed(1)} ${(centerY - 7.5).toFixed(1)}, ${(centerX + 10).toFixed(1)} ${(centerY + 1.5).toFixed(1)}, ${centerX.toFixed(1)} ${(centerY + 8.5).toFixed(1)} Z"
     fill="${p.accent}"
   />
 
-  <!-- Bottom Prompt -->
   <text x="300" y="672" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="2.4" fill="${p.accent}">
     ARAHKAN KAMERA HP KE SINI
   </text>
@@ -265,26 +271,50 @@ export function buildHeartQrCardSvg(opts: QrCardOptions): string {
   <text x="300" y="728" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="${p.inkSoft}">
     ${footerSafe}
   </text>
+
+  ${watermarkMarkup}
 </svg>
   `.trim();
 }
 
 function initQrStudio() {
+  const studioRoot = document.getElementById('qr-studio-root');
   const previewHost = document.getElementById('qr-preview-host');
   const urlInput = document.getElementById('qr-url') as HTMLInputElement | null;
   const recipientInput = document.getElementById('qr-recipient') as HTMLInputElement | null;
   const subtitleInput = document.getElementById('qr-subtitle') as HTMLInputElement | null;
   const footerInput = document.getElementById('qr-footer') as HTMLInputElement | null;
   const themeBtns = document.querySelectorAll<HTMLButtonElement>('[data-qr-theme]');
-  const downloadPngBtn = document.getElementById('qr-download-png');
-  const downloadSvgBtn = document.getElementById('qr-download-svg');
+  const downloadPngBtn = document.getElementById('qr-download-png') as HTMLButtonElement | null;
+  const downloadSvgBtn = document.getElementById('qr-download-svg') as HTMLButtonElement | null;
 
-  if (!previewHost || !urlInput || !recipientInput || !subtitleInput || !footerInput) return;
+  const showcaseOnlyEls = document.querySelectorAll<HTMLElement>('[data-qr-showcase-only]');
+  const adminOnlyEls = document.querySelectorAll<HTMLElement>('[data-qr-admin-only]');
+  const openPinBoxBtn = document.getElementById('qr-open-admin-btn');
+  const lockAdminBtn = document.getElementById('qr-lock-admin-btn');
+  const pinForm = document.getElementById('qr-pin-form') as HTMLFormElement | null;
+  const pinInput = document.getElementById('qr-pin-input') as HTMLInputElement | null;
+  const pinErrorEl = document.getElementById('qr-pin-error');
+  const cancelPinBtn = document.getElementById('qr-cancel-pin-btn');
 
-  // Auto-fill current site origin + /birthday so seller gets an immediately testable URL
+  if (!studioRoot || !previewHost || !urlInput || !recipientInput || !subtitleInput || !footerInput) return;
+
+  const expectedPinHash = studioRoot.dataset.pinHash || '';
+  const demoDefaults = {
+    url: `${window.location.origin}/birthday`,
+    recipient: recipientInput.dataset.demoValue || recipientInput.value,
+    subtitle: subtitleInput.dataset.demoValue || subtitleInput.value,
+    footer: footerInput.dataset.demoValue || footerInput.value,
+  };
+
   if (!urlInput.value) {
-    urlInput.value = `${window.location.origin}/birthday`;
+    urlInput.value = demoDefaults.url;
   }
+
+  let isAdminUnlocked = false;
+  try {
+    isAdminUnlocked = sessionStorage.getItem('bd-qr-admin-unlocked') === expectedPinHash && Boolean(expectedPinHash);
+  } catch {}
 
   const allowedThemes: QrCardThemeKey[] = ['warm-vintage', 'soft-coquette', 'dreamy-cream'];
   const hydratedTheme = document.documentElement.getAttribute('data-bday-theme') as QrCardThemeKey | null;
@@ -295,16 +325,27 @@ function initQrStudio() {
   const syncQrThemeButtons = () => {
     themeBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.qrTheme === activeTheme));
   };
-  syncQrThemeButtons();
 
   const render = () => {
-    latestSvg = buildHeartQrCardSvg({
-      url: urlInput.value,
-      recipient: recipientInput.value,
-      subtitle: subtitleInput.value,
-      footer: footerInput.value,
-      theme: activeTheme,
-    });
+    const opts: QrCardOptions = isAdminUnlocked
+      ? {
+          url: urlInput.value,
+          recipient: recipientInput.value,
+          subtitle: subtitleInput.value,
+          footer: footerInput.value,
+          theme: activeTheme,
+          showWatermark: false,
+        }
+      : {
+          url: demoDefaults.url,
+          recipient: demoDefaults.recipient,
+          subtitle: demoDefaults.subtitle,
+          footer: demoDefaults.footer,
+          theme: activeTheme,
+          showWatermark: true,
+        };
+
+    latestSvg = buildHeartQrCardSvg(opts);
     previewHost.innerHTML = latestSvg;
     const svgEl = previewHost.querySelector('svg');
     if (svgEl) {
@@ -314,8 +355,32 @@ function initQrStudio() {
     }
   };
 
+  const syncModeUI = () => {
+    const editableInputs = [urlInput, recipientInput, subtitleInput, footerInput];
+    editableInputs.forEach((input) => {
+      input.disabled = !isAdminUnlocked;
+    });
+
+    if (!isAdminUnlocked) {
+      urlInput.value = demoDefaults.url;
+      recipientInput.value = demoDefaults.recipient;
+      subtitleInput.value = demoDefaults.subtitle;
+      footerInput.value = demoDefaults.footer;
+    }
+
+    showcaseOnlyEls.forEach((el) => el.classList.toggle('hidden', isAdminUnlocked));
+    adminOnlyEls.forEach((el) => el.classList.toggle('hidden', !isAdminUnlocked));
+
+    if (downloadPngBtn) downloadPngBtn.disabled = !isAdminUnlocked;
+    if (downloadSvgBtn) downloadSvgBtn.disabled = !isAdminUnlocked;
+
+    render();
+  };
+
   [urlInput, recipientInput, subtitleInput, footerInput].forEach((el) => {
-    el.addEventListener('input', render);
+    el.addEventListener('input', () => {
+      if (isAdminUnlocked) render();
+    });
   });
 
   themeBtns.forEach((btn) => {
@@ -332,8 +397,47 @@ function initQrStudio() {
     });
   });
 
+  // Seller PIN Unlock Flow
+  openPinBoxBtn?.addEventListener('click', () => {
+    pinForm?.classList.remove('hidden');
+    pinErrorEl?.classList.add('hidden');
+    pinInput?.focus();
+  });
+
+  cancelPinBtn?.addEventListener('click', () => {
+    pinForm?.classList.add('hidden');
+    if (pinInput) pinInput.value = '';
+    pinErrorEl?.classList.add('hidden');
+  });
+
+  pinForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const entered = pinInput?.value || '';
+    if (expectedPinHash && hashSellerPin(entered) === expectedPinHash) {
+      isAdminUnlocked = true;
+      try {
+        sessionStorage.setItem('bd-qr-admin-unlocked', expectedPinHash);
+      } catch {}
+      pinForm.classList.add('hidden');
+      if (pinInput) pinInput.value = '';
+      pinErrorEl?.classList.add('hidden');
+      syncModeUI();
+    } else {
+      pinErrorEl?.classList.remove('hidden');
+    }
+  });
+
+  lockAdminBtn?.addEventListener('click', () => {
+    isAdminUnlocked = false;
+    try {
+      sessionStorage.removeItem('bd-qr-admin-unlocked');
+    } catch {}
+    syncModeUI();
+  });
+
+  // Protected Downloads (Admin Mode Only)
   downloadSvgBtn?.addEventListener('click', () => {
-    if (!latestSvg) return;
+    if (!isAdminUnlocked || !latestSvg) return;
     const blob = new Blob([latestSvg], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -344,12 +448,11 @@ function initQrStudio() {
   });
 
   downloadPngBtn?.addEventListener('click', () => {
-    if (!latestSvg) return;
+    if (!isAdminUnlocked || !latestSvg) return;
     const svgBlob = new Blob([latestSvg], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(svgBlob);
     const img = new Image();
     img.onload = () => {
-      // High-res 1200x1600 export (crisp for physical printing!)
       const canvas = document.createElement('canvas');
       canvas.width = 1200;
       canvas.height = 1600;
@@ -367,7 +470,8 @@ function initQrStudio() {
     img.src = url;
   });
 
-  render();
+  syncQrThemeButtons();
+  syncModeUI();
 }
 
 if (document.readyState === 'loading') {

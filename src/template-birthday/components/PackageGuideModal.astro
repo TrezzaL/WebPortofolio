@@ -4,9 +4,12 @@ import type { BirthdayPackageMeta } from '../types';
 interface Props {
   packages: BirthdayPackageMeta[];
   sellerWhatsappNumber?: string;
+  sellerInstagram?: string;
 }
 
-const { packages, sellerWhatsappNumber } = Astro.props;
+const { packages, sellerWhatsappNumber, sellerInstagram } = Astro.props;
+const igClean = (sellerInstagram || '').replace(/^@+/, '');
+const igDmHref = igClean ? `https://ig.me/m/${igClean}` : null;
 ---
 
 <div
@@ -168,8 +171,21 @@ const { packages, sellerWhatsappNumber } = Astro.props;
       })}
     </div>
 
-    <p class="mt-4 text-center text-[11px]" style="color: var(--bd-ink-muted);">
-      Semua paket bisa ganti nama, foto, lagu, isi surat, dan tanggal jadian sesuai permintaanmu.
-    </p>
+    <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px]" style="color: var(--bd-ink-muted);">
+      <span>
+        Semua paket bisa ganti nama, foto, lagu, isi surat, dan tanggal jadian sesuai permintaanmu.
+      </span>
+      {igDmHref && (
+        <a
+          href={igDmHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold underline underline-offset-4 flex-shrink-0 hover:opacity-80"
+          style="color: var(--bd-accent);"
+        >
+          Tanya via DM Instagram @{igClean} →
+        </a>
+      )}
+    </div>
   </div>
 </div>

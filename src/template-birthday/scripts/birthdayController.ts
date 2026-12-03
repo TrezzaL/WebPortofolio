@@ -927,14 +927,79 @@ function initBirthdayScrapbook() {
   wishInput?.addEventListener('input', syncWishToFinale);
 
   // ---------------------------------------------------------------------------
-  // 11. FOLDED TRIFOLD LINEN LETTER (Unfold / Refold)
+  // 11. FOLDED TRIFOLD LINEN LETTER (Special Slow 3D Unfold & 3D Refold!)
   // ---------------------------------------------------------------------------
   const letterStage = document.getElementById('bd-letter-stage');
   const foldedPacket = document.getElementById('bd-folded-packet');
   const refoldBtn = document.getElementById('bd-refold-letter');
+  let isLetterAnimating = false;
+  const letterTimers: number[] = [];
+
+  const clearLetterTimers = () => {
+    while (letterTimers.length > 0) {
+      const id = letterTimers.pop();
+      if (id !== undefined) window.clearTimeout(id);
+    }
+  };
+
+  const resetLetterInstant = () => {
+    clearLetterTimers();
+    isLetterAnimating = false;
+    letterStage?.classList.remove('is-untying', 'is-unfolded', 'is-refolding', 'is-retying');
+  };
 
   const unfoldLetter = () => {
-    letterStage?.classList.add('is-unfolded');
+    if (!letterStage || isLetterAnimating || letterStage.classList.contains('is-unfolded')) return;
+    isLetterAnimating = true;
+    clearLetterTimers();
+
+    // Stage A (0ms): Untie twine, lift dried lavender & brass clip, hinge 3D top/bottom paper flaps open
+    letterStage.classList.remove('is-refolding', 'is-retying');
+    letterStage.classList.add('is-untying');
+
+    // Stage B (980ms): Unfold full ruled stationery sheet slowly in 3D + poetic staggered ink reveal
+    letterTimers.push(
+      window.setTimeout(() => {
+        letterStage.classList.remove('is-untying');
+        letterStage.classList.add('is-unfolded');
+      }, 980),
+    );
+
+    // Unlock interaction once unfold settles
+    letterTimers.push(
+      window.setTimeout(() => {
+        isLetterAnimating = false;
+      }, 2150),
+    );
+  };
+
+  const refoldLetter = () => {
+    if (!letterStage || isLetterAnimating || !letterStage.classList.contains('is-unfolded')) return;
+    isLetterAnimating = true;
+    clearLetterTimers();
+
+    // Gently glide back up toward the letter head before folding it shut
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Stage C (0ms): Fold ruled cream stationery sheet inward into thirds in 3D with crease shadows
+    letterStage.classList.remove('is-unfolded', 'is-untying', 'is-retying');
+    letterStage.classList.add('is-refolding');
+
+    // Stage D (880ms): Folded packet returns, 3D flaps fold shut, twine ties back & lavender emblem settles
+    letterTimers.push(
+      window.setTimeout(() => {
+        letterStage.classList.remove('is-refolding');
+        letterStage.classList.add('is-retying');
+      }, 880),
+    );
+
+    // Settle cleanly back to interactive folded packet
+    letterTimers.push(
+      window.setTimeout(() => {
+        letterStage.classList.remove('is-retying');
+        isLetterAnimating = false;
+      }, 1820),
+    );
   };
 
   foldedPacket?.addEventListener('click', unfoldLetter);
@@ -944,9 +1009,7 @@ function initBirthdayScrapbook() {
       unfoldLetter();
     }
   });
-  refoldBtn?.addEventListener('click', () => {
-    letterStage?.classList.remove('is-unfolded');
-  });
+  refoldBtn?.addEventListener('click', refoldLetter);
 
   // ---------------------------------------------------------------------------
   // 11B. PACKAGE SWITCHER & CLIENT COMPARISON MODAL
@@ -1049,48 +1112,86 @@ function initBirthdayScrapbook() {
   renderDeckPositions();
 
   // ---------------------------------------------------------------------------
-  // 12. REPLAY FROM OPENING ENVELOPE
+  // 12. SMOOTH CINEMATIC REPLAY FROM OPENING ENVELOPE
   // ---------------------------------------------------------------------------
   const replayBtn = document.getElementById('bd-replay-btn');
+  let isReplaying = false;
+
   replayBtn?.addEventListener('click', () => {
+    if (isReplaying) return;
+    isReplaying = true;
     clearOpenTimers();
-    isEnvelopeOpened = false;
-    isTurningPage = false;
+    clearLetterTimers();
 
-    resetPetalGame();
-    resetLockedTabs();
-    setActiveChapter(0, false);
-
-    // Reset candles & wish ritual
-    wishStage?.classList.remove('is-all-blown');
-    candleGroups.forEach((g) => {
-      g.classList.remove('is-blown');
-      g.removeAttribute('aria-disabled');
-    });
-    blowNextBtn?.classList.remove('hidden');
-    updateCandleStatus();
-    if (wishSavedNote) wishSavedNote.style.opacity = '0';
-
-    // Reset letter, flip notes, polaroid deck
-    letterStage?.classList.remove('is-unfolded');
-    flipCards.forEach((card) => {
-      card.classList.remove('is-flipped');
-      card.setAttribute('aria-pressed', 'false');
-    });
-    activeCardIndex = 0;
-    renderDeckPositions();
-
+    // Phase 1 (0ms): Fade audio smoothly down & dissolve scrapbook book + vinyl player gracefully
+    if (mediaPlayer && !mediaPlayer.paused) {
+      fadeAudioTo(0, 740);
+    }
     bookShell?.classList.remove('is-revealed');
     vinylDock?.classList.remove('is-visible');
-    envelopeScene?.classList.remove('is-opening', 'is-card-showcase');
-    gateStage?.classList.remove('is-opening-stage', 'is-dismissed');
 
-    if (mediaPlayer) {
-      mediaPlayer.pause();
-      mediaPlayer.currentTime = Number(mediaPlayer.dataset.startAt || 0);
-      updateMusicUI(false);
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Phase 2 (700ms): Silently reset envelope & all chapters backstage while gate is still hidden (zero snap!)
+    openTimers.push(
+      window.setTimeout(() => {
+        if (mediaPlayer) {
+          mediaPlayer.pause();
+          mediaPlayer.currentTime = Number(mediaPlayer.dataset.startAt || 0);
+          updateMusicUI(false);
+        }
+
+        gateStage?.classList.add('bd-no-transition');
+        envelopeScene?.classList.add('bd-no-transition');
+
+        isEnvelopeOpened = false;
+        isTurningPage = false;
+
+        resetPetalGame();
+        resetLockedTabs();
+        resetLetterInstant();
+        setActiveChapter(0, false);
+
+        // Reset candles & wish ritual
+        wishStage?.classList.remove('is-all-blown');
+        candleGroups.forEach((g) => {
+          g.classList.remove('is-blown');
+          g.removeAttribute('aria-disabled');
+        });
+        blowNextBtn?.classList.remove('hidden');
+        updateCandleStatus();
+        if (wishSavedNote) wishSavedNote.style.opacity = '0';
+
+        // Reset flip notes & polaroid deck
+        flipCards.forEach((card) => {
+          card.classList.remove('is-flipped');
+          card.setAttribute('aria-pressed', 'false');
+        });
+        activeCardIndex = 0;
+        renderDeckPositions();
+
+        // Reset envelope cleanly while hidden
+        envelopeScene?.classList.remove('is-opening', 'is-card-showcase');
+        gateStage?.classList.remove('is-opening-stage');
+        window.scrollTo({ top: 0 });
+
+        // Force style flush so reset commits invisibly before re-enabling transitions
+        if (gateStage) void gateStage.offsetWidth;
+        gateStage?.classList.remove('bd-no-transition');
+        envelopeScene?.classList.remove('bd-no-transition');
+      }, 720),
+    );
+
+    // Phase 3 (800ms): Gently float the freshly sealed 3D wax envelope back into view
+    openTimers.push(
+      window.setTimeout(() => {
+        gateStage?.classList.remove('is-dismissed');
+      }, 810),
+    );
+
+    openTimers.push(
+      window.setTimeout(() => {
+        isReplaying = false;
+      }, 1700),
+    );
   });
 }
 
